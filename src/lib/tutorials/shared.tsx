@@ -603,3 +603,30 @@ export function Exercise({
     </div>
   )
 }
+
+export type TopicLevel = 'Beginner' | 'Intermediate' | 'Advanced'
+
+/** Difficulty pill plus optional "what's new" badges shown under a topic title. */
+export function Tags({
+  level,
+  badges = [],
+}: {
+  level: TopicLevel
+  badges?: Array<string>
+}) {
+  return (
+    <div className="flex flex-wrap gap-2 pt-1 text-xs font-medium">
+      <span className="rounded-md bg-secondary px-2 py-0.5 text-secondary-foreground">
+        {level}
+      </span>
+      {badges.map((badge) => (
+        <span
+          key={badge}
+          className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-400"
+        >
+          {badge}
+        </span>
+      ))}
+    </div>
+  )
+}

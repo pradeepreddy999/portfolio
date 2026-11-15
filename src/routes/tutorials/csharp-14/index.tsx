@@ -1,14 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { csharp14Nav } from '#/lib/tutorials/csharp14-content'
+import { csharpNav } from '#/lib/tutorials/csharp-content'
 import { overviewRouteOptions } from '#/lib/tutorials/route-options'
 
 export const Route = createFileRoute('/tutorials/csharp-14/')(
   overviewRouteOptions({
     slug: 'csharp-14',
-    nav: csharp14Nav,
+    nav: csharpNav,
     eyebrow: 'C# Tutorial',
-    headTitle: 'C# — Basics to Advanced (C# 14 / .NET 10)',
+    headTitle: 'C# — Basics to Advanced (C# 15 / .NET 11)',
     description:
-      'A full self-paced roadmap from C# fundamentals through async, memory, and the new language features shipping in C# 14 with .NET 10.',
+      'A full self-paced roadmap from C# fundamentals through async, memory, and every new language feature in C# 15 with .NET 11 — unions, closed hierarchies, and more.',
   }),
 )

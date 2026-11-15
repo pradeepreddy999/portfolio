@@ -2,15 +2,19 @@ import type { NavGroup } from '#/lib/tutorials/shared'
 import {
   Callout,
   Code,
+  Exercise,
   ModuleTitle,
   RefTable,
+  Tags,
   Topic,
 } from '#/lib/tutorials/shared'
+import { highlightBash, highlightCsharp } from '#/lib/tutorials/highlight'
 
-export const csharp14Nav: Array<NavGroup> = [
+export const csharpNav: Array<NavGroup> = [
   {
     title: '1 · Foundations',
     items: [
+      { id: 'start', label: 'Start here: what’s new in C# 15' },
       { id: 't1', label: 'Hello World & CLI' },
       { id: 't2', label: 'Variables & Types' },
       { id: 't3', label: 'Control Flow' },
@@ -31,6 +35,7 @@ export const csharp14Nav: Array<NavGroup> = [
     items: [
       { id: 't9', label: 'Generics' },
       { id: 't10', label: 'Collections & LINQ Basics' },
+      { id: 'collexpr', label: 'Collection Expressions' },
       { id: 't11', label: 'Nullable Reference Types' },
       { id: 't12', label: 'Enums & Pattern Matching' },
     ],
@@ -47,7 +52,7 @@ export const csharp14Nav: Array<NavGroup> = [
   {
     title: '5 · Async & Memory',
     items: [
-      { id: 't17', label: 'async / await' },
+      { id: 't17', label: 'async / await & Async Streams' },
       { id: 't18', label: 'Span<T> & Memory' },
       { id: 't19', label: 'IDisposable & GC' },
     ],
@@ -62,7 +67,7 @@ export const csharp14Nav: Array<NavGroup> = [
     ],
   },
   {
-    title: "7 · C# 14 — What's New",
+    title: '7 · C# 14 — Recent Additions',
     items: [
       { id: 't24', label: 'Extension Members' },
       { id: 't25', label: 'Null-Conditional Assignment' },
@@ -73,7 +78,19 @@ export const csharp14Nav: Array<NavGroup> = [
     ],
   },
   {
-    title: '8 · Rounding Out the Language',
+    title: "8 · C# 15 — What's New",
+    items: [
+      { id: 'unions', label: 'Union Types' },
+      { id: 'closed', label: 'Closed Hierarchies' },
+      { id: 'collargs', label: 'Collection Expression Arguments' },
+      { id: 'extindexers', label: 'Extension Indexers' },
+      { id: 'labeled', label: 'Labeled break & continue' },
+      { id: 'cs15more', label: 'Static Interface Members & Memory Safety' },
+      { id: 'upgrade15', label: 'Upgrading to C# 15' },
+    ],
+  },
+  {
+    title: '9 · Rounding Out the Language',
     items: [
       { id: 't30', label: 'Arrays' },
       { id: 't31', label: 'Strings Deep Dive' },
@@ -88,17 +105,189 @@ export const csharp14Nav: Array<NavGroup> = [
     ],
   },
   {
-    title: '9 · Capstone',
+    title: '10 · Practical C#',
+    items: [
+      { id: 'json', label: 'Files & JSON' },
+      { id: 'testing', label: 'Unit Testing with xUnit v3' },
+      { id: 'perf', label: 'Measuring Performance' },
+    ],
+  },
+  {
+    title: '11 · Capstone',
     items: [{ id: 't40', label: 'Build Something Fun' }],
   },
 ]
 
-export function Csharp14Content() {
+const CS_TYPES = [
+  'Console',
+  'Task',
+  'ValueTask',
+  'CancellationToken',
+  'List',
+  'HashSet',
+  'Dictionary',
+  'Queue',
+  'Stack',
+  'IEnumerable',
+  'IAsyncEnumerable',
+  'IReadOnlyList',
+  'ReadOnlySpan',
+  'Span',
+  'Math',
+  'Func',
+  'Action',
+  'Exception',
+  'InvalidOperationException',
+  'ArgumentException',
+  'ArgumentOutOfRangeException',
+  'StringComparer',
+  'File',
+  'Path',
+  'JsonSerializer',
+  'JsonSerializerOptions',
+  'JsonSerializable',
+  'JsonSerializerContext',
+  'JsonPolymorphic',
+  'JsonUnion',
+  'JsonUnionTypeStructuralClassifier',
+  'DateOnly',
+  'DateTime',
+  'DateTimeOffset',
+  'TimeSpan',
+  'TimeProvider',
+  'Fact',
+  'Theory',
+  'InlineData',
+  'Assert',
+  'TestContext',
+  'Benchmark',
+  'MemoryDiagnoser',
+  'BenchmarkRunner',
+  'Stopwatch',
+  'Book',
+  'Member',
+  'Loan',
+  'Fine',
+  'Shelf',
+  'Borrowed',
+  'NoCopiesLeft',
+  'LoanLimitReached',
+  'BorrowResult',
+  'BookIdOrIsbn',
+  'LoanStatus',
+  'Active',
+  'Overdue',
+  'Returned',
+  'Lost',
+  'FineCalculator',
+  'FineCalculatorTests',
+  'IMeasurement',
+  'Catalog',
+]
+
+function Cs({ code }: { code: string }) {
+  return <Code html={highlightCsharp(code, CS_TYPES)} />
+}
+
+function Bash({ code }: { code: string }) {
+  return <Code html={highlightBash(code)} />
+}
+
+export function CsharpContent() {
   return (
     <>
       <ModuleTitle>Module 1 — Foundations</ModuleTitle>
 
-      <Topic id="t1" no="01" title="Hello World & the CLI">
+      <Topic
+        id="start"
+        no="01"
+        title="Start Here: How to Use This Guide & What’s New in C# 15"
+      >
+        <Tags level="Beginner" badges={['C# 15', '.NET 11']} />
+        <p>
+          This is a self-paced route from your first{' '}
+          <code>Console.WriteLine</code> to the newest features in{' '}
+          <strong>C# 15</strong>, which shipped with <strong>.NET 11</strong> on
+          November 10, 2026. Every example uses the same small domain, the{' '}
+          <strong>Maple Street Library</strong> (books, members, loans, and
+          fines), so you spend your attention on the language rather than on a
+          new example in every topic.
+        </p>
+        <p>
+          Each topic explains the <em>why</em> (what the compiler or runtime
+          actually does) before the <em>what</em>. Each is tagged{' '}
+          <strong>Beginner</strong>, <strong>Intermediate</strong>, or{' '}
+          <strong>Advanced</strong>, and many end with a <em>Try it</em>{' '}
+          exercise. Write your answer before revealing the solution.
+        </p>
+        <h4>Pick your path</h4>
+        <RefTable
+          headers={['If you are…', 'Read', 'Skip for now']}
+          rows={[
+            [
+              'New to programming or to C#',
+              'Modules 1–4 in order, then Practical C# (Module 10)',
+              'Anything tagged Advanced',
+            ],
+            [
+              'Coming from Java, TypeScript, or Python',
+              'Skim 1–2, read 3–6 carefully (value types, nullability, LINQ, async)',
+              'Basic control flow',
+            ],
+            [
+              'A working C# developer',
+              'Modules 7–8 (C# 14 and 15), then Upgrading to C# 15',
+              'Modules 1–4',
+            ],
+          ]}
+        />
+        <h4>The last four C# versions at a glance</h4>
+        <RefTable
+          headers={['Version', 'Ships with', 'Headline features']}
+          rows={[
+            [
+              'C# 12',
+              '.NET 8 (LTS, ended Nov 2026)',
+              'Primary constructors, collection expressions, alias any type',
+            ],
+            [
+              'C# 13',
+              '.NET 9 (STS, ended Nov 2026)',
+              <>
+                <code>params</code> collections, the new <code>Lock</code> type,{' '}
+                <code>\e</code> escape
+              </>,
+            ],
+            [
+              'C# 14',
+              '.NET 10 (LTS, to Nov 2028)',
+              <>
+                Extension members, <code>field</code>, null-conditional
+                assignment, implicit span conversions
+              </>,
+            ],
+            [
+              <strong>C# 15</strong>,
+              <strong>.NET 11 (STS, to Nov 2028)</strong>,
+              <>
+                <strong>Union types</strong>,{' '}
+                <strong>closed hierarchies</strong>, collection expression
+                arguments <code>[with(...)]</code>, extension indexers, labeled{' '}
+                <code>break</code>/<code>continue</code>
+              </>,
+            ],
+          ]}
+        />
+        <Callout variant="new">
+          <strong>C# 15 is the default</strong> for any project that targets{' '}
+          <code>net11.0</code>. Apart from the memory-safety preview, none of
+          its features need <code>{'<LangVersion>preview</LangVersion>'}</code>.
+          Install the .NET 11 SDK (or Visual Studio 2026) and they’re on.
+        </Callout>
+      </Topic>
+
+      <Topic id="t1" no="02" title="Hello World & the CLI">
+        <Tags level="Beginner" badges={['.NET 11']} />
         <p>
           <strong>What&apos;s actually happening:</strong> the C# compiler
           (Roslyn) doesn&apos;t produce machine code directly — it compiles your
@@ -151,6 +340,14 @@ export function Csharp14Content() {
               'Re-runs automatically on file save — great for tight iteration',
             ],
             [<code>dotnet build</code>, 'Compiles without running'],
+            [
+              <code>dotnet run app.cs</code>,
+              'Runs a single file with no project at all (see below)',
+            ],
+            [
+              <code>dotnet format</code>,
+              'Applies your .editorconfig style rules to the code',
+            ],
             [<code>dotnet test</code>, 'Runs unit tests in a test project'],
             [
               <code>dotnet publish -c Release</code>,
@@ -166,23 +363,61 @@ export function Csharp14Content() {
           html={`&lt;Project Sdk=<span class="str">"Microsoft.NET.Sdk"</span>&gt;
   &lt;PropertyGroup&gt;
     &lt;OutputType&gt;Exe&lt;/OutputType&gt;
-    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+    &lt;TargetFramework&gt;net11.0&lt;/TargetFramework&gt;  <span class="cm">&lt;!-- C# 15 is the default language version --&gt;</span>
     &lt;Nullable&gt;enable&lt;/Nullable&gt;
     &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
   &lt;/PropertyGroup&gt;
 &lt;/Project&gt;`}
         />
+        <h4>File-based apps: C# without a project</h4>
+        <p>
+          Since the .NET 10 SDK, you can run a bare <code>.cs</code> file with
+          no <code>.csproj</code>. <code>#:</code> directives at the top declare
+          packages and properties inline, which makes C# a real scripting
+          language for quick tools and experiments.
+        </p>
+        <Cs
+          code={`// overdue.cs  --  run with: dotnet run overdue.cs   (or just: dotnet overdue.cs)
+#:package Humanizer@2.*
+#:include models/loan.cs          // NEW in the .NET 11 SDK: split a file-based app across files
+
+using Humanizer;
+
+var due = DateTime.UtcNow.AddDays(-3);
+Console.WriteLine($"Dracula was due {due.Humanize()}");   // "Dracula was due 3 days ago"`}
+        />
         <Callout variant="new">
-          <strong>C# 14 bonus — file-based apps:</strong> you can now run a bare{' '}
-          <code>.cs</code> file with zero <code>.csproj</code>:{' '}
-          <code>dotnet run app.cs</code>. New preprocessor directives let that
-          single file declare its own SDK, package references, and target
-          framework inline — perfect for quick scripts and prototyping without
-          scaffolding a whole project.
+          <strong>New in the .NET 11 SDK:</strong> <code>#:include</code> pulls
+          in more source files (or a prebuilt <code>.dll</code>). Repeated runs
+          of an unchanged file reuse the previous build, so they start almost
+          instantly. <code>dotnet format app.cs</code> works on single files.
+          When a script outgrows one file,{' '}
+          <code>dotnet project convert app.cs</code> turns it into a normal
+          project.
         </Callout>
+        <Exercise
+          id="ans-cs-hello"
+          prompt={
+            <>
+              Write a file-based app that prints the number of days until a loan
+              due on 2026-12-24 is overdue, or “overdue by N days” if that date
+              has passed. Run it with <code>dotnet run</code>.
+            </>
+          }
+        >
+          <Cs
+            code={`// due.cs
+var dueOn = new DateOnly(2026, 12, 24);
+var today = DateOnly.FromDateTime(DateTime.Today);
+int days = dueOn.DayNumber - today.DayNumber;
+
+Console.WriteLine(days >= 0 ? $"{days} day(s) left" : $"Overdue by {-days} day(s)");`}
+          />
+        </Exercise>
       </Topic>
 
-      <Topic id="t2" no="02" title="Variables & Types">
+      <Topic id="t2" no="03" title="Variables & Types">
+        <Tags level="Beginner" />
         <p>
           C#&apos;s type system splits into <strong>predefined types</strong> (
           <code>int</code>, <code>bool</code>, <code>string</code> — really just
@@ -242,7 +477,8 @@ shelfB.Add(<span class="str">"Dracula"</span>);    <span class="cm">// shelfA no
         />
       </Topic>
 
-      <Topic id="t3" no="03" title="Control Flow">
+      <Topic id="t3" no="04" title="Control Flow">
+        <Tags level="Beginner" />
         <p>
           Two behaviors worth internalizing early: <code>&amp;&amp;</code> and{' '}
           <code>||</code> <strong>short-circuit</strong> — the right-hand side
@@ -304,13 +540,36 @@ shelfB.Add(<span class="str">"Dracula"</span>);    <span class="cm">// shelfA no
           <code>
             {'string status = copiesAvailable > 0 ? "Available" : "On loan";'}
           </code>
-          . <code>break</code>/<code>continue</code> control loop flow;{' '}
-          <code>goto</code> exists but is rarely used outside generated code or
-          complex <code>switch</code> fall-through.
+          . <code>break</code>/<code>continue</code> control loop flow.{' '}
+          <code>goto</code> exists but is rarely used outside generated code. C#
+          15’s <strong>labeled</strong> <code>break</code>/<code>continue</code>{' '}
+          (Module 8) removes the last common reason to reach for it: escaping
+          nested loops.
         </p>
+        <Exercise
+          id="ans-cs-flow"
+          prompt={
+            <>
+              Write a <code>switch</code> expression that maps a member’s active
+              loan count to a message: 0 → “Nothing borrowed”, 1–4 → “N books
+              out”, 5 → “At the limit”, anything else → “Over the limit!”.
+            </>
+          }
+        >
+          <Cs
+            code={`string LoanMessage(int active) => active switch
+{
+    0             => "Nothing borrowed",
+    >= 1 and <= 4 => $"{active} books out",
+    5             => "At the limit",
+    _             => "Over the limit!",
+};`}
+          />
+        </Exercise>
       </Topic>
 
-      <Topic id="t4" no="04" title="Methods & Parameters">
+      <Topic id="t4" no="05" title="Methods & Parameters">
+        <Tags level="Beginner" />
         <p>
           When multiple overloads of a method could match a call, the compiler
           picks the <strong>most specific</strong> one at compile time (not run
@@ -352,7 +611,10 @@ Borrow(<span class="str">"Dracula"</span>, isPremium: <span class="kw">true</spa
 Borrow(days: 28, title: <span class="str">"Dracula"</span>);          <span class="cm">// any order with named args</span>
 
 <span class="kw">void</span> PlaceHolds(<span class="kw">params</span> <span class="kw">string</span>[] titles) { } <span class="cm">// variable argument count</span>
-PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Machine"</span>, <span class="str">"Dracula"</span>);`}
+PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Machine"</span>, <span class="str">"Dracula"</span>);
+
+<span class="cm">// C# 13+: params works with any collection type -- a span avoids allocating an array</span>
+<span class="kw">void</span> PlaceHoldsFast(<span class="kw">params</span> ReadOnlySpan&lt;<span class="kw">string</span>&gt; titles) { }`}
         />
         <h4>Expression-bodied methods & local functions</h4>
         <Code
@@ -364,11 +626,43 @@ PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Mac
     <span class="kw">return</span> ToCents(daysOverdue);
 }`}
         />
+        <Exercise
+          id="ans-cs-methods"
+          prompt={
+            <>
+              Write <code>TryRenew(int timesRenewed, out int newDays)</code>{' '}
+              that allows at most 2 renewals of 14 days each, and returns{' '}
+              <code>false</code> (with <code>newDays = 0</code>) otherwise. Why
+              must <code>newDays</code> be assigned on <em>every</em> path?
+            </>
+          }
+        >
+          <Cs
+            code={`bool TryRenew(int timesRenewed, out int newDays)
+{
+    if (timesRenewed >= 2)
+    {
+        newDays = 0;      // out params must be definitely assigned before returning
+        return false;
+    }
+    newDays = 14;
+    return true;
+}
+
+if (TryRenew(1, out var days)) Console.WriteLine($"Renewed for {days} days");`}
+          />
+          <p>
+            The caller is allowed to read an <code>out</code> variable right
+            after the call, so the compiler’s definite-assignment rules require
+            the method to assign it on every path, including failure.
+          </p>
+        </Exercise>
       </Topic>
 
       <ModuleTitle>Module 2 — Core OOP</ModuleTitle>
 
-      <Topic id="t5" no="05" title="Classes, Structs & Records">
+      <Topic id="t5" no="06" title="Classes, Structs & Records">
+        <Tags level="Beginner" />
         <p>
           The deeper reason this choice matters: a <code>class</code> instance
           requires a heap allocation and GC tracking every time you create one,
@@ -437,9 +731,31 @@ PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Mac
           around a lot, either make it a class or pass it with <code>in</code>/
           <code>ref</code>.
         </Callout>
+        <Exercise
+          id="ans-cs-types"
+          prompt={
+            <>
+              Choose <code>class</code>, <code>struct</code>, or{' '}
+              <code>record</code> for: (a) a <code>Member</code> whose email can
+              change, (b) an immutable <code>Isbn</code> wrapper around one
+              string, (c) a <code>LoanCreated</code> event sent to other
+              systems.
+            </>
+          }
+        >
+          <p>
+            (a) <code>class</code>: it has identity (member #42 stays member #42
+            when the email changes) and mutable state. (b){' '}
+            <code>readonly record struct Isbn(string Value)</code>: small,
+            immutable, value semantics, no heap allocation. (c){' '}
+            <code>record</code>: immutable data with value equality, and{' '}
+            <code>with</code> makes corrected copies easy.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="t6" no="06" title="Constructors & Properties">
+      <Topic id="t6" no="07" title="Constructors & Properties">
+        <Tags level="Beginner" />
         <p>
           Object construction happens in a fixed order worth memorizing when
           debugging weird initial-state bugs: field initializers and property
@@ -494,7 +810,8 @@ PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Mac
         />
       </Topic>
 
-      <Topic id="t7" no="07" title="Inheritance & Interfaces">
+      <Topic id="t7" no="08" title="Inheritance & Interfaces">
+        <Tags level="Beginner" />
         <p>
           C# deliberately restricts a class to <strong>one</strong> base class —
           this sidesteps the &quot;diamond problem&quot; that multiple class
@@ -553,7 +870,8 @@ PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Mac
         </p>
       </Topic>
 
-      <Topic id="t8" no="08" title="Encapsulation">
+      <Topic id="t8" no="09" title="Encapsulation">
+        <Tags level="Beginner" />
         <p>
           The real payoff of encapsulation isn&apos;t hiding data for its own
           sake — it&apos;s that a class can change its <em>internal</em>{' '}
@@ -611,7 +929,8 @@ PlaceHolds(<span class="str">"Moby-Dick"</span>, <span class="str">"The Time Mac
 
       <ModuleTitle>Module 3 — Type System Depth</ModuleTitle>
 
-      <Topic id="t9" no="09" title="Generics">
+      <Topic id="t9" no="10" title="Generics">
+        <Tags level="Intermediate" />
         <p>
           Unlike Java&apos;s generics (which use type erasure — generic type
           info disappears at runtime), .NET generics are{' '}
@@ -660,7 +979,8 @@ shelf.Add(<span class="str">"Dracula"</span>); shelf.Add(<span class="str">"Fran
         </p>
       </Topic>
 
-      <Topic id="t10" no="10" title="Collections & LINQ Basics">
+      <Topic id="t10" no="11" title="Collections & LINQ Basics">
+        <Tags level="Beginner" />
         <p>
           Picking the right collection is really a Big-O decision:{' '}
           <code>{'List<T>'}</code> gives O(1) index access but O(n) to find an
@@ -705,7 +1025,67 @@ shelf.Add(<span class="str">"Dracula"</span>); shelf.Add(<span class="str">"Fran
         />
       </Topic>
 
-      <Topic id="t11" no="11" title="Nullable Reference Types">
+      <Topic id="collexpr" no="12" title="Collection Expressions">
+        <Tags level="Beginner" badges={['C# 12', 'C# 15']} />
+        <p>
+          Before C# 12, every collection type had its own creation syntax:{' '}
+          <code>{'new int[] { 1, 2 }'}</code>,{' '}
+          <code>{'new List<int> { 1, 2 }'}</code>,{' '}
+          <code>ImmutableArray.Create(1, 2)</code>. A{' '}
+          <strong>collection expression</strong> is one syntax,{' '}
+          <code>[...]</code>, that the compiler <em>target-types</em>. It looks
+          at the type you’re assigning to and emits the most efficient
+          construction for it. For a <code>{'Span<T>'}</code>, that can mean no
+          heap allocation at all.
+        </p>
+        <Cs
+          code={`int[] copiesPerBranch        = [3, 2, 1];
+List<string> holds           = ["Moby-Dick", "Dracula"];
+ReadOnlySpan<int> lastWeek   = [12, 9, 3, 15, 7, 4, 8];    // may live entirely on the stack
+IReadOnlyList<string> empty  = [];                         // no "new List<string>()" ceremony
+
+// the spread element .. splices another collection in
+string[] downtown  = ["Emma", "Persuasion"];
+string[] riverside = ["Dracula"];
+string[] everything = [.. downtown, .. riverside, "The Time Machine"];`}
+        />
+        <p>
+          Because the syntax is target-typed, changing a field from{' '}
+          <code>{'List<T>'}</code> to <code>{'T[]'}</code> or{' '}
+          <code>{'ImmutableArray<T>'}</code> doesn’t touch any initializer.
+          IDE0300-series analyzers will offer to convert old initializers for
+          you.
+        </p>
+        <Callout variant="new">
+          <strong>C# 15 closes the last gap:</strong> you can pass constructor
+          arguments, such as a capacity or a comparer, with a leading{' '}
+          <code>with(...)</code> element. For example,{' '}
+          <code>
+            {
+              'HashSet<string> tags = [with(StringComparer.OrdinalIgnoreCase), "Horror"];'
+            }
+          </code>
+          . See Collection Expression Arguments in Module 8.
+        </Callout>
+        <Exercise
+          id="ans-cs-collexpr"
+          prompt={
+            <>
+              You have <code>string[] newArrivals</code> and{' '}
+              <code>{'List<string> returns'}</code>. Build one{' '}
+              <code>{'List<string>'}</code> containing “Staff pick: Emma”
+              followed by all new arrivals and then all returns.
+            </>
+          }
+        >
+          <Cs
+            code={`List<string> display = ["Staff pick: Emma", .. newArrivals, .. returns];`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic id="t11" no="13" title="Nullable Reference Types">
+        <Tags level="Intermediate" />
         <p>
           It helps to know these are unrelated, despite the similar name, to{' '}
           <strong>nullable value types</strong> (<code>int?</code>, formally{' '}
@@ -744,7 +1124,8 @@ shelf.Add(<span class="str">"Dracula"</span>); shelf.Add(<span class="str">"Fran
         </Callout>
       </Topic>
 
-      <Topic id="t12" no="12" title="Enums & Pattern Matching">
+      <Topic id="t12" no="14" title="Enums & Pattern Matching">
+        <Tags level="Intermediate" />
         <p>
           An <code>enum</code> is really just a named wrapper around an
           underlying integral type (<code>int</code> by default, but you can
@@ -786,11 +1167,27 @@ shelf.Add(<span class="str">"Dracula"</span>); shelf.Add(<span class="str">"Fran
 <span class="kw">if</span> (l <span class="kw">is</span> { DaysOverdue: &gt; 14 } late)
     <span class="ty">Console</span>.WriteLine($<span class="str">"{late.Title} is very late"</span>);`}
         />
+        <Exercise
+          id="ans-cs-patterns"
+          prompt={
+            <>
+              Using a property pattern, return <code>true</code> when a{' '}
+              <code>Loan</code> is overdue <em>and</em> its title starts with
+              “The”, otherwise <code>false</code>, in one expression.
+            </>
+          }
+        >
+          <Cs
+            code={`bool IsOverdueThe(Loan? l) =>
+    l is { Status: LoanStatus.Overdue, Title: var t } && t.StartsWith("The");`}
+          />
+        </Exercise>
       </Topic>
 
       <ModuleTitle>Module 4 — Intermediate Tools</ModuleTitle>
 
-      <Topic id="t13" no="13" title="Delegates & Events">
+      <Topic id="t13" no="15" title="Delegates & Events">
+        <Tags level="Intermediate" />
         <p>
           A delegate isn&apos;t a primitive language feature bolted on —
           it&apos;s a real class the compiler generates for you, with an{' '}
@@ -842,7 +1239,8 @@ loan.Return();`}
         </Callout>
       </Topic>
 
-      <Topic id="t14" no="14" title="Exception Handling">
+      <Topic id="t14" no="16" title="Exception Handling">
+        <Tags level="Intermediate" />
         <p>
           Throwing an exception is genuinely expensive relative to a normal
           return — the runtime has to capture a full stack trace and unwind
@@ -884,9 +1282,19 @@ loan.Return();`}
           types, never a bare <code>catch (Exception)</code> in library code;
           you&apos;ll swallow bugs you should have seen.
         </Callout>
+        <Callout variant="new">
+          <strong>Expected failures don’t need exceptions anymore.</strong> “No
+          copies left” isn’t exceptional, it happens every day. In C# 15 you can
+          return a <strong>union</strong> such as{' '}
+          <code>BorrowResult(Borrowed, NoCopiesLeft, LoanLimitReached)</code>{' '}
+          and let the compiler force every caller to handle each outcome. Keep
+          exceptions for bugs and broken infrastructure. See Union Types in
+          Module 8.
+        </Callout>
       </Topic>
 
-      <Topic id="t15" no="15" title="LINQ Deep Dive">
+      <Topic id="t15" no="17" title="LINQ Deep Dive">
+        <Tags level="Intermediate" />
         <p>
           The reason the exact same LINQ syntax can run either in-process or as
           a SQL query comes down to what a lambda compiles into. Against{' '}
@@ -933,9 +1341,45 @@ books.Add(<span class="kw">new</span>(<span class="str">"Dracula"</span>) { Copi
           LINQ into SQL and runs it in the database — same syntax, very
           different execution model.
         </p>
+        <h4>Newer operators worth knowing</h4>
+        <Cs
+          code={`// .NET 9: count or aggregate per key without materializing groups
+var loansPerMember = loans.CountBy(l => l.MemberId);          // (MemberId, Count) pairs
+foreach (var (i, title) in overdueTitles.Index())             // .NET 9: index + item
+    Console.WriteLine($"{i + 1}. {title}");
+
+// .NET 10: LeftJoin / RightJoin -- every book, with its loan if it has one
+var shelfReport = books.LeftJoin(loans, b => b.Id, l => l.BookId,
+    (b, l) => new { b.Title, OnLoanTo = l?.MemberId });
+
+// .NET 11: FullJoin keeps unmatched items from BOTH sides -- perfect for a stocktake
+var stocktake = catalog.FullJoin(shelfScan, b => b.Isbn, s => s.Isbn,
+    (b, s) => (b?.Title ?? "Not in catalog", s is null ? "Missing from shelf" : "OK"));`}
+        />
+        <Exercise
+          id="ans-cs-linq"
+          prompt={
+            <>
+              From <code>{'List<Loan> loans'}</code>, produce the titles of the
+              three most-overdue loans, longest overdue first. Is your query
+              executed when you declare it, or when you enumerate it?
+            </>
+          }
+        >
+          <Cs
+            code={`var worst = loans
+    .Where(l => l.DaysOverdue > 0)
+    .OrderByDescending(l => l.DaysOverdue)
+    .Take(3)
+    .Select(l => l.Title);          // nothing has run yet: deferred execution
+
+List<string> top3 = worst.ToList(); // runs now`}
+          />
+        </Exercise>
       </Topic>
 
-      <Topic id="t16" no="16" title="Extension Methods (classic)">
+      <Topic id="t16" no="18" title="Extension Methods (classic)">
+        <Tags level="Intermediate" />
         <p>
           Extension methods are pure compiler sugar —{' '}
           <code>book.IsAvailable()</code> compiles to exactly{' '}
@@ -974,11 +1418,18 @@ book.Restock(1).Restock(2); <span class="cm">// chained extension calls</span>
           wins over the extension method — extension methods are a fallback the
           compiler reaches for only when nothing better matches.
         </p>
+        <Callout>
+          This is the “classic” form. C# 14 added <code>extension</code> blocks
+          for extension <em>properties</em>, static members, and operators
+          (Module 7), and C# 15 added extension <em>indexers</em> (Module 8).
+          The <code>this</code>-parameter syntax keeps working unchanged.
+        </Callout>
       </Topic>
 
       <ModuleTitle>Module 5 — Async & Memory</ModuleTitle>
 
-      <Topic id="t17" no="17" title="async / await">
+      <Topic id="t17" no="19" title="async / await">
+        <Tags level="Intermediate" badges={['.NET 11']} />
         <p>
           The compiler transforms an <code>async</code> method into a{' '}
           <strong>state machine</strong> — a generated class that remembers
@@ -1022,11 +1473,73 @@ book.Restock(1).Restock(2); <span class="cm">// chained extension calls</span>
           <code>.Wait()</code> from a UI/ASP.NET context can deadlock — always{' '}
           <code>await</code> instead. Library code typically calls{' '}
           <code>ConfigureAwait(false)</code> to avoid forcing a return to the
-          original context.
+          original context. (ASP.NET Core and console apps have no such context,
+          so app code there doesn’t need it.)
         </Callout>
+        <h4>Async streams: IAsyncEnumerable &amp; await foreach</h4>
+        <p>
+          <code>{'Task<List<T>>'}</code> makes the caller wait for{' '}
+          <em>everything</em>. An async stream yields items as they arrive, so
+          you can start processing the first overdue loan while the rest are
+          still loading:
+        </p>
+        <Cs
+          code={`async IAsyncEnumerable<Loan> ReadOverdueAsync([EnumeratorCancellation] CancellationToken ct = default)
+{
+    for (int page = 1; ; page++)
+    {
+        var batch = await FetchOverduePageAsync(page, ct);   // one network call per page
+        if (batch.Count == 0) yield break;
+        foreach (var loan in batch) yield return loan;
+    }
+}
+
+await foreach (var loan in ReadOverdueAsync(ct))
+    Console.WriteLine($"{loan.Title}: {loan.DaysOverdue} days");`}
+        />
+        <Callout variant="new">
+          <strong>.NET 11 preview: Runtime Async.</strong> Until now, the
+          compiler rewrote every <code>async</code> method into a hidden
+          state-machine class, as described above. With{' '}
+          <code>{'<Features>runtime-async=on</Features>'}</code> in your project
+          file, the <em>runtime</em> handles suspension and resumption instead.
+          That means fewer allocations per <code>await</code>, and stack traces
+          that show your real call chain instead of <code>MoveNext()</code>{' '}
+          frames. Your C# code doesn’t change. It’s still a preview, so measure
+          before enabling it in production.
+        </Callout>
+        <Exercise
+          id="ans-cs-async"
+          prompt={
+            <>
+              What’s wrong with{' '}
+              <code>
+                {
+                  'public async void SendReminders() { await emailer.SendAllAsync(); }'
+                }
+              </code>
+              , and how do you fix it?
+            </>
+          }
+        >
+          <p>
+            <code>async void</code> can’t be awaited, so callers can’t know when
+            it finishes, and an exception inside it goes straight to the
+            synchronization context, often crashing the process. Return{' '}
+            <code>Task</code> instead:{' '}
+            <code>
+              {
+                'public async Task SendRemindersAsync(CancellationToken ct) => await emailer.SendAllAsync(ct);'
+              }
+            </code>
+            . The <code>Async</code> suffix and the{' '}
+            <code>CancellationToken</code> are conventions worth keeping too.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="t18" no="18" title="Span<T> & Memory">
+      <Topic id="t18" no="20" title="Span<T> & Memory">
+        <Tags level="Advanced" />
         <p>
           <code>{'Span<T>'}</code> is a <code>ref struct</code> — a special
           compiler-enforced category of struct that can <em>only</em> ever live
@@ -1063,7 +1576,8 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
         </Callout>
       </Topic>
 
-      <Topic id="t19" no="19" title="IDisposable & Garbage Collection">
+      <Topic id="t19" no="21" title="IDisposable & Garbage Collection">
+        <Tags level="Intermediate" />
         <p>
           The .NET GC is <strong>generational</strong>: new objects start in Gen
           0, which is collected frequently and cheaply (most objects die young —
@@ -1113,7 +1627,8 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
 
       <ModuleTitle>Module 6 — Advanced Language</ModuleTitle>
 
-      <Topic id="t20" no="20" title="Reflection & Attributes">
+      <Topic id="t20" no="22" title="Reflection & Attributes">
+        <Tags level="Advanced" />
         <p>
           Attributes aren&apos;t just compiler decoration — they&apos;re
           compiled directly into the assembly&apos;s metadata table, sitting
@@ -1151,7 +1666,8 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
         </Callout>
       </Topic>
 
-      <Topic id="t21" no="21" title="Source Generators">
+      <Topic id="t21" no="23" title="Source Generators">
+        <Tags level="Advanced" />
         <p>
           A source generator plugs into the compiler pipeline itself: it
           receives the syntax trees of your code as the compiler is building it,
@@ -1188,19 +1704,22 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
         </p>
       </Topic>
 
-      <Topic id="t22" no="22" title="Advanced Pattern Matching & Records">
+      <Topic id="t22" no="24" title="Advanced Pattern Matching & Records">
+        <Tags level="Intermediate" badges={['C# 15']} />
         <p>
           A <code>switch</code> expression with several patterns isn&apos;t
           evaluated as a naive top-to-bottom chain of separate checks the way a
           series of <code>if</code>/<code>else if</code> would be — the compiler
           analyzes all the patterns together and can build an efficient decision
-          structure (grouping by discriminating type or value first), and
-          critically, it performs <strong>exhaustiveness analysis</strong>: for
-          a closed type hierarchy like an <code>abstract record</code> with
-          known subtypes, the compiler warns you if a <code>switch</code>{' '}
-          doesn&apos;t handle every possible case, catching a whole class of
-          &quot;forgot to handle the new event type&quot; bugs at compile time
-          rather than in production.
+          structure (grouping by discriminating type or value first). It also
+          performs <strong>exhaustiveness analysis</strong>: it warns when a{' '}
+          <code>switch</code> expression might not match some input. For enums,
+          booleans, and value ranges it can prove coverage. For an{' '}
+          <code>abstract record</code> it can’t: any other assembly could add a
+          new subtype tomorrow, so a type switch always needs a discard arm (
+          <code>_</code>). That discard is exactly where “forgot to handle the
+          new event type” bugs hide. C# 15’s <code>closed</code> modifier
+          (Module 8) fixes this.
         </p>
         <p>
           Records support inheritance and positional deconstruction, which
@@ -1219,9 +1738,17 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
     Returned(var late)                  =&gt; <span class="ty">Math</span>.Min(replacementCents, late * 25),
     Damaged(<span class="str">"Lost"</span>, _)                =&gt; replacementCents,
     Damaged(_, var repair)              =&gt; repair,
-    _                                   =&gt; 0 <span class="cm">// Renewed costs nothing</span>
+    _                                   =&gt; 0 <span class="cm">// Renewed costs nothing -- but this arm also swallows any FUTURE event type</span>
 };`}
         />
+        <Callout variant="new">
+          <strong>C# 15:</strong> declare the base as{' '}
+          <code>public closed record LoanEvent;</code> and the compiler knows
+          the complete set of direct subtypes. Handle <code>Renewed</code>{' '}
+          explicitly, delete the <code>_</code> arm, and adding a new{' '}
+          <code>Lost</code> event later produces a warning at every switch that
+          forgot it.
+        </Callout>
         <p>List patterns (C# 11+) match sequences directly:</p>
         <Code
           html={`<span class="kw">int</span>[] recentFines = { 0, 0, 75 };
@@ -1230,7 +1757,8 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
         />
       </Topic>
 
-      <Topic id="t23" no="23" title="Threading & Parallelism">
+      <Topic id="t23" no="25" title="Threading & Parallelism">
+        <Tags level="Advanced" badges={['C# 13']} />
         <p>
           <code>Task.Run</code> and <code>Parallel.For</code> both draw from the
           same shared <strong>thread pool</strong> rather than spinning up a
@@ -1250,7 +1778,9 @@ Span&lt;<span class="kw">int</span>&gt; stackBuffer = stackalloc <span class="kw
           shared mutable state from race conditions.
         </p>
         <Code
-          html={`<span class="kw">private</span> <span class="kw">readonly</span> <span class="kw">object</span> _lock = <span class="kw">new</span>();
+          html={`<span class="cm">// C# 13 / .NET 9+: a dedicated Lock type -- faster than locking on a plain object,</span>
+<span class="cm">// and the compiler warns if you accidentally lock on it as an object</span>
+<span class="kw">private</span> <span class="kw">readonly</span> Lock _lock = <span class="kw">new</span>();
 <span class="kw">private</span> <span class="kw">int</span> _copiesAvailable;
 
 <span class="kw">void</span> ReturnCopiesSafely(<span class="kw">int</span> count)
@@ -1277,12 +1807,13 @@ Interlocked.Increment(<span class="kw">ref</span> _loanCount);`}
         </Callout>
       </Topic>
 
-      <ModuleTitle>Module 7 — C# 14: What&apos;s New</ModuleTitle>
+      <ModuleTitle>Module 7 — C# 14: Recent Additions</ModuleTitle>
 
-      <Topic id="t24" no="24" title="Extension Members — the headline feature">
+      <Topic id="t24" no="26" title="Extension Members — the headline feature">
+        <Tags level="Intermediate" badges={['C# 14']} />
         <p>
           The design motivation matters here: pre-C#14 extension methods were
-          purely a call-site trick (Module 4, Topic 16) — great for adding
+          purely a call-site trick (Module 4, Topic 18) — great for adding
           behavior, useless for adding a property-like read. Library authors
           wanting <code>myThing.SomeComputedValue</code> syntax on a type they
           didn&apos;t own had no clean option; they either lived with
@@ -1329,9 +1860,16 @@ Interlocked.Increment(<span class="kw">ref</span> _loanCount);`}
           than <code>book.IsAvailable()</code>, especially when there&apos;s no
           side effect.
         </p>
+        <Callout>
+          C# 15 extends the same block syntax to <strong>indexers</strong>, so{' '}
+          <code>shelf[&quot;978-0141439846&quot;]</code> can look up a book on a{' '}
+          <code>{'IReadOnlyList<Book>'}</code> you don’t own. See Extension
+          Indexers in Module 8.
+        </Callout>
       </Topic>
 
-      <Topic id="t25" no="25" title="Null-Conditional Assignment">
+      <Topic id="t25" no="27" title="Null-Conditional Assignment">
+        <Tags level="Beginner" badges={['C# 14']} />
         <p>
           This closes an asymmetry that existed since <code>?.</code> was
           introduced in C# 6: reading was null-safe, writing was not, forcing an
@@ -1360,13 +1898,14 @@ maybeBook?.CopiesAvailable = 3; <span class="cm">// no-op if maybeBook is null</
 
       <Topic
         id="t26"
-        no="26"
+        no="28"
         title={
           <>
             The <code>field</code> Keyword
           </>
         }
       >
+        <Tags level="Beginner" badges={['C# 14']} />
         <p>
           Before this, the moment you needed even one line of logic in a setter,
           you lost the auto-property&apos;s conciseness entirely and had to fall
@@ -1416,10 +1955,11 @@ maybeBook?.CopiesAvailable = 3; <span class="cm">// no-op if maybeBook is null</
         </p>
       </Topic>
 
-      <Topic id="t27" no="27" title="Partial Events & Constructors">
+      <Topic id="t27" no="29" title="Partial Events & Constructors">
+        <Tags level="Advanced" badges={['C# 14']} />
         <p>
           This feature exists almost entirely for the benefit of source
-          generators (Topic 21): a generator can now declare the
+          generators (Topic 23): a generator can now declare the
           &quot;shape&quot; of a constructor or event that your hand-written
           partial class implements, or vice versa — your code declares the
           signature and a generator fills in the body. Before C# 14, generators
@@ -1457,9 +1997,10 @@ maybeBook?.CopiesAvailable = 3; <span class="cm">// no-op if maybeBook is null</
 
       <Topic
         id="t28"
-        no="28"
+        no="30"
         title="User-Defined Compound Assignment Operators"
       >
+        <Tags level="Advanced" badges={['C# 14']} />
         <p>
           Prior to C# 14, <code>+=</code> on a type with an overloaded{' '}
           <code>+</code> was purely syntactic — the compiler always expanded it
@@ -1496,9 +2037,10 @@ fine -= 5000; <span class="cm">// clamps to 0 (paid in full)</span>`}
 
       <Topic
         id="t29"
-        no="29"
-        title="Span Conversions, nameof, Lambdas & File-Based Apps"
+        no="31"
+        title="Span Conversions, nameof & Lambda Modifiers"
       >
+        <Tags level="Intermediate" badges={['C# 14']} />
         <p>
           None of these individually is a big paradigm shift — they&apos;re
           friction removal, and that&apos;s the point of this cluster. The
@@ -1507,11 +2049,11 @@ fine -= 5000; <span class="cm">// clamps to 0 (paid in full)</span>`}
           context; <code>nameof</code> on unbound generics closes an
           inconsistency where you could already write{' '}
           <code>{'nameof(List<int>)'}</code> but not the more general{' '}
-          <code>{'nameof(List<>)'}</code>; file-based apps target the exact
-          friction of &quot;I want to try a five-line idea&quot; requiring a
-          full project scaffold first. Taken together with the rest of Module 7,
-          C# 14 reads as a release focused on sanding down everyday rough edges
-          rather than introducing new ways to structure programs.
+          <code>{'nameof(List<>)'}</code>; lambda parameter modifiers drop type
+          annotations the compiler could already infer from the delegate. Taken
+          together with the rest of Module 7, C# 14 reads as a release focused
+          on sanding down everyday rough edges, which makes the bigger
+          structural features of C# 15 in the next module stand out.
         </p>
         <p>A cluster of smaller-but-genuinely-handy additions:</p>
         <Code
@@ -1522,19 +2064,516 @@ ReadOnlySpan&lt;<span class="kw">int</span>&gt; slice = dailyLoans[..3];
 <span class="cm">// nameof on an unbound generic type</span>
 <span class="ty">Console</span>.WriteLine(<span class="kw">nameof</span>(List&lt;&gt;)); <span class="cm">// "List"</span>
 
-<span class="cm">// modifiers on simple lambda parameters</span>
-<span class="kw">var</span> tryParseWrapper = (<span class="kw">string</span> s, <span class="kw">out</span> <span class="kw">int</span> result) =&gt; <span class="kw">int</span>.TryParse(s, <span class="kw">out</span> result);`}
+<span class="cm">// modifiers on simple lambda parameters: 'out' without spelling out the types</span>
+<span class="kw">delegate</span> <span class="kw">bool</span> TryParse&lt;T&gt;(<span class="kw">string</span> text, <span class="kw">out</span> T result);
+TryParse&lt;<span class="kw">int</span>&gt; parse = (text, <span class="kw">out</span> result) =&gt; <span class="kw">int</span>.TryParse(text, <span class="kw">out</span> result);
+<span class="cm">// before C# 14 this needed: (string text, out int result) =&gt; ...</span>`}
         />
         <p>
-          Together with the file-based apps preprocessor directives from Module
-          1, these round out C# 14 as a release focused on removing everyday
-          friction rather than adding big new paradigms.
+          These round out C# 14 as a release focused on removing everyday
+          friction rather than adding big new paradigms. (File-based apps, often
+          mentioned alongside C# 14, are an SDK feature. They’re covered in
+          Module 1.)
         </p>
       </Topic>
 
-      <ModuleTitle>Module 8 — Rounding Out the Language</ModuleTitle>
+      <ModuleTitle>Module 8 — C# 15: What&apos;s New</ModuleTitle>
 
-      <Topic id="t30" no="30" title="Arrays">
+      <Topic id="unions" no="32" title="Union Types — the headline feature">
+        <Tags level="Intermediate" badges={['C# 15', '.NET 11']} />
+        <p>
+          For twenty years, C# had no direct way to say “this value is{' '}
+          <em>exactly one of</em> these types”. Developers simulated it with an
+          abstract base class or marker interface (open to anyone, so never
+          exhaustive), with exceptions (invisible in the method signature), or
+          with libraries like <code>OneOf</code>. C# 15’s{' '}
+          <strong>union types</strong> make it a language feature. A union lists
+          its <em>case types</em>, every case type converts to it implicitly,
+          and a <code>switch</code> that handles every case needs no default
+          arm.
+        </p>
+        <Cs
+          code={`public record Borrowed(Loan Loan);
+public record NoCopiesLeft(string Title, DateOnly? NextDueBack);
+public record LoanLimitReached(int Active, int Max);
+
+public union BorrowResult(Borrowed, NoCopiesLeft, LoanLimitReached);
+
+BorrowResult Borrow(Book book, Member member)
+{
+    if (book.CopiesAvailable == 0) return new NoCopiesLeft(book.Title, NextDueBack(book)); // implicit conversion
+    if (member.ActiveLoans >= 5)   return new LoanLimitReached(member.ActiveLoans, 5);
+    return new Borrowed(CreateLoan(book, member));
+}
+
+string message = Borrow(dracula, ada) switch
+{
+    Borrowed b         => $"Enjoy {b.Loan.Title}! Due {b.Loan.DueOn:d}",
+    NoCopiesLeft n     => $"{n.Title} is out. Next copy back {n.NextDueBack:d}",
+    LoanLimitReached l => $"You already have {l.Active} of {l.Max} loans",
+    null               => "No result",   // see "default" below
+};`}
+        />
+        <h4>What the compiler actually generates</h4>
+        <p>
+          A <code>union</code> declaration becomes a <strong>struct</strong>{' '}
+          marked <code>[Union]</code> that implements <code>IUnion</code>. It
+          has one public constructor per case type and a single{' '}
+          <code>object? Value</code> property that holds the case value
+          (value-type cases are boxed). A type pattern like{' '}
+          <code>Borrowed b</code> tests the <em>contents</em>, not the union
+          itself. The supporting types ship in the .NET 11 runtime, so unions
+          need <code>net11.0</code>.
+        </p>
+        <Callout variant="warn">
+          <strong>
+            Gotcha: <code>default</code> is empty.
+          </strong>{' '}
+          Because a union is a struct, <code>default(BorrowResult)</code> (an
+          uninitialized field or array element) contains <code>null</code>. The
+          compiler may not warn about it, and a switch without a{' '}
+          <code>null</code> arm throws <code>SwitchExpressionException</code> on
+          it. Prefer a <code>null</code> arm over <code>_</code>: it handles the
+          empty case <em>and</em> keeps the warning when someone adds a new case
+          type.
+        </Callout>
+        <h4>More shapes</h4>
+        <Cs
+          code={`// primitives and strings as cases
+public union BookIdOrIsbn(int, string);
+BookIdOrIsbn key = "978-0142437247";
+
+// generic unions
+public record None;
+public record Some<T>(T Value);
+public union Option<T>(None, Some<T>);
+
+// a body can add members (no instance fields or auto-properties)
+public union Fee(LateFee, DamageFee)
+{
+    public int Cents => this switch
+    {
+        LateFee l   => l.Days * 25,
+        DamageFee d => d.RepairCents,
+        null        => 0,
+    };
+}`}
+        />
+        <RefTable
+          headers={['Before C# 15', 'With unions']}
+          rows={[
+            [
+              'Throw exceptions for expected outcomes',
+              'Outcomes are in the return type; the caller must handle each one',
+            ],
+            [
+              'Abstract base class / marker interface',
+              'Closed set, exhaustive switch, no shared base type needed',
+            ],
+            [
+              <>
+                <code>object</code> parameter plus runtime type checks
+              </>,
+              <>
+                <code>BookIdOrIsbn</code> accepts only the listed types, at
+                compile time
+              </>,
+            ],
+          ]}
+        />
+        <Callout variant="new">
+          <strong>Across .NET 11:</strong> <code>System.Text.Json</code>{' '}
+          serializes unions, and ASP.NET Core accepts and returns them in JSON
+          bodies, documented as <code>anyOf</code> in OpenAPI. Need a
+          class-based union or a custom storage layout to avoid boxing? Any type
+          with <code>[Union]</code>, single-parameter constructors, and a{' '}
+          <code>Value</code> property follows the same “union pattern”.
+        </Callout>
+        <Exercise
+          id="ans-cs-unions"
+          prompt={
+            <>
+              Returning a book can end three ways: on time, late (with a fine in
+              cents), or “already returned” (with the date). Declare the union
+              and write a <code>Receipt(ReturnResult r)</code> switch expression
+              that handles every case, including <code>null</code>.
+            </>
+          }
+        >
+          <Cs
+            code={`public record OnTime(string Title);
+public record Late(string Title, int FineCents);
+public record AlreadyReturned(string Title, DateOnly On);
+
+public union ReturnResult(OnTime, Late, AlreadyReturned);
+
+string Receipt(ReturnResult r) => r switch
+{
+    OnTime o          => $"Thanks for returning {o.Title}",
+    Late l            => $"{l.Title} was late: {l.FineCents / 100m:C} fine",
+    AlreadyReturned a => $"{a.Title} was already returned on {a.On:d}",
+    null              => "Nothing to return",
+};`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic id="closed" no="33" title="Closed Hierarchies">
+        <Tags level="Intermediate" badges={['C# 15']} />
+        <p>
+          Unions compose types that already exist. When you <em>own</em> a
+          family of related types with a shared base, mark the base{' '}
+          <code>closed</code>. Only code in the same assembly can derive from
+          it, so the compiler knows every direct subtype and can finally prove a
+          switch exhaustive. This fixes the gap described in Advanced Pattern
+          Matching (Module 6).
+        </p>
+        <Cs
+          code={`public closed record LoanEvent;                    // implicitly abstract
+public record Returned(int DaysLate) : LoanEvent;
+public record Renewed(int ExtraDays) : LoanEvent;
+public record Damaged(string Severity, int RepairCents) : LoanEvent;
+
+int FineCents(int replacementCents, LoanEvent e) => e switch
+{
+    Returned(<= 0)        => 0,
+    Returned(var late)    => Math.Min(replacementCents, late * 25),
+    Renewed               => 0,
+    Damaged("Lost", _)    => replacementCents,
+    Damaged(_, var repair) => repair,
+    // no "_" arm: add "record Lost : LoanEvent" later and this switch warns
+};`}
+        />
+        <ul>
+          <li>
+            <code>closed</code> is a contextual keyword on classes and records.
+            A closed class is implicitly <code>abstract</code> and can’t also be{' '}
+            <code>sealed</code>, <code>static</code>, or explicitly{' '}
+            <code>abstract</code>.
+          </li>
+          <li>
+            It isn’t transitive. A non-closed subtype can still be extended
+            elsewhere, so mark intermediate levels <code>closed</code> too if
+            you want exhaustiveness all the way down.
+          </li>
+          <li>
+            <code>System.Text.Json</code> can infer polymorphism from a closed
+            hierarchy with{' '}
+            <code>[JsonPolymorphic(InferClosedTypePolymorphism = true)]</code>,
+            with no <code>[JsonDerivedType]</code> list to keep in sync.
+          </li>
+        </ul>
+        <RefTable
+          headers={['Use a union when…', 'Use a closed hierarchy when…']}
+          rows={[
+            [
+              <>
+                The cases are unrelated or pre-existing types (<code>int</code>{' '}
+                or <code>string</code>, three records from different modules)
+              </>,
+              'The cases are one concept with shared members, declared together in your assembly',
+            ],
+          ]}
+        />
+        <Exercise
+          id="ans-cs-closed"
+          prompt={
+            <>
+              Model a book copy’s state as a closed hierarchy:{' '}
+              <code>OnShelf</code>, <code>OnLoan(DateOnly DueOn)</code>,{' '}
+              <code>InRepair(string Reason)</code>. Then write{' '}
+              <code>CanBorrow</code> without a discard arm.
+            </>
+          }
+        >
+          <Cs
+            code={`public closed record CopyState;
+public record OnShelf : CopyState;
+public record OnLoan(DateOnly DueOn) : CopyState;
+public record InRepair(string Reason) : CopyState;
+
+bool CanBorrow(CopyState s) => s switch
+{
+    OnShelf  => true,
+    OnLoan   => false,
+    InRepair => false,
+};`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic id="collargs" no="34" title="Collection Expression Arguments">
+        <Tags level="Beginner" badges={['C# 15']} />
+        <p>
+          Collection expressions (Module 3) had one gap: you couldn’t pass
+          constructor arguments. That forced a fallback to{' '}
+          <code>
+            {'new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ... }'}
+          </code>{' '}
+          whenever you needed a comparer or capacity. C# 15 lets a leading{' '}
+          <code>with(...)</code> element carry those arguments.
+        </p>
+        <Cs
+          code={`// genres typed by humans: "Horror", "horror", and "HORROR" are one genre
+HashSet<string> genres = [with(StringComparer.OrdinalIgnoreCase), "Horror", "horror", "Gothic"];
+Console.WriteLine(genres.Count);   // 2
+
+// pre-size a list you're about to fill, then spread into it
+List<string> titles = [with(capacity: books.Count), .. books.Select(b => b.Title)];`}
+        />
+        <p>
+          <code>with(...)</code> must be the <em>first</em> element. It supplies
+          arguments to the target type’s constructor, or to its
+          collection-builder <code>Create</code> method, which can now take
+          extra parameters before its <code>{'ReadOnlySpan<T>'}</code>.
+        </p>
+        <Callout variant="warn">
+          A method literally named <code>with</code> used inside a collection
+          expression now binds as constructor arguments. If you really meant to
+          call your method, write <code>@with(...)</code>.
+        </Callout>
+        <Exercise
+          id="ans-cs-collargs"
+          prompt={
+            <>
+              Build a <code>{'HashSet<string>'}</code> of member emails that
+              treats <code>Ada@Example.com</code> and{' '}
+              <code>ada@example.com</code> as the same, pre-filled from{' '}
+              <code>members.Select(m =&gt; m.Email)</code>.
+            </>
+          }
+        >
+          <Cs
+            code={`HashSet<string> emails = [with(StringComparer.OrdinalIgnoreCase), .. members.Select(m => m.Email)];`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic id="extindexers" no="35" title="Extension Indexers">
+        <Tags level="Intermediate" badges={['C# 15']} />
+        <p>
+          C# 14’s <code>extension</code> blocks (Module 7) added properties,
+          static members, and operators. Indexers were the missing piece, and C#
+          15 adds them. Because an indexer is always an instance member, the
+          block needs a <em>named</em> receiver.
+        </p>
+        <Cs
+          code={`public static class ShelfExtensions
+{
+    extension(IReadOnlyList<Book> shelf)
+    {
+        // look a book up by ISBN, as if IReadOnlyList<Book> had this indexer built in
+        public Book? this[string isbn] => shelf.FirstOrDefault(b => b.Isbn == isbn);
+    }
+}
+
+IReadOnlyList<Book> shelf = LoadShelf("Riverside-3B");
+Book? dracula = shelf["978-0141439846"];   // the int indexer still works too: shelf[0]`}
+        />
+        <p>
+          As with every extension member, a real instance indexer with a
+          matching signature always wins. Extensions are the fallback the
+          compiler reaches for only when nothing on the type itself fits.
+        </p>
+      </Topic>
+
+      <Topic id="labeled" no="36" title="Labeled break & continue">
+        <Tags level="Beginner" badges={['C# 15']} />
+        <p>
+          Breaking out of an <em>outer</em> loop from inside an inner one used
+          to need a Boolean flag checked at every level, or a <code>goto</code>.
+          Now you can put a label on the loop and name it on the jump:
+        </p>
+        <Cs
+          code={`Book? found = null;
+
+shelves: foreach (var shelf in branch.Shelves)
+{
+    if (shelf.IsUnderRepair) continue;          // unlabeled: same as always
+
+    foreach (var book in shelf.Books)
+    {
+        if (book.IsReferenceOnly) continue shelves;   // skip the rest of THIS shelf
+        if (book.Isbn == wantedIsbn)
+        {
+            found = book;
+            break shelves;                            // stop searching ALL shelves
+        }
+    }
+}`}
+        />
+        <p>
+          The label goes directly on the loop or <code>switch</code> statement
+          it names. Without a label, <code>break</code> and{' '}
+          <code>continue</code> behave exactly as before. The new{' '}
+          <strong>IDE0410</strong> analyzer spots flag-variable and{' '}
+          <code>goto</code> patterns you can now replace.
+        </p>
+        <Exercise
+          id="ans-cs-labeled"
+          prompt={
+            <>
+              Given <code>int[][] finesByMonth</code> (one array of fines per
+              month), find the first month that contains a fine over 2000 cents,
+              and stop scanning immediately when you do.
+            </>
+          }
+        >
+          <Cs
+            code={`int? firstBadMonth = null;
+
+months: for (int m = 0; m < finesByMonth.Length; m++)
+{
+    foreach (var fine in finesByMonth[m])
+    {
+        if (fine > 2000)
+        {
+            firstBadMonth = m + 1;
+            break months;
+        }
+    }
+}`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic
+        id="cs15more"
+        no="37"
+        title="Static Interface Members on Older Runtimes & the Memory-Safety Preview"
+      >
+        <Tags level="Advanced" badges={['C# 15', 'Preview']} />
+        <h4>Non-virtual static interface members, anywhere</h4>
+        <p>
+          Static helper methods on interfaces used to require a runtime with
+          default-interface-member support. In C# 15, <em>non-virtual</em>{' '}
+          static members work even when you target older runtimes, which helps
+          library authors who multi-target:
+        </p>
+        <Cs
+          code={`public interface IMeasurement
+{
+    public static double ToMeters(double centimeters) => centimeters / 100;
+}
+
+var shelfWidth = IMeasurement.ToMeters(250);   // 2.5`}
+        />
+        <p>
+          Instance default implementations, <code>static abstract</code>/
+          <code>static virtual</code> members, and protected interface members
+          still need runtime support.
+        </p>
+        <h4>Memory safety (preview)</h4>
+        <p>
+          The .NET 11 SDK starts a multi-release effort to redefine{' '}
+          <code>unsafe</code>. Today, merely <em>declaring</em> a pointer
+          requires an unsafe context. Under the new model, only operations that
+          actually <em>access</em> memory through a pointer do, so they stand
+          out to reviewers and auditors.
+        </p>
+        <Cs
+          code={`// with <LangVersion>preview</LangVersion>:
+int copies = 42;
+int* p = &copies;               // no longer requires unsafe: declaring/taking an address is harmless
+int value = unsafe(*p);         // dereferencing still does -- now possible as a single expression`}
+        />
+        <p>
+          With the <code>updated-memory-safety-rules</code> feature flag,{' '}
+          <code>unsafe</code> on a member means “callers must be in an unsafe
+          context”, so the audit obligation flows to every call site, and a new{' '}
+          <code>safe</code> keyword marks vetted <code>extern</code> members.
+          It’s preview-only and requires <code>AllowUnsafeBlocks</code>.
+          Experiment with it, but don’t ship it yet.
+        </p>
+      </Topic>
+
+      <Topic id="upgrade15" no="38" title="Upgrading to C# 15">
+        <Tags level="Intermediate" badges={['C# 15', '.NET 11']} />
+        <p>
+          The language version follows the target framework. Retarget to{' '}
+          <code>net11.0</code> and you get C# 15. Unions also need the .NET 11
+          runtime, because <code>UnionAttribute</code> and <code>IUnion</code>{' '}
+          ship there.
+        </p>
+        <Code
+          html={`&lt;PropertyGroup&gt;
+  &lt;TargetFramework&gt;net11.0&lt;/TargetFramework&gt;
+  <span class="cm">&lt;!-- no LangVersion needed; only the memory-safety preview needs "preview" --&gt;</span>
+&lt;/PropertyGroup&gt;`}
+        />
+        <h4>Source-breaking changes to check</h4>
+        <RefTable
+          headers={['Change', 'Symptom', 'Fix']}
+          rows={[
+            [
+              <>
+                <code>union</code> and <code>closed</code> are contextual
+                keywords in declarations
+              </>,
+              <>
+                A type named <code>union</code>/<code>closed</code> now fails to
+                parse (CS9370, CS9380, CS1519)
+              </>,
+              <>
+                Escape it: <code>@union</code>, <code>@closed</code>
+              </>,
+            ],
+            [
+              <>
+                <code>with(...)</code> as the first collection-expression
+                element
+              </>,
+              'A call to your own method named with now binds as constructor arguments',
+              <code>@with(...)</code>,
+            ],
+            [
+              <>
+                Span-typed collection expressions are scoped to their{' '}
+                <em>block</em>
+              </>,
+              <>
+                Assigning <code>{'Span<int> items = [x];'}</code> to an outer{' '}
+                <code>scoped</code> variable now errors
+              </>,
+              'Use an array, or move the expression to the outer scope',
+            ],
+            [
+              <>
+                <code>nameof(this.P)</code> inside attributes
+              </>,
+              'Now an error, as the spec always said',
+              <code>nameof(P)</code>,
+            ],
+            [
+              <>
+                <code>&amp;&amp;</code>/<code>||</code> with an interface-typed
+                left operand and a <code>dynamic</code> right operand
+              </>,
+              'Compile-time error CS7083 (it failed at run time before)',
+              'Cast the left operand to a concrete type or dynamic',
+            ],
+          ]}
+        />
+        <Callout>
+          Turn on <code>{'<AnalysisLevel>latest</AnalysisLevel>'}</code>. In the
+          .NET 11 SDK it really means the .NET 11 rules (it silently used .NET
+          9’s before). Then let the IDE’s quick fixes modernize code: use
+          collection expressions (IDE0300 family), labeled jumps (IDE0410), and
+          so on. Run the test suite before and after.
+        </Callout>
+        <Callout variant="warn">
+          One <em>runtime</em> behavior change catches people:{' '}
+          <code>double</code>→<code>decimal</code> conversions are now correctly
+          rounded, so <code>(decimal)1.23</code> (a <code>double</code> literal)
+          may not equal <code>1.23m</code> exactly. Use <code>decimal</code>{' '}
+          literals for money, always.
+        </Callout>
+      </Topic>
+
+      <ModuleTitle>Module 9 — Rounding Out the Language</ModuleTitle>
+
+      <Topic id="t30" no="39" title="Arrays">
+        <Tags level="Beginner" />
         <p>
           Arrays sit at the very bottom of the collection hierarchy —{' '}
           <code>{'List<T>'}</code> is literally implemented as a resizable
@@ -1571,7 +2610,8 @@ jagged[1] = <span class="kw">new</span>[] { 1, 2, 3 };`}
         </Callout>
       </Topic>
 
-      <Topic id="t31" no="31" title="Strings Deep Dive">
+      <Topic id="t31" no="40" title="Strings Deep Dive">
+        <Tags level="Beginner" />
         <p>
           Every C# string is a UTF-16 sequence of <code>char</code> values,
           immutable from the moment it&apos;s created — any operation that looks
@@ -1611,7 +2651,8 @@ jagged[1] = <span class="kw">new</span>[] { 1, 2, 3 };`}
         />
       </Topic>
 
-      <Topic id="t32" no="32" title="Tuples & Deconstruction">
+      <Topic id="t32" no="41" title="Tuples & Deconstruction">
+        <Tags level="Beginner" />
         <p>
           Modern C# value tuples (the <code>(int, bool)</code> syntax) are
           actually the <code>System.ValueTuple</code> struct under the hood — a
@@ -1646,7 +2687,8 @@ jagged[1] = <span class="kw">new</span>[] { 1, 2, 3 };`}
         </p>
       </Topic>
 
-      <Topic id="t33" no="33" title="Operator Overloading & Equality">
+      <Topic id="t33" no="42" title="Operator Overloading & Equality">
+        <Tags level="Intermediate" />
         <p>
           C# actually has <em>three</em> separate, easily confused notions of
           equality for any type: reference equality (
@@ -1698,7 +2740,8 @@ jagged[1] = <span class="kw">new</span>[] { 1, 2, 3 };`}
         </p>
       </Topic>
 
-      <Topic id="t34" no="34" title="Indexers">
+      <Topic id="t34" no="43" title="Indexers">
+        <Tags level="Intermediate" badges={['C# 15']} />
         <p>
           An indexer is really just a specially named property — the compiler
           generates <code>get_Item</code>/<code>set_Item</code> methods, the
@@ -1731,19 +2774,26 @@ jagged[1] = <span class="kw">new</span>[] { 1, 2, 3 };`}
 shelf[<span class="str">"Dracula"</span>] = 2;
 <span class="ty">Console</span>.WriteLine(shelf[<span class="str">"Dracula"</span>]); <span class="cm">// 2</span>`}
         />
+        <Callout variant="new">
+          <strong>C# 15:</strong> you can now add an indexer to a type you{' '}
+          <em>don’t</em> own with an <code>extension</code> block, e.g.{' '}
+          <code>shelf[isbn]</code> on any <code>{'IReadOnlyList<Book>'}</code>.
+          See Extension Indexers in Module 8.
+        </Callout>
       </Topic>
 
-      <Topic id="t35" no="35" title="Iterators (yield return)">
+      <Topic id="t35" no="44" title="Iterators (yield return)">
+        <Tags level="Intermediate" />
         <p>
           <code>yield return</code> is compiler-generated state-machine magic in
-          the same family as <code>async</code>/<code>await</code> (Topic 17) —
+          the same family as <code>async</code>/<code>await</code> (Topic 19) —
           the method you write is transformed into a hidden class implementing{' '}
           <code>{'IEnumerator<T>'}</code>, whose <code>MoveNext()</code> resumes
           execution exactly where the last <code>yield return</code> left off,
           remembering local variables in between calls the same way a paused
           coroutine would. This is precisely how <code>Where</code>,{' '}
           <code>Select</code>, and the rest of LINQ achieve their lazy,
-          deferred-execution behavior (Topic 15) internally — they&apos;re
+          deferred-execution behavior (Topic 17) internally — they&apos;re
           implemented as iterator methods, pulling one item at a time only when
           something actually asks for the next one.
         </p>
@@ -1769,7 +2819,8 @@ shelf[<span class="str">"Dracula"</span>] = 2;
         />
       </Topic>
 
-      <Topic id="t36" no="36" title="Boxing, Unboxing, Checked/Unchecked">
+      <Topic id="t36" no="45" title="Boxing, Unboxing, Checked/Unchecked">
+        <Tags level="Intermediate" />
         <p>
           Boxing exists because .NET&apos;s type system needs a way to treat
           every value type as an <code>object</code> when needed (pre-generics
@@ -1778,7 +2829,7 @@ shelf[<span class="str">"Dracula"</span>] = 2;
           copy of the value type&apos;s bits, tagged with its actual type, so
           reflection and virtual dispatch work on it like any other object.
           Every one of those allocations adds GC pressure, which is exactly the
-          cost generics (Topic 9) were introduced to eliminate for the common
+          cost generics (Topic 10) were introduced to eliminate for the common
           cases. Integer overflow wrapping silently (rather than throwing) is a
           deliberate default for performance — the runtime doesn&apos;t check
           every arithmetic operation unless you opt in with <code>checked</code>
@@ -1810,7 +2861,8 @@ shelf[<span class="str">"Dracula"</span>] = 2;
         />
       </Topic>
 
-      <Topic id="t37" no="37" title="Namespaces & Usings">
+      <Topic id="t37" no="46" title="Namespaces & Usings">
+        <Tags level="Beginner" />
         <p>
           Namespaces are purely a compile-time organizational tool — they
           don&apos;t exist as a runtime concept the way types do; a fully
@@ -1849,7 +2901,8 @@ shelf[<span class="str">"Dracula"</span>] = 2;
         </p>
       </Topic>
 
-      <Topic id="t38" no="38" title="Closures & Anonymous Types">
+      <Topic id="t38" no="47" title="Closures & Anonymous Types">
+        <Tags level="Intermediate" />
         <p>
           A closure works by the compiler secretly generating a hidden class to
           hold any local variable a lambda references from its enclosing scope —
@@ -1901,9 +2954,10 @@ shelf[<span class="str">"Dracula"</span>] = 2;
 
       <Topic
         id="t39"
-        no="39"
+        no="48"
         title="required Members, Raw Strings, Generic Math"
       >
+        <Tags level="Intermediate" />
         <p>
           <code>required</code> is a compile-time-only guarantee, enforced by
           the compiler at every object-creation call site — it adds no runtime
@@ -1950,49 +3004,320 @@ T SumAll&lt;T&gt;(List&lt;T&gt; values) <span class="kw">where</span> T : System
         </p>
       </Topic>
 
-      <ModuleTitle>Module 9 — Capstone</ModuleTitle>
+      <ModuleTitle>Module 10 — Practical C#</ModuleTitle>
 
-      <Topic id="t40" no="40" title="Build Something Fun">
+      <Topic id="json" no="49" title="Files & JSON with System.Text.Json">
+        <Tags level="Beginner" badges={['.NET 11']} />
         <p>
-          Reading through 39 topics builds recognition; building something is
-          what turns that into fluency you can actually reach for under pressure
-          — deciding for yourself when a <code>record</code> beats a{' '}
-          <code>class</code>, noticing you&apos;ve written the same LINQ chain
-          three times and pulling it into an extension method, hitting a real{' '}
-          <code>NullReferenceException</code> and knowing exactly which topic
-          above explains it. None of that judgment shows up from re-reading; it
-          shows up from writing code that&apos;s yours, breaking it, and fixing
-          it.
+          Real programs read and write data. In modern .NET that almost always
+          means <code>System.IO</code> for files and{' '}
+          <code>System.Text.Json</code> for JSON. Both are built in, with no
+          packages needed.
         </p>
+        <Cs
+          code={`public record Book(string Title, string Isbn, int PublishedYear, int CopiesAvailable);
+
+var options = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true }; // camelCase
+
+// save the catalog
+List<Book> catalog = [new("Dracula", "978-0141439846", 1897, 2), new("Emma", "978-0141439587", 1815, 1)];
+string path = Path.Combine(AppContext.BaseDirectory, "catalog.json");   // never hard-code path separators
+await File.WriteAllTextAsync(path, JsonSerializer.Serialize(catalog, options));
+
+// load it back -- records deserialize through their constructors
+await using var stream = File.OpenRead(path);
+var loaded = await JsonSerializer.DeserializeAsync<List<Book>>(stream, options) ?? [];
+Console.WriteLine($"{loaded.Count} books, {loaded.Sum(b => b.CopiesAvailable)} copies on the shelf");`}
+        />
+        <h4>Source generation: faster startup, trimming- and AOT-safe</h4>
+        <Cs
+          code={`[JsonSerializable(typeof(List<Book>))]
+internal partial class CatalogJson : JsonSerializerContext { }
+
+var books = JsonSerializer.Deserialize(json, CatalogJson.Default.ListBook);  // no reflection at run time`}
+        />
+        <Callout variant="new">
+          <strong>New in .NET 11:</strong> <code>System.Text.Json</code>{' '}
+          serializes <strong>C# 15 unions</strong> (a{' '}
+          <code>union BookIdOrIsbn(int, string)</code> becomes just{' '}
+          <code>3</code> or <code>&quot;978-…&quot;</code>; record cases can be
+          told apart by their property names with{' '}
+          <code>JsonUnionTypeStructuralClassifier</code>). It can infer
+          polymorphism from <strong>closed hierarchies</strong>, and it writes{' '}
+          <strong>JSON Lines</strong> (one object per line) from an{' '}
+          <code>IAsyncEnumerable</code> with{' '}
+          <code>SerializeAsyncEnumerable(..., topLevelValues: true)</code>.
+        </Callout>
+        <Exercise
+          id="ans-cs-json"
+          prompt={
+            <>
+              Read <code>catalog.json</code>, then write only the books with no
+              copies available to <code>waitlist.json</code>. What happens if{' '}
+              <code>catalog.json</code> doesn’t exist?
+            </>
+          }
+        >
+          <Cs
+            code={`var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+var all = JsonSerializer.Deserialize<List<Book>>(await File.ReadAllTextAsync("catalog.json"), options) ?? [];
+List<Book> waitlist = [.. all.Where(b => b.CopiesAvailable == 0)];
+await File.WriteAllTextAsync("waitlist.json", JsonSerializer.Serialize(waitlist, options));`}
+          />
+          <p>
+            A missing file throws <code>FileNotFoundException</code>. That’s
+            exceptional for a required config file, but for an optional one,
+            check <code>File.Exists</code> first or catch that specific
+            exception, never a bare <code>catch</code>.
+          </p>
+        </Exercise>
+      </Topic>
+
+      <Topic id="testing" no="50" title="Unit Testing with xUnit v3">
+        <Tags level="Intermediate" badges={['.NET 11']} />
         <p>
-          The best way to make all of the above stick is a small project that
-          forces you to combine records, pattern matching, LINQ, async, and at
-          least one C# 14 feature on purpose — not just read about them.
+          Tests are how you change code without fear. A unit test calls one
+          piece of logic with known inputs and asserts on the output. No
+          database, no network, no clock.
+        </p>
+        <Bash
+          code={`dotnet new xunit --xunit-version v3 -n MapleLibrary.Tests   # .NET 11 template, runs on Microsoft.Testing.Platform
+dotnet add MapleLibrary.Tests reference MapleLibrary
+dotnet test`}
+        />
+        <Cs
+          code={`public static class FineCalculator
+{
+    public static int FineCents(int daysOverdue) =>
+        daysOverdue switch
+        {
+            < 0 => throw new ArgumentOutOfRangeException(nameof(daysOverdue)),
+            0   => 0,
+            _   => Math.Min(daysOverdue * 25, 2000),   // capped at the replacement cost
+        };
+}
+
+public class FineCalculatorTests
+{
+    [Fact]
+    public void OnTime_IsFree() => Assert.Equal(0, FineCalculator.FineCents(0));
+
+    [Theory]
+    [InlineData(1, 25)]
+    [InlineData(10, 250)]
+    [InlineData(80, 2000)]    // 80 * 25 = 2000: exactly at the cap
+    [InlineData(500, 2000)]   // far past the cap
+    public void Late_IsCappedAtReplacementCost(int days, int expected)
+        => Assert.Equal(expected, FineCalculator.FineCents(days));
+
+    [Fact]
+    public void NegativeDays_Throw()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => FineCalculator.FineCents(-1));
+}`}
+        />
+        <ul>
+          <li>
+            <code>[Fact]</code> is one test; <code>[Theory]</code> +{' '}
+            <code>[InlineData]</code> runs the same test with many inputs. Test
+            the <em>boundaries</em> (0, the cap, just past the cap).
+          </li>
+          <li>
+            In xUnit v3, async tests should pass{' '}
+            <code>TestContext.Current.CancellationToken</code> to the code under
+            test, so timeouts and aborted runs actually stop work.
+          </li>
+          <li>
+            Code that reads the clock should take a <code>TimeProvider</code>.
+            Tests then pass a <code>FakeTimeProvider</code> and move time
+            forward on demand.
+          </li>
+        </ul>
+        <Bash
+          code={`# .NET 11 dotnet test: run-level policies for CI
+dotnet test --timeout 90s --maximum-failed-tests 5`}
+        />
+        <Exercise
+          id="ans-cs-testing"
+          prompt={
+            <>
+              Premium members get half the fine (rounded down) but the same cap.
+              Add a <code>bool premium</code> parameter and write the{' '}
+              <code>[Theory]</code> rows you’d need to trust it.
+            </>
+          }
+        >
+          <Cs
+            code={`public static int FineCents(int daysOverdue, bool premium = false)
+{
+    ArgumentOutOfRangeException.ThrowIfNegative(daysOverdue);
+    var raw = daysOverdue * 25;
+    if (premium) raw /= 2;
+    return Math.Min(raw, 2000);
+}
+
+[Theory]
+[InlineData(0, true, 0)]
+[InlineData(1, true, 12)]       // 25 / 2 rounds down
+[InlineData(10, true, 125)]
+[InlineData(160, true, 2000)]   // premium reaches the cap later
+[InlineData(500, true, 2000)]
+public void Premium_PaysHalf_SameCap(int days, bool premium, int expected)
+    => Assert.Equal(expected, FineCalculator.FineCents(days, premium));`}
+          />
+        </Exercise>
+      </Topic>
+
+      <Topic id="perf" no="51" title="Measuring Performance">
+        <Tags level="Advanced" />
+        <p>
+          Several topics in this guide make performance claims: structs avoid
+          allocations, <code>HashSet</code> beats <code>List.Contains</code>,
+          spans avoid copies. Don’t take them on faith. Measure them.{' '}
+          <code>Stopwatch</code> in a loop is misleading: it includes JIT
+          warm-up and the GC, and runs once. <strong>BenchmarkDotNet</strong>{' '}
+          handles warm-up, repetition, and statistics for you.
+        </p>
+        <Cs
+          code={`// dotnet add package BenchmarkDotNet   -- run with: dotnet run -c Release
+[MemoryDiagnoser]                       // also report bytes allocated per call
+public class CatalogLookup
+{
+    private readonly List<string> _list = [.. Enumerable.Range(0, 10_000).Select(i => $"isbn-{i}")];
+    private HashSet<string> _set = null!;
+
+    [GlobalSetup] public void Setup() => _set = [.. _list];
+
+    [Benchmark(Baseline = true)] public bool ListContains() => _list.Contains("isbn-9999");
+    [Benchmark]                  public bool HashSetContains() => _set.Contains("isbn-9999");
+}
+
+BenchmarkRunner.Run<CatalogLookup>();`}
+        />
+        <p>
+          Expect the <code>HashSet</code> to win by orders of magnitude on
+          lookups, and the <code>List</code> to win on memory and on very small
+          sizes. That’s the trade-off, measured instead of guessed. Always
+          benchmark in <strong>Release</strong>, and compare allocations as well
+          as time: allocations become GC pauses under load.
         </p>
         <Callout>
-          <strong>Good capstone candidates:</strong>
-          <ul>
-            <li>
-              <strong>Maple Street Library console app</strong> — records for
-              books/members/loans, pattern matching for loan status and fines,
-              extension members for book availability helpers.
-            </li>
-            <li>
-              <strong>Mini catalog API</strong> — async all the way down,
-              minimal APIs, LINQ for searching and sorting books by genre or
-              year.
-            </li>
-            <li>
-              <strong>CLI fine calculator</strong> — generics for totalling
-              fines, the new <code>field</code> keyword for clamped copy counts,
-              file-based apps to run it with zero setup.
-            </li>
-          </ul>
+          For whole applications, use <code>dotnet-counters</code> (live GC,
+          allocation, and thread-pool stats) and <code>dotnet-trace</code> (CPU
+          sampling), or your IDE’s profiler. Upgrading the runtime is often the
+          cheapest optimization there is: .NET 11’s JIT removes more bounds
+          checks, devirtualizes more calls, and folds more constants, with no
+          code changes.
         </Callout>
+      </Topic>
+
+      <ModuleTitle>Module 11 — Capstone</ModuleTitle>
+
+      <Topic id="t40" no="52" title="Build Something Fun">
+        <Tags level="Intermediate" badges={['C# 15']} />
         <p>
-          Tell me which one sounds fun and we&apos;ll build it together, feature
-          by feature, in a real project rather than isolated snippets.
+          Reading builds recognition; building something is what turns it into
+          fluency you can reach for under pressure: deciding for yourself when a{' '}
+          <code>record</code> beats a <code>class</code>, noticing you’ve
+          written the same LINQ chain three times and pulling it into an
+          extension member, hitting a real <code>NullReferenceException</code>{' '}
+          and knowing exactly which topic explains it. That judgment doesn’t
+          come from re-reading. It comes from writing code that’s yours,
+          breaking it, and fixing it.
         </p>
+        <h4>The project: a Maple Street Library console app</h4>
+        <p>
+          Build it in stages. Each stage deliberately uses features from
+          specific modules:
+        </p>
+        <RefTable
+          headers={['Stage', 'Build', 'Practises']}
+          rows={[
+            [
+              '1',
+              <>
+                <code>Book</code>, <code>Member</code>, and <code>Loan</code> as
+                records; load and save the catalog as JSON
+              </>,
+              'Records, collection expressions, Files & JSON',
+            ],
+            [
+              '2',
+              'Borrow and return commands that respect the 5-loan limit',
+              'A BorrowResult union instead of exceptions; exhaustive switch',
+            ],
+            [
+              '3',
+              <>
+                A <code>closed</code> <code>LoanEvent</code> hierarchy and a
+                fine calculator
+              </>,
+              'Closed hierarchies, pattern matching, unit tests with xUnit v3',
+            ],
+            [
+              '4',
+              <>
+                Extension members: <code>book.IsAvailable</code>,{' '}
+                <code>shelf[isbn]</code>
+              </>,
+              'C# 14 extension blocks and C# 15 extension indexers',
+            ],
+            [
+              '5',
+              'A search command: by genre, year range, “available only”',
+              <>
+                LINQ, <code>HashSet</code> with{' '}
+                <code>[with(StringComparer.OrdinalIgnoreCase)]</code>
+              </>,
+            ],
+            [
+              '6',
+              'An async overdue-reminder job that streams loans and is cancellable',
+              <>
+                <code>IAsyncEnumerable</code>, <code>CancellationToken</code>,{' '}
+                <code>TimeProvider</code>
+              </>,
+            ],
+          ]}
+        />
+        <Callout>
+          <strong>Stretch goals:</strong> benchmark the search with
+          BenchmarkDotNet before and after adding an index dictionary; publish
+          it as a single native executable with <code>PublishAot</code>; or turn
+          it into a web API with the{' '}
+          <strong>.NET 11 Web API Field Guide</strong>, which uses this exact
+          domain.
+        </Callout>
+        <Exercise
+          id="ans-cs-capstone"
+          prompt={
+            <>
+              Stage 2 check: write the <code>Borrow</code> method’s signature
+              and the switch that prints a message for each outcome. What should
+              happen when someone adds a fourth case to the union?
+            </>
+          }
+        >
+          <Cs
+            code={`public union BorrowResult(Borrowed, NoCopiesLeft, LoanLimitReached);
+
+BorrowResult Borrow(Book book, Member member) { /* ... */ }
+
+Console.WriteLine(Borrow(book, member) switch
+{
+    Borrowed b         => $"Due {b.Loan.DueOn:d}",
+    NoCopiesLeft n     => $"{n.Title} is out",
+    LoanLimitReached l => $"Limit of {l.Max} reached",
+    null               => "No result",
+});`}
+          />
+          <p>
+            Adding a fourth case (say <code>MembershipExpired</code>) makes the
+            compiler warn at this switch and every other one that doesn’t handle
+            it. That’s exactly why the switch has a <code>null</code> arm
+            instead of a <code>_</code> discard, which would have silently
+            swallowed the new case.
+          </p>
+        </Exercise>
       </Topic>
     </>
   )

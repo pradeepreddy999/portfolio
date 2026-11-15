@@ -20,13 +20,13 @@ export interface Tutorial {
 export const tutorials: Tutorial[] = [
   {
     slug: 'csharp-14',
-    title: 'C# — Basics to Advanced (C# 14 / .NET 10)',
+    title: 'C# — Basics to Advanced (C# 15 / .NET 11)',
     excerpt:
-      'A full self-paced roadmap from C# fundamentals through async, memory, and the new language features shipping in C# 14 with .NET 10 — 40 topics, each with the "why," not just the "what."',
-    date: '2026-09-12',
-    readTime: '65 min read',
+      'A self-paced roadmap from your first Console.WriteLine to everything new in C# 15 — union types, closed hierarchies, collection expression arguments, extension indexers, and labeled break/continue — plus C# 14, async streams, testing with xUnit v3, and performance measurement. 52 topics tagged Beginner to Advanced, each explaining the “why,” with exercises throughout.',
+    date: '2026-11-15',
+    readTime: '85 min read',
     difficulty: 'Intermediate',
-    stack: ['C#', '.NET 10'],
+    stack: ['C# 15', '.NET 11'],
   },
   {
     slug: 'sql-nova-pizza',
@@ -70,13 +70,13 @@ export const tutorials: Tutorial[] = [
   },
   {
     slug: 'dotnet-web-api',
-    title: 'The .NET 10 Web API Field Guide',
+    title: 'The .NET 11 Web API Field Guide',
     excerpt:
-      'Everything a Web API needs, in the order you’ll actually need it — 45 concepts from C# 14 language essentials through Docker, every one of them named against the library you’d reach for in real production code, all built around one running Library API (Maple Street Library). Targets .NET 10, EF Core 10, and xUnit v3.',
-    date: '2026-09-19',
-    readTime: '95 min read',
+      'From your first HTTP request to a containerized, observable, AI-ready service — 64 topics for novices and professionals alike, including everything new in .NET 11: C# 15 unions and closed hierarchies, async validation, OpenAPI 3.2, Zstandard, EF Core 11, SignalR auth refresh, MCP servers, and a .NET 10 → 11 upgrade guide. Every concept is built into one running Library API (Maple Street Library), with exercises along the way.',
+    date: '2026-11-15',
+    readTime: '150 min read',
     difficulty: 'Intermediate',
-    stack: ['.NET 10', 'C# 14', 'EF Core 10'],
+    stack: ['.NET 11', 'C# 15', 'EF Core 11', 'xUnit v3'],
   },
   {
     slug: 'react-storybook',
