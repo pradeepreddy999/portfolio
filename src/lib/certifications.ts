@@ -21,6 +21,16 @@ export function getCertificateFileType(file: string): 'pdf' | 'image' {
 // Coursera: use the "verify" link printed on the certificate as credentialUrl.
 export const certifications: Certification[] = [
   {
+    title: 'Introduction to Leadership Principles',
+    issuer: 'Coursera · Harvard Business School Online',
+    issued: 'Nov 2026',
+    credentialId: 'N8RF7NK8GMEW',
+    credentialUrl: 'https://coursera.org/verify/specialization/N8RF7NK8GMEW',
+    skills: ['Leadership', 'Team Building', 'High-Performing Teams'],
+    file: 'certificates/introduction-to-leadership.pdf',
+    thumbnail: 'certificates/introduction-to-leadership.jpg',
+  },
+  {
     title: 'Software Design and Architecture',
     issuer: 'Coursera · University of Alberta',
     issued: 'Apr 2026',
