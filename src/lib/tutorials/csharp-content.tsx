@@ -85,8 +85,11 @@ export const csharpNav: Array<NavGroup> = [
       { id: 'collargs', label: 'Collection Expression Arguments' },
       { id: 'extindexers', label: 'Extension Indexers' },
       { id: 'labeled', label: 'Labeled break & continue' },
-      { id: 'cs15more', label: 'Static Interface Members & Memory Safety' },
-      { id: 'upgrade15', label: 'Upgrading to C# 15' },
+      {
+        id: 'staticmembers',
+        label: 'Static Interface Members & Memory Safety',
+      },
+      { id: 'upgrade', label: 'Upgrading to C# 15' },
     ],
   },
   {
@@ -2438,7 +2441,7 @@ months: for (int m = 0; m < finesByMonth.Length; m++)
       </Topic>
 
       <Topic
-        id="cs15more"
+        id="staticmembers"
         no="37"
         title="Static Interface Members on Older Runtimes & the Memory-Safety Preview"
       >
@@ -2487,7 +2490,7 @@ int value = unsafe(*p);         // dereferencing still does -- now possible as a
         </p>
       </Topic>
 
-      <Topic id="upgrade15" no="38" title="Upgrading to C# 15">
+      <Topic id="upgrade" no="38" title="Upgrading to C# 15">
         <Tags level="Intermediate" badges={['C# 15', '.NET 11']} />
         <p>
           The language version follows the target framework. Retarget to{' '}

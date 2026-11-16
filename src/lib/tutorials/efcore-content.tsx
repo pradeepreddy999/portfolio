@@ -1,19 +1,25 @@
+import { highlightBash, highlightCsharp } from '#/lib/tutorials/highlight'
+import type { NavGroup } from '#/lib/tutorials/shared'
 import {
   Callout,
   Code,
+  Exercise,
   ModuleTitle,
   RefTable,
+  Tags,
   Topic,
 } from '#/lib/tutorials/shared'
-import type { NavGroup } from '#/lib/tutorials/shared'
 
 export const efCoreNav: Array<NavGroup> = [
   {
-    title: 'Start here',
-    items: [{ id: 'setup', label: 'Setup & DbContext' }],
+    title: '1 · Start here',
+    items: [
+      { id: 'start', label: 'Start here: what’s new in EF Core 11' },
+      { id: 'setup', label: 'Setup & DbContext' },
+    ],
   },
   {
-    title: 'Modeling the schema',
+    title: '2 · Modeling the schema',
     items: [
       { id: 'modeling', label: 'Modeling entities' },
       { id: 'relationships', label: 'Relationships' },
@@ -24,19 +30,21 @@ export const efCoreNav: Array<NavGroup> = [
     ],
   },
   {
-    title: 'Reading & writing data',
+    title: '3 · Reading & writing data',
     items: [
       { id: 'querying', label: 'Querying & LINQ translation' },
+      { id: 'joins', label: 'Joins, MaxBy & GroupBy' },
       { id: 'tracking', label: 'Tracking, loading & N+1' },
       { id: 'writing', label: 'Writing data' },
-      { id: 'owned', label: 'Owned types, JSON & converters' },
+      { id: 'owned', label: 'Complex types, JSON & converters' },
       { id: 'bulk', label: 'Bulk operations' },
       { id: 'rawsql', label: 'Raw SQL, procs & functions' },
+      { id: 'search', label: 'Full-text, JSON & vector search' },
       { id: 'disconnected', label: 'Disconnected entities' },
     ],
   },
   {
-    title: 'Cross-cutting concerns',
+    title: '4 · Cross-cutting concerns',
     items: [
       { id: 'advanced', label: 'Filters, interceptors & compiled queries' },
       { id: 'pooling', label: 'Pooling & connection resiliency' },
@@ -45,117 +53,24 @@ export const efCoreNav: Array<NavGroup> = [
     ],
   },
   {
-    title: 'Ecosystem & practice',
+    title: '5 · Ecosystem & practice',
     items: [
-      { id: 'whatsnew', label: "What's new in EF Core 9 / 10" },
+      { id: 'whatsnew', label: 'Version history: EF Core 8 → 11' },
       { id: 'testing', label: 'Testing' },
       { id: 'performance', label: 'Performance checklist & pitfalls' },
+      { id: 'aot', label: 'Compiled models & Native AOT' },
       { id: 'tooling', label: 'Seeding & design-time tooling' },
       { id: 'providers', label: 'Provider landscape' },
+      { id: 'upgrade', label: 'Upgrading from EF Core 10 to 11' },
     ],
   },
-]
-
-const CS_KEYWORDS = [
-  'abstract',
-  'as',
-  'async',
-  'await',
-  'base',
-  'bool',
-  'break',
-  'byte',
-  'case',
-  'catch',
-  'char',
-  'checked',
-  'class',
-  'const',
-  'continue',
-  'decimal',
-  'default',
-  'delegate',
-  'do',
-  'double',
-  'else',
-  'enum',
-  'event',
-  'explicit',
-  'extern',
-  'false',
-  'finally',
-  'fixed',
-  'float',
-  'for',
-  'foreach',
-  'get',
-  'goto',
-  'if',
-  'implicit',
-  'in',
-  'init',
-  'int',
-  'interface',
-  'internal',
-  'is',
-  'lock',
-  'long',
-  'namespace',
-  'new',
-  'not',
-  'null',
-  'object',
-  'on',
-  'operator',
-  'out',
-  'override',
-  'params',
-  'partial',
-  'private',
-  'protected',
-  'public',
-  'readonly',
-  'record',
-  'ref',
-  'required',
-  'return',
-  'sbyte',
-  'sealed',
-  'set',
-  'short',
-  'sizeof',
-  'stackalloc',
-  'static',
-  'string',
-  'struct',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'typeof',
-  'uint',
-  'ulong',
-  'unchecked',
-  'unsafe',
-  'ushort',
-  'using',
-  'value',
-  'var',
-  'virtual',
-  'void',
-  'volatile',
-  'when',
-  'where',
-  'while',
-  'with',
-  'yield',
 ]
 
 const CS_TYPES = [
   'Console',
   'Random',
   'DateTime',
+  'DateTimeOffset',
   'TimeSpan',
   'Task',
   'List',
@@ -168,6 +83,11 @@ const CS_TYPES = [
   'Action',
   'Guid',
   'Exception',
+  'InvalidOperationException',
+  'ValueTask',
+  'IWebHostBuilder',
+  'ICurrentBranch',
+  'CancellationToken',
   'DbContext',
   'DbSet',
   'DbContextOptions',
@@ -181,14 +101,21 @@ const CS_TYPES = [
   'EntityEntry',
   'DbUpdateConcurrencyException',
   'DbUpdateException',
+  'DbQueryConcurrencyException',
   'SaveChangesInterceptor',
   'InterceptionResult',
   'DbContextEventData',
   'IDbContextFactory',
   'IDesignTimeDbContextFactory',
+  'IsolationLevel',
   'MsSqlBuilder',
+  'MsSqlContainer',
+  'WebApplicationFactory',
   'IAsyncEnumerable',
+  'SqlVector',
   'Book',
+  'BookDetails',
+  'BookDto',
   'Author',
   'BookAuthor',
   'Genre',
@@ -204,10 +131,12 @@ const CS_TYPES = [
   'LibraryItem',
   'Dvd',
   'Magazine',
+  'ShelfScan',
   'MostBorrowedRow',
   'BookConfiguration',
   'LibraryDbContext',
   'LibraryDbContextFactory',
+  'LibraryApiFactory',
   'LogLevel',
   'HttpPut',
   'IActionResult',
@@ -220,38 +149,8 @@ const CS_TYPES = [
   'Timestamp',
 ]
 
-function escapeHtml(s: string) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-}
-
-function highlightCsharp(code: string): string {
-  const kwPattern = CS_KEYWORDS.join('|')
-  const tyPattern = CS_TYPES.join('|')
-  const master = new RegExp(
-    `(//[^\\n]*)|(\\$)?("(?:\\\\.|[^"\\\\])*")|\\b(${tyPattern})\\b|\\b(${kwPattern})\\b`,
-    'g',
-  )
-  return escapeHtml(code).replace(
-    master,
-    (match, comment, prefix, quoted, ty, kw) => {
-      if (comment) return `<span class="cm">${comment}</span>`
-      if (quoted) return `${prefix ?? ''}<span class="str">${quoted}</span>`
-      if (ty) return `<span class="ty">${match}</span>`
-      if (kw) return `<span class="kw">${match}</span>`
-      return match
-    },
-  )
-}
-
-function highlightBash(code: string): string {
-  return escapeHtml(code).replace(
-    /(#[^\n]*)/g,
-    (m) => `<span class="cm">${m}</span>`,
-  )
-}
-
 function Cs({ code }: { code: string }) {
-  return <Code html={highlightCsharp(code)} />
+  return <Code html={highlightCsharp(code, CS_TYPES)} />
 }
 
 function Bash({ code }: { code: string }) {
@@ -261,27 +160,138 @@ function Bash({ code }: { code: string }) {
 export function EfCoreContent() {
   return (
     <>
-      <ModuleTitle>Start here</ModuleTitle>
+      <ModuleTitle>Module 1 — Start here</ModuleTitle>
 
-      <Topic id="setup" no="01" title="Setup & DbContext">
+      <Topic
+        id="start"
+        no="01"
+        title="Start Here: How to Use This Guide & What’s New in EF Core 11"
+      >
+        <Tags level="Beginner" badges={['EF Core 11', '.NET 11']} />
         <p>
-          Every example in this walkthrough queries the same running schema —
-          the Maple Street Library catalog. It starts tiny, with just{' '}
-          <code>Book</code>, and grows only when a chapter needs it:{' '}
-          <code>Member</code> and <code>Loan</code> arrive when we need
-          borrowing, <code>Author</code> and <code>Genre</code> when we need
-          richer relationships, and <code>Reservation</code> and{' '}
-          <code>Branch</code> for the later chapters. One schema, every
-          relationship shape, so nothing has to be re-explained from scratch
-          each chapter.
+          This is a self-paced walk from your first <code>DbContext</code> to
+          bulk operations, full-text search, multi-tenancy, and Native AOT,
+          targeting <strong>EF Core 11</strong>, which shipped with{' '}
+          <strong>.NET 11</strong> on November 10, 2026. Every example queries
+          the same running schema, the <strong>Maple Street Library</strong>{' '}
+          (books, members, loans, and fines), so you spend your attention on EF
+          Core rather than on a new example in every chapter.
+        </p>
+        <p>
+          Each topic explains the <em>why</em> (what EF and the database
+          actually do) before the <em>what</em>. Each is tagged{' '}
+          <strong>Beginner</strong>, <strong>Intermediate</strong>, or{' '}
+          <strong>Advanced</strong>, and green badges mark features that are new
+          in a recent release. Many topics end with a <em>Try it</em> exercise.
+          Write your answer before revealing the solution.
+        </p>
+        <h4>Pick your path</h4>
+        <RefTable
+          headers={['If you are…', 'Read', 'Skip for now']}
+          rows={[
+            [
+              'New to EF Core (or to ORMs)',
+              'Modules 1–3 in order, then Testing and the Performance checklist',
+              'Anything tagged Advanced',
+            ],
+            [
+              'Coming from Dapper, Hibernate, or raw ADO.NET',
+              'Setup, Modeling, then Tracking and Writing data carefully (the change tracker is the big difference)',
+              'Basic LINQ',
+            ],
+            [
+              'A working EF Core 8–10 developer',
+              'Every topic with an EF Core 11 badge, then Upgrading',
+              'Modules 1–2',
+            ],
+          ]}
+        />
+        <h4>EF Core 11 at a glance</h4>
+        <RefTable
+          headers={['Area', 'What’s new', 'Topic']}
+          rows={[
+            [
+              'LINQ',
+              <>
+                <code>FullJoin</code>, <code>MaxBy</code>/<code>MinBy</code>,
+                more <code>GroupBy</code> shapes
+              </>,
+              'Joins, MaxBy & GroupBy',
+            ],
+            [
+              'Faster SQL',
+              <>
+                Pruned joins in split queries, no redundant{' '}
+                <code>ORDER BY</code> keys or no-op <code>CAST</code>s
+              </>,
+              'Tracking, loading & N+1',
+            ],
+            [
+              'Modeling',
+              'Complex-type lambda chaining, keys and indexes on complex-type properties, TPT/TPC with complex types and JSON',
+              'Complex types, JSON & converters',
+            ],
+            [
+              'Search',
+              <>
+                Full-text catalogs and <code>FreeTextTable</code>,{' '}
+                <code>JSON_CONTAINS</code>, <code>JsonPathExists</code>,
+                experimental vector indexes
+              </>,
+              'Full-text, JSON & vector search',
+            ],
+            [
+              'Migrations',
+              <>
+                <code>database update --add</code>,{' '}
+                <code>migrations remove --offline</code>, snapshot conflicts in
+                Git, <code>.config/dotnet-ef.json</code>
+              </>,
+              'Migrations',
+            ],
+            [
+              'AOT',
+              <>
+                <code>PublishAot</code> generates the compiled model and
+                precompiled queries automatically
+              </>,
+              'Compiled models & Native AOT',
+            ],
+            [
+              'Testing',
+              <>
+                <code>services.RemoveDbContext&lt;T&gt;()</code> for test hosts
+              </>,
+              'Testing',
+            ],
+          ]}
+        />
+        <Callout variant="new">
+          <strong>EF Core 11 requires .NET 11.</strong> If you need to stay on
+          .NET 10 LTS, stay on EF Core 10 — every topic not badged{' '}
+          <em>EF Core 11</em> works there too. Both are supported until November
+          2028.
+        </Callout>
+      </Topic>
+
+      <Topic id="setup" no="02" title="Setup & DbContext">
+        <Tags level="Beginner" badges={['EF Core 11']} />
+        <p>
+          The schema starts tiny, with just <code>Book</code>, and grows only
+          when a chapter needs it: <code>Member</code> and <code>Loan</code>{' '}
+          arrive when we need borrowing, <code>Author</code> and{' '}
+          <code>Genre</code> when we need richer relationships, and{' '}
+          <code>Reservation</code> and <code>Branch</code> for the later
+          chapters. One schema, every relationship shape, so nothing has to be
+          re-explained from scratch each chapter.
         </p>
         <Bash
-          code={`dotnet add package Microsoft.EntityFrameworkCore.SqlServer
-dotnet add package Microsoft.EntityFrameworkCore.Design
-dotnet add package Microsoft.EntityFrameworkCore.Tools`}
+          code={`dotnet add package Microsoft.EntityFrameworkCore.SqlServer   # or Npgsql / Sqlite
+dotnet add package Microsoft.EntityFrameworkCore.Design      # required explicitly for migrations
+dotnet tool install --global dotnet-ef                       # or update: dotnet tool update -g dotnet-ef`}
         />
         <Cs
-          code={`public class LibraryDbContext : DbContext
+          code={`public class LibraryDbContext(DbContextOptions<LibraryDbContext> options) : DbContext(options)
 {
     public DbSet<Book> Books => Set<Book>();
     // Members, Loans, Authors, Genres… join as later chapters need them
@@ -321,7 +331,7 @@ dotnet add package Microsoft.EntityFrameworkCore.Tools`}
           would mean one caller&apos;s uncommitted changes leaking into
           another&apos;s query results. DbContext is also not thread-safe
           internally — its change tracker isn&apos;t synchronized — so two
-          coroutines touching the same instance concurrently (a parallel{' '}
+          operations touching the same instance concurrently (a parallel{' '}
           <code>Task.WhenAll</code>, for instance) corrupt its internal state
           rather than just running slowly. That&apos;s the root cause behind
           &quot;A second operation was started on this context&quot; exceptions:
@@ -336,11 +346,46 @@ dotnet add package Microsoft.EntityFrameworkCore.Tools`}
           <code>AddDbContextFactory</code>) and create a fresh context per
           parallel branch instead.
         </Callout>
+        <Callout variant="warn">
+          <strong>EF Core 11 defaults:</strong> <code>UseSqlServer</code> now
+          assumes SQL Server 2022 (compatibility level 160) and can emit{' '}
+          <code>LEAST</code>/<code>GREATEST</code>. On SQL Server 2019 or older,
+          set <code>sql =&gt; sql.UseCompatibilityLevel(150)</code>. It also
+          ships with Microsoft.Data.SqlClient 7: if you sign in with Entra ID,
+          add the <code>Microsoft.Data.SqlClient.Extensions.Azure</code>{' '}
+          package.
+        </Callout>
+        <Exercise
+          id="ex-setup"
+          prompt={
+            <>
+              A background job runs{' '}
+              <code>
+                await Task.WhenAll(ids.Select(id =&gt;
+                db.Books.FindAsync(id).AsTask()))
+              </code>{' '}
+              against one injected <code>LibraryDbContext</code> and
+              intermittently throws &quot;A second operation was started on this
+              context.&quot; Why, and what’s the fix?
+            </>
+          }
+        >
+          <p>
+            All the lookups run concurrently against one context, and its change
+            tracker isn’t thread-safe. Either await them one at a time, replace
+            them with a single query (
+            <code>db.Books.Where(b =&gt; ids.Contains(b.Id))</code> — one round
+            trip, which is better anyway), or inject{' '}
+            <code>IDbContextFactory&lt;LibraryDbContext&gt;</code> and create a
+            separate context per parallel branch.
+          </p>
+        </Exercise>
       </Topic>
 
-      <ModuleTitle>Modeling the schema</ModuleTitle>
+      <ModuleTitle>Module 2 — Modeling the schema</ModuleTitle>
 
-      <Topic id="modeling" no="02" title="Modeling entities">
+      <Topic id="modeling" no="03" title="Modeling entities">
+        <Tags level="Beginner" />
         <p>
           Under the hood, all three of these approaches — conventions,
           annotations, Fluent API — feed the same destination: EF builds an
@@ -419,9 +464,26 @@ dotnet add package Microsoft.EntityFrameworkCore.Tools`}
           Architecture layout, Fluent API in the infrastructure layer keeps
           domain entities annotation-free.
         </Callout>
+        <Exercise
+          id="ex-modeling"
+          prompt={
+            <>
+              <code>Book.Title</code> has <code>[MaxLength(200)]</code>, and{' '}
+              <code>BookConfiguration</code> says{' '}
+              <code>Property(b =&gt; b.Title).HasMaxLength(150)</code>. What
+              column length does the migration generate?
+            </>
+          }
+        >
+          <p>
+            <code>nvarchar(150)</code>. Conventions run first, annotations
+            override them, and Fluent API runs last and wins any conflict.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="relationships" no="03" title="Relationships">
+      <Topic id="relationships" no="04" title="Relationships">
+        <Tags level="Beginner" />
         <p>
           Every relationship in EF Core boils down to the same underlying
           mechanic — a foreign key column on one side pointing at a primary key
@@ -560,15 +622,39 @@ builder.Entity<Genre>()
     .HasForeignKey(g => g.ParentId)
     .OnDelete(DeleteBehavior.Restrict);`}
         />
+        <Exercise
+          id="ex-relationships"
+          prompt={
+            <>
+              Why does the genre tree use <code>DeleteBehavior.Restrict</code>{' '}
+              instead of <code>Cascade</code>?
+            </>
+          }
+        >
+          <p>
+            Two reasons. Cascading a self-reference would let deleting
+            &quot;Fiction&quot; silently wipe every sub-genre beneath it, and
+            SQL Server rejects cascade paths that can cycle back to the same
+            table anyway. <code>Restrict</code> forces you to re-parent or
+            delete the children deliberately first.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="migrations" no="04" title="Migrations">
+      <Topic id="migrations" no="05" title="Migrations">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <Bash
           code={`dotnet ef migrations add InitialCreate
 dotnet ef database update
 dotnet ef migrations remove          # undo the last unapplied migration
 dotnet ef migrations add AddReservations
-dotnet ef database update PreviousMigrationName   # roll back to a point`}
+dotnet ef database update PreviousMigrationName   # roll back to a point
+
+# EF Core 11: scaffold AND apply in one step (compiled on the fly with Roslyn)
+dotnet ef database update AddHolds --add
+
+# EF Core 11: remove the last migration without touching the database
+dotnet ef migrations remove --offline`}
         />
         <p>
           A migration is how EF turns a change to your C# model into a change to
@@ -600,9 +686,9 @@ dotnet ef database update PreviousMigrationName   # roll back to a point`}
             <code>dotnet ef</code> regenerate it.
           </li>
           <li>
-            <code>dotnet ef migrations script</code> produces raw SQL for DBAs
-            who won&apos;t allow <code>database update</code> directly against
-            production.
+            <code>dotnet ef migrations script --idempotent</code> produces raw
+            SQL for DBAs who won&apos;t allow <code>database update</code>{' '}
+            directly against production.
           </li>
           <li>
             Multiple <code>DbContext</code>s in one project? Pass{' '}
@@ -617,9 +703,66 @@ dotnet ef database update PreviousMigrationName   # roll back to a point`}
             at runtime.
           </li>
         </ul>
+
+        <h4>EF Core 11 tooling that teams will love</h4>
+        <ul>
+          <li>
+            <strong>Divergent migrations become merge conflicts.</strong> The
+            model snapshot records the latest migration ID. If two branches each
+            add a migration, Git flags a conflict instead of letting both slip
+            through and producing a broken history.
+          </li>
+          <li>
+            <strong>
+              <code>.config/dotnet-ef.json</code>
+            </strong>{' '}
+            stores defaults like <code>project</code> and{' '}
+            <code>startupProject</code>, so you stop typing{' '}
+            <code>--project src/Library.Infrastructure</code> on every command.
+          </li>
+          <li>
+            <code>--context &quot;*&quot;</code> targets every DbContext in the
+            project at once, for list, script, update, and drop.
+          </li>
+          <li>
+            <code>ExcludeForeignKeyFromMigrations()</code> keeps a relationship
+            in the model but skips the database constraint — handy for legacy
+            databases whose data doesn&apos;t satisfy the FK.
+          </li>
+        </ul>
+        <Callout variant="warn">
+          Avoid calling <code>db.Database.Migrate()</code> at startup when
+          several instances deploy at once. Generate an idempotent script or a
+          migration bundle (<code>dotnet ef migrations bundle</code>) and run it
+          as a deployment step. <code>Migrate()</code> throws if the model has
+          changes that no migration captures, and also when the assembly
+          contains no migrations at all.
+        </Callout>
+        <Exercise
+          id="ex-migrations"
+          prompt={
+            <>
+              You and a teammate each add a migration on separate branches. When
+              you merge, Git reports a conflict in{' '}
+              <code>LibraryDbContextModelSnapshot.cs</code>. How do you resolve
+              it?
+            </>
+          }
+        >
+          <p>
+            Don’t hand-merge the snapshot. Take the main branch’s version of the
+            snapshot, delete your own migration (
+            <code>dotnet ef migrations remove --offline</code> if it isn’t
+            applied anywhere), then run <code>migrations add</code> again so
+            your change is re-scaffolded on top of your teammate’s. The conflict
+            is the feature: it stops two migrations from both claiming to follow
+            the same parent.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="keys" no="14" title="Keys, indexes & keyless types">
+      <Topic id="keys" no="06" title="Keys, indexes & keyless types">
+        <Tags level="Intermediate" />
         <h3>Composite keys</h3>
         <p>
           Some entities are only unique by a combination of columns — only
@@ -666,7 +809,11 @@ builder.Entity<Loan>()
 // Filtered — only index books still on the shelves, smaller and faster
 builder.Entity<Book>()
     .HasIndex(b => b.Title)
-    .HasFilter("[IsWithdrawn] = 0");`}
+    .HasFilter("[IsWithdrawn] = 0");
+
+// EF Core 11: indexes (and keys) can target complex-type properties
+builder.Entity<Book>()
+    .HasIndex(b => b.Details.Publisher);`}
         />
 
         <h3>Keyless entity types</h3>
@@ -684,9 +831,30 @@ builder.Entity<Book>()
 
 builder.Entity<MostBorrowedRow>().HasNoKey().ToView("MostBorrowedBooks");`}
         />
+        <Exercise
+          id="ex-keys"
+          prompt={
+            <>
+              The overdue report runs{' '}
+              <code>Where(l =&gt; l.DueOn &lt; today)</code> across all members
+              and is slow, even though there’s an index on{' '}
+              <code>(MemberId, DueOn)</code>. Why doesn’t the index help, and
+              what would?
+            </>
+          }
+        >
+          <p>
+            The composite index is sorted by <code>MemberId</code> first, so a
+            filter on <code>DueOn</code> alone can’t seek into it. Add an index
+            that leads with <code>DueOn</code> — ideally filtered to{' '}
+            <code>[ReturnedOn] IS NULL</code>, since the report only cares about
+            open loans.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="inheritance" no="15" title="Inheritance mapping">
+      <Topic id="inheritance" no="07" title="Inheritance mapping">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>
           C# inheritance and relational tables don&apos;t map onto each other
           naturally — a table is a flat set of columns, a class hierarchy is a
@@ -780,9 +948,17 @@ builder.Entity<Magazine>().ToTable("Magazines");`}
           usually smaller in practice than the JOIN cost of TPT or the
           duplication cost of TPC.
         </Callout>
+        <Callout variant="new">
+          <strong>EF Core 11:</strong> TPT and TPC now work with complex types
+          and JSON columns. Before, a subtype in a TPT/TPC hierarchy couldn’t
+          carry a <code>ComplexProperty</code> or a <code>ToJson()</code>{' '}
+          mapping, which pushed people back to TPH even when they didn’t want
+          it.
+        </Callout>
       </Topic>
 
-      <Topic id="shadow" no="16" title="Shadow properties & backing fields">
+      <Topic id="shadow" no="08" title="Shadow properties & backing fields">
+        <Tags level="Intermediate" />
         <h3>Shadow properties</h3>
         <p>
           Modeling entities established that EF&apos;s model — not your C# class
@@ -805,7 +981,10 @@ builder.Entity<Magazine>().ToTable("Magazines");`}
     .HasDefaultValueSql("GETUTCDATE()");
 
 // read/write it via the change tracker, not a property
-context.Entry(loan).Property("CreatedAt").CurrentValue = DateTime.UtcNow;`}
+context.Entry(loan).Property("CreatedAt").CurrentValue = DateTime.UtcNow;
+
+// and query it with EF.Property
+var recent = context.Loans.Where(l => EF.Property<DateTime>(l, "CreatedAt") > cutoff);`}
         />
 
         <h3>Backing fields</h3>
@@ -821,17 +1000,27 @@ context.Entry(loan).Property("CreatedAt").CurrentValue = DateTime.UtcNow;`}
 {
     private readonly List<Loan> _loans = [];
     public IReadOnlyCollection<Loan> Loans => _loans.AsReadOnly();
+
+    public Loan Borrow(Book book, DateTime today)
+    {
+        if (_loans.Count(l => l.ReturnedOn == null) >= 5)
+            throw new InvalidOperationException("Loan limit reached.");
+        var loan = new Loan { Book = book, DueOn = today.AddDays(14) };
+        _loans.Add(loan);
+        return loan;
+    }
 }
 
 builder.Entity<Member>()
-    .Metadata.FindNavigation(nameof(Member.Loans))!
-    .SetPropertyAccessMode(PropertyAccessMode.Field);`}
+    .Navigation(m => m.Loans)
+    .UsePropertyAccessMode(PropertyAccessMode.Field);`}
         />
       </Topic>
 
-      <ModuleTitle>Reading & writing data</ModuleTitle>
+      <ModuleTitle>Module 3 — Reading & writing data</ModuleTitle>
 
-      <Topic id="querying" no="05" title="Querying & LINQ translation">
+      <Topic id="querying" no="09" title="Querying & LINQ translation">
+        <Tags level="Beginner" />
         <p>
           EF translates expression trees into SQL — it does not execute in
           memory.
@@ -841,7 +1030,7 @@ builder.Entity<Member>()
     .Where(b => b.Genre.Name == "Horror")
     .OrderByDescending(b => b.PublishedYear)
     .Select(b => new { b.Title, b.PublishedYear })
-    .ToListAsync();`}
+    .ToListAsync(ct);`}
         />
         <p>
           A LINQ query against a <code>DbSet</code> doesn&apos;t run in C# at
@@ -862,26 +1051,161 @@ builder.Entity<Member>()
         </p>
         <p>
           Anything EF can&apos;t translate — a custom C# method, most
-          culture-specific string comparisons — throws at runtime. EF Core 10 is
-          stricter about this than older versions: untranslatable expressions in{' '}
-          <code>Where</code>/<code>Select</code> throw immediately rather than
-          quietly falling back to pulling the whole table into memory.
+          culture-specific string comparisons — throws at runtime. Since EF Core
+          3.0, only the <em>final</em> <code>Select</code> may fall back to
+          client evaluation; an untranslatable <code>Where</code> or{' '}
+          <code>OrderBy</code> throws rather than quietly pulling the whole
+          table into memory to filter it in C#.
         </p>
+
+        <h3>Parameterized collections</h3>
+        <p>
+          <code>Contains</code> over a local list is the classic way to fetch
+          &quot;these specific books.&quot; EF sends one SQL parameter per value
+          (padded to a few fixed sizes so the plan cache isn&apos;t flooded)
+          rather than one JSON parameter unpacked with <code>OPENJSON</code>.
+          That gives the database real cardinality estimates, and better plans:
+        </p>
+        <Cs
+          code={`int[] ids = [3, 7, 19];
+var picked = await context.Books.Where(b => ids.Contains(b.Id)).ToListAsync(ct);
+// WHERE [b].[Id] IN (@ids1, @ids2, @ids3)`}
+        />
         <Callout>
           Always prefer <code>Select</code> projections over pulling full
           entities when you only need a few columns — smaller result sets, no
           unnecessary tracking, a leaner generated <code>SELECT</code>.
         </Callout>
+        <Exercise
+          id="ex-querying"
+          prompt={
+            <>
+              Will this run, and if so, where does each part execute?{' '}
+              <code>
+                context.Books.Where(b =&gt; b.CopiesAvailable &gt; 0).Select(b
+                =&gt; FormatTitle(b.Title)).ToListAsync()
+              </code>{' '}
+              (<code>FormatTitle</code> is your own C# method.)
+            </>
+          }
+        >
+          <p>
+            It runs. The <code>Where</code> is translated to SQL, and EF fetches
+            only <code>Title</code> for the matching rows. Because{' '}
+            <code>FormatTitle</code> is in the <em>final</em> projection, EF
+            calls it in C# on each materialized row. Move the same call into the{' '}
+            <code>Where</code> and the query throws instead.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="tracking" no="06" title="Tracking, loading, and N+1">
+      <Topic id="joins" no="10" title="Joins, MaxBy & GroupBy">
+        <Tags level="Intermediate" badges={['EF Core 11', '.NET 11']} />
+        <p>
+          Navigation properties cover most joins — <code>b.Genre.Name</code>{' '}
+          already becomes an <code>INNER JOIN</code>. Explicit join operators
+          are for data with no navigation between them: an import table, a
+          scanner feed, a reporting view.
+        </p>
+
+        <h4>LeftJoin and RightJoin</h4>
+        <p>
+          A left join used to mean the infamous <code>GroupJoin</code> +{' '}
+          <code>SelectMany</code> + <code>DefaultIfEmpty</code> triple. LINQ now
+          has real <code>LeftJoin</code>/<code>RightJoin</code> operators, and
+          EF translates them directly to <code>LEFT JOIN</code>/
+          <code>RIGHT JOIN</code>:
+        </p>
+        <Cs
+          code={`// every book, with its author's name when there is an author row
+var catalog = await context.Books
+    .LeftJoin(context.Authors,
+        b => b.AuthorId,
+        a => a.Id,
+        (b, a) => new { b.Title, Author = a != null ? a.Name : "(unknown)" })
+    .ToListAsync(ct);`}
+        />
+
+        <h4>FullJoin (EF Core 11): unmatched rows from both sides</h4>
+        <p>
+          .NET 11 adds <code>FullJoin</code>, and EF Core 11 translates it to{' '}
+          <code>FULL JOIN</code>. The textbook use is reconciliation. Here, the
+          annual stocktake compares the catalog against what the shelf scanner
+          actually found:
+        </p>
+        <Cs
+          code={`var stocktake = await context.Books
+    .FullJoin(context.ShelfScans,
+        book => book.Isbn,
+        scan => scan.Isbn,
+        (book, scan) => new
+        {
+            Isbn   = book != null ? book.Isbn : scan!.Isbn,
+            Status = book == null ? "On shelf but not in catalog"
+                   : scan == null ? "In catalog but missing from shelf"
+                   : "OK"
+        })
+    .Where(r => r.Status != "OK")
+    .ToListAsync(ct);`}
+        />
+
+        <h4>MaxBy / MinBy (EF Core 11): the element, not just the value</h4>
+        <p>
+          <code>Max(m =&gt; m.Loans.Count)</code> tells you the highest loan
+          count; it doesn&apos;t tell you <em>who</em>. <code>MaxBy</code>{' '}
+          returns the row itself, translated to <code>ORDER BY ... DESC</code>{' '}
+          plus <code>TOP(1)</code>:
+        </p>
+        <Cs
+          code={`var topReader = await context.Members.MaxByAsync(m => m.Loans.Count(), ct);
+var oldestBook = await context.Books.MinByAsync(b => b.PublishedYear, ct);`}
+        />
+
+        <h4>GroupBy translates more shapes (EF Core 11)</h4>
+        <p>
+          Grouping and then reaching into the &quot;top&quot; row of each group
+          — including through a navigation — used to throw. It now translates:
+        </p>
+        <Cs
+          code={`// each genre's most recently published book, with its genre name
+var newestPerGenre = await context.Books
+    .GroupBy(b => b.GenreId)
+    .Select(g => g.OrderByDescending(b => b.PublishedYear)
+                  .Select(b => new { b.Title, Genre = b.Genre.Name })
+                  .First())
+    .ToListAsync(ct);`}
+        />
+        <Exercise
+          id="ex-joins"
+          prompt={
+            <>
+              Rewrite this old-style left join using <code>LeftJoin</code>:{' '}
+              <code>
+                from b in Books join a in Authors on b.AuthorId equals a.Id into
+                g from a in g.DefaultIfEmpty() select new {'{'} b.Title, a.Name{' '}
+                {'}'}
+              </code>
+            </>
+          }
+        >
+          <Cs
+            code={`context.Books.LeftJoin(context.Authors,
+    b => b.AuthorId, a => a.Id,
+    (b, a) => new { b.Title, Name = a != null ? a.Name : null });`}
+          />
+          <p>Same SQL, a fraction of the ceremony.</p>
+        </Exercise>
+      </Topic>
+
+      <Topic id="tracking" no="11" title="Tracking, loading, and N+1">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>The single biggest performance lever in EF Core.</p>
         <Cs
           code={`// Tracked — snapshots every property, needed if you'll SaveChanges
-var book = await context.Books.FirstAsync(b => b.Id == 3);
+var book = await context.Books.FirstAsync(b => b.Id == 3, ct);
 
 // Untracked — skip snapshotting, use for read-only queries
-var books = await context.Books.AsNoTracking().ToListAsync();`}
+var books = await context.Books.AsNoTracking().ToListAsync(ct);`}
         />
         <p>
           The change tracker is the mechanism that makes{' '}
@@ -906,10 +1230,10 @@ var books = await context.Books.AsNoTracking().ToListAsync();`}
         <h3>Loading related data</h3>
         <Cs
           code={`// Eager — one query (or split queries, see below)
-var members = await context.Members.Include(m => m.Loans).ToListAsync();
+var members = await context.Members.Include(m => m.Loans).ToListAsync(ct);
 
 // Explicit — load on demand after the fact
-await context.Entry(member).Collection(m => m.Loans).LoadAsync();
+await context.Entry(member).Collection(m => m.Loans).LoadAsync(ct);
 
 // Lazy — fires automatically on access (needs Proxies package + virtual props)`}
         />
@@ -938,11 +1262,16 @@ await context.Entry(member).Collection(m => m.Loans).LoadAsync();
         </p>
         <Cs
           code={`// BAD — 1 query for members, then N queries for loans
-var members = await context.Members.ToListAsync();
+var members = await context.Members.ToListAsync(ct);
 foreach (var m in members) { var count = m.Loans.Count; }
 
 // GOOD — 1 query total
-var members = await context.Members.Include(m => m.Loans).ToListAsync();`}
+var members = await context.Members.Include(m => m.Loans).ToListAsync(ct);
+
+// BETTER for read-only screens — project exactly what you need
+var summary = await context.Members
+    .Select(m => new { m.Name, OpenLoans = m.Loans.Count(l => l.ReturnedOn == null) })
+    .ToListAsync(ct);`}
         />
 
         <h3>Split queries</h3>
@@ -965,17 +1294,60 @@ var members = await context.Members.Include(m => m.Loans).ToListAsync();`}
     .Include(m => m.Loans)
     .Include(m => m.Reservations)
     .AsSplitQuery()   // separate SELECT per collection, not one giant JOIN
-    .ToListAsync();`}
+    .ToListAsync(ct);`}
         />
+        <h4>EF Core 11: faster SQL with no code changes</h4>
+        <ul>
+          <li>
+            Unneeded joins to reference navigations are pruned in split queries,
+            and redundant <code>ORDER BY</code> keys are dropped. The EF team
+            measured 22–29% faster queries in common <code>Include</code>{' '}
+            scenarios.
+          </li>
+          <li>
+            No-op <code>CAST</code>s are stripped, so indexes on value-converted
+            columns can be used again.
+          </li>
+        </ul>
+        <Callout variant="warn">
+          <strong>Behavior change in EF Core 11:</strong> split queries now
+          throw <code>DbQueryConcurrencyException</code> instead of silently
+          returning empty collections when data changes between their
+          statements. Retry, run them inside a snapshot transaction, or switch
+          that query to <code>AsSingleQuery()</code>.
+        </Callout>
+        <Exercise
+          id="ex-tracking"
+          prompt={
+            <>
+              The member dashboard loads each member with{' '}
+              <code>Include(m =&gt; m.Loans)</code> and{' '}
+              <code>Include(m =&gt; m.Reservations)</code>, only to display
+              their name and two counts. What would you change?
+            </>
+          }
+        >
+          <p>
+            Drop both <code>Include</code>s and project:{' '}
+            <code>
+              Select(m =&gt; new {'{'} m.Name, Loans = m.Loans.Count(),
+              Reservations = m.Reservations.Count() {'}'})
+            </code>
+            . EF turns the counts into subqueries, returns one small row per
+            member, tracks nothing, and there’s no cartesian explosion to split
+            around.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="writing" no="07" title="Writing data">
+      <Topic id="writing" no="12" title="Writing data">
+        <Tags level="Intermediate" />
         <p>Change tracker states, transactions, and optimistic concurrency.</p>
         <Cs
           code={`context.Books.Add(new Book { Title = "Dracula" });   // → Added
 context.Entry(book).State = EntityState.Modified;     // manual, rarely needed
 context.Books.Remove(book);                            // → Deleted
-await context.SaveChangesAsync();                       // one transaction, all of it`}
+await context.SaveChangesAsync(ct);                    // one transaction, all of it`}
         />
         <p>
           Every tracked entity sits in exactly one of five states at any moment:{' '}
@@ -996,18 +1368,18 @@ await context.SaveChangesAsync();                       // one transaction, all 
           that fall outside its own transaction.
         </p>
         <Cs
-          code={`await using var tx = await context.Database.BeginTransactionAsync();
+          code={`await using var tx = await context.Database.BeginTransactionAsync(ct);
 try
 {
     context.Members.Add(newMember);
-    await context.SaveChangesAsync();
+    await context.SaveChangesAsync(ct);
 
     context.Loans.Add(new Loan { MemberId = newMember.Id, BookId = 3, DueOn = DateTime.UtcNow.AddDays(14) });
-    await context.SaveChangesAsync();
+    await context.SaveChangesAsync(ct);
 
-    await tx.CommitAsync();
+    await tx.CommitAsync(ct);
 }
-catch { await tx.RollbackAsync(); throw; }`}
+catch { await tx.RollbackAsync(ct); throw; }`}
         />
 
         <h3>Concurrency tokens</h3>
@@ -1045,94 +1417,155 @@ catch { await tx.RollbackAsync(); throw; }`}
 }`}
         />
         <Cs
-          code={`try { await context.SaveChangesAsync(); }
+          code={`try { await context.SaveChangesAsync(ct); }
 catch (DbUpdateConcurrencyException ex)
 {
     // ex.Entries gives you the conflicting entry — reload, merge, or reject
     // (reload Moby-Dick, see 0 copies left, tell the member it's on loan)
 }`}
         />
+        <Callout>
+          For a single counter like this one, a conditional bulk update avoids
+          the race without any token at all:{' '}
+          <code>
+            Where(b =&gt; b.Id == id &amp;&amp; b.CopiesAvailable &gt;
+            0).ExecuteUpdateAsync(...)
+          </code>{' '}
+          returns the number of rows changed — 0 means someone else got the last
+          copy. See Bulk operations.
+        </Callout>
+        <Exercise
+          id="ex-writing"
+          prompt={
+            <>
+              Registering a member and creating their first loan uses two{' '}
+              <code>SaveChangesAsync</code> calls, so you wrapped them in{' '}
+              <code>BeginTransactionAsync</code>. Then you enabled{' '}
+              <code>EnableRetryOnFailure</code>, and it started throwing an
+              InvalidOperationException about user-initiated transactions. Why?
+            </>
+          }
+        >
+          <p>
+            A retrying execution strategy can’t safely replay a transaction you
+            began by hand, so EF refuses. Wrap the whole unit — begin, both
+            saves, commit — in{' '}
+            <code>
+              context.Database.CreateExecutionStrategy().ExecuteAsync(...)
+            </code>{' '}
+            so a retry repeats all of it. (Or, better, add the loan through the
+            member’s navigation and use a single <code>SaveChangesAsync</code>,
+            which needs no explicit transaction at all.)
+          </p>
+        </Exercise>
       </Topic>
 
       <Topic
         id="owned"
-        no="08"
-        title="Owned types, JSON columns, value converters"
+        no="13"
+        title="Complex types, JSON columns & converters"
       >
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>For data that doesn&apos;t need its own identity.</p>
 
-        <h3>Owned types</h3>
+        <h3>Value objects: complex types vs owned types</h3>
         <p>
-          An owned type models a <strong>value object</strong> — data
-          that&apos;s meaningful only as part of its parent and has no identity
-          or lifecycle of its own. An <code>Address</code> isn&apos;t a thing
-          you look up by its own ID; it only exists as &quot;this member&apos;s
-          home address.&quot; EF reflects that by default: rather than a
-          separate <code>Addresses</code> table with its own PK and a FK back to
-          Member, the owned type&apos;s properties (<code>Street</code>,{' '}
-          <code>City</code>) are flattened directly onto the{' '}
-          <code>Members</code> table as ordinary columns. There&apos;s no join
-          needed to read a member&apos;s address because there&apos;s no
-          separate row to join to — it&apos;s a query performance win as much as
-          a modeling one, since the alternative (a real related table) would
-          cost a JOIN on every read for data that&apos;s always fetched together
-          anyway. A loan&apos;s fine works the same way as a <code>Money</code>{' '}
-          value object.
+          A <strong>value object</strong> is data that&apos;s meaningful only as
+          part of its parent and has no identity or lifecycle of its own. An{' '}
+          <code>Address</code> isn&apos;t a thing you look up by its own ID; it
+          only exists as &quot;this member&apos;s home address.&quot; EF can
+          flatten it directly onto the <code>Members</code> table as ordinary
+          columns (<code>HomeAddress_Street</code>,{' '}
+          <code>HomeAddress_City</code>), so there&apos;s no join needed to read
+          it — a query performance win as much as a modeling one. A loan&apos;s
+          fine works the same way as a <code>Money</code> value object.
+        </p>
+        <p>
+          EF has two ways to model this. <strong>Owned types</strong> (EF Core
+          2) are secretly entity types with a hidden key, so they carry
+          reference semantics and change-tracking quirks: you can&apos;t share
+          one instance between two parents, and replacing one is tracked as a
+          delete plus an insert. <strong>Complex types</strong> (EF Core 8,
+          matured through 10 and 11) are true value types to EF — no hidden key,
+          compared by value, assignable from a <code>record</code> or{' '}
+          <code>struct</code>. Prefer complex types for new code.
         </p>
         <Cs
-          code={`public class Member
-{
-    public Address HomeAddress { get; set; } = default!;
-}
-[Owned]
-public class Address
-{
-    public string Street { get; set; } = "";
-    public string City { get; set; } = "";
-}
+          code={`public record Address(string Street, string City);
+public record struct Money(int AmountCents, string Currency);
 
-public class Loan
-{
-    public Money Fine { get; set; } = default!;
-}
-[Owned]
-public class Money
-{
-    public int AmountCents { get; set; }
-    public string Currency { get; set; } = "USD";
-}`}
+public class Member { public Address HomeAddress { get; set; } = default!; }
+public class Loan   { public Money Fine { get; set; } }
+
+builder.Entity<Member>().ComplexProperty(m => m.HomeAddress);
+builder.Entity<Loan>().ComplexProperty(l => l.Fine);
+
+// EF Core 11: configure nested members with a plain lambda chain
+builder.Entity<Member>()
+    .Property(m => m.HomeAddress.City)   // no more ComplexProperty(...).Property(...)
+    .HasMaxLength(100);`}
         />
 
         <h3>JSON columns</h3>
         <p>
-          Native since EF8, with better in-place querying in EF9/10 — for data
-          whose shape is genuinely document-like, such as the edition details
-          for each book:
+          For data whose shape is genuinely document-like, such as the edition
+          details for each book, map the complex type to a single JSON column.
+          <code>ToJson()</code> works on single complex types and on{' '}
+          <strong>complex collections</strong>; on SQL Server 2025 / Azure SQL
+          it uses the native <code>json</code> data type.
         </p>
         <Cs
-          code={`public class Book
+          code={`public record BookDetails(int Pages, string Publisher, string? Edition);
+public record Edition(string Publisher, int Year, int Pages);
+
+public class Book
 {
+    public BookDetails Details { get; set; } = default!;
     public List<Edition> Editions { get; set; } = [];
 }
-public class Edition { public string Publisher { get; set; } = ""; public int Pages { get; set; } }
 
-builder.Entity<Book>().OwnsMany(b => b.Editions, e => e.ToJson());`}
+builder.Entity<Book>(b =>
+{
+    b.ComplexProperty(x => x.Details, d => d.ToJson());
+    b.ComplexCollection(x => x.Editions, e => e.ToJson());
+});
+
+// queryable straight through the JSON column:
+var longReads = await context.Books.Where(b => b.Details.Pages > 500).ToListAsync(ct);
+var reprinted = await context.Books.Where(b => b.Editions.Any(e => e.Year > 2000)).ToListAsync(ct);`}
         />
         <p>
-          You can query into the JSON directly —{' '}
-          <code>Where(b =&gt; b.Editions.Any(e =&gt; e.Pages &gt; 500))</code>{' '}
-          translates to <code>JSON_VALUE</code>/<code>OPENJSON</code> under the
-          hood. The trade-off against a real related table is the mirror image
-          of the owned-type case above: a JSON column skips the JOIN entirely by
-          storing the whole nested structure as one blob, which is efficient
-          when you always read it together with the parent and its internal
-          shape genuinely varies row to row — but the database can no longer
-          enforce referential integrity, uniqueness, or a type on any field
-          inside that JSON the way it could on real columns. Reach for it when
-          the nested data is genuinely document-shaped (variable, hierarchical,
-          always read as a unit), not as a default substitute for a proper child
-          table.
+          Those queries translate to <code>JSON_VALUE</code>/
+          <code>OPENJSON</code> under the hood. The trade-off against a real
+          related table is the mirror image of the flattened case above: a JSON
+          column skips the JOIN entirely by storing the whole nested structure
+          as one blob, which is efficient when you always read it together with
+          the parent and its internal shape genuinely varies row to row — but
+          the database can no longer enforce referential integrity, uniqueness,
+          or a type on any field inside that JSON the way it could on real
+          columns. Reach for it when the nested data is genuinely
+          document-shaped (variable, hierarchical, always read as a unit), not
+          as a default substitute for a proper child table.
         </p>
+        <Callout variant="warn">
+          In EF Core 11, owned JSON <em>collections</em> without an explicit key
+          (<code>OwnsMany(..., e =&gt; e.ToJson())</code>) produce an
+          obsolescence warning. Switch them to{' '}
+          <code>ComplexCollection(..., e =&gt; e.ToJson())</code> — the JSON
+          stored in the column is the same, so no data migration is needed.
+        </Callout>
+
+        <h3>Primitive collections</h3>
+        <p>
+          A plain <code>List&lt;string&gt;</code> or <code>int[]</code> maps
+          straight to a JSON column — no wrapper type needed — and stays
+          queryable:
+        </p>
+        <Cs
+          code={`public class Book { public List<string> Tags { get; set; } = []; }
+
+var gothic = await context.Books.Where(b => b.Tags.Contains("gothic")).ToListAsync(ct);`}
+        />
 
         <h3>Value converters</h3>
         <Cs
@@ -1141,9 +1574,30 @@ builder.Entity<Member>()
     .Property(m => m.Tier)
     .HasConversion<string>();`}
         />
+        <Exercise
+          id="ex-owned"
+          prompt={
+            <>
+              Should a member’s list of reading-challenge badges (name + date
+              earned, never queried individually by ID, always shown together on
+              the profile page) be a related table or a JSON complex collection?
+              What about their loans?
+            </>
+          }
+        >
+          <p>
+            Badges: a JSON complex collection — they’re document-shaped, owned
+            by one member, and always read as a unit. Loans: a real table. They
+            have their own identity, other rows reference them (fines,
+            reminders), you query them across members (&quot;all overdue
+            loans&quot;), and you want the database enforcing their foreign
+            keys.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="bulk" no="09" title="Bulk operations">
+      <Topic id="bulk" no="14" title="Bulk operations">
+        <Tags level="Intermediate" />
         <p>No more loop-and-SaveChanges.</p>
         <p>
           Every other write path in this walkthrough follows the same three-step
@@ -1164,20 +1618,64 @@ builder.Entity<Member>()
 await context.Loans
     .Where(l => l.ReturnedOn == null && l.DueOn < today)
     .ExecuteUpdateAsync(setters => setters
-        .SetProperty(l => l.FineCents, l => l.FineCents + 25));
+        .SetProperty(l => l.FineCents, l => l.FineCents + 25), ct);
 
 await context.Reservations
     .Where(r => r.Status == "Cancelled" && r.CreatedAt < cutoff)
-    .ExecuteDeleteAsync();`}
+    .ExecuteDeleteAsync(ct);`}
         />
-        <Callout>
-          EF Core 10 extended <code>ExecuteUpdateAsync</code> to reach into JSON
-          column properties — bulk-patch a nested JSON field without
-          round-tripping full entities.
+        <h4>Conditional setters</h4>
+        <p>
+          The setters argument is a regular lambda, so you can add setters
+          conditionally with ordinary C# control flow:
+        </p>
+        <Cs
+          code={`await context.Books
+    .Where(b => b.PublishedYear < 1850)
+    .ExecuteUpdateAsync(s =>
+    {
+        s.SetProperty(b => b.IsRare, true);
+        if (flagForConservation)
+            s.SetProperty(b => b.NeedsConservation, true);
+    }, ct);`}
+        />
+        <Callout variant="warn">
+          The values inside <code>SetProperty</code> are still translated to
+          SQL. You can branch on <em>which</em> setters to add, but you
+          can&apos;t call arbitrary C# methods per row. Bulk operations also
+          bypass the change tracker — already-tracked entities in the same
+          context won&apos;t see the change until you reload them.
         </Callout>
+        <Callout>
+          <code>ExecuteUpdateAsync</code> also reaches into JSON-mapped complex
+          types: bulk-patch a nested JSON field such as{' '}
+          <code>b.Details.Publisher</code> without round-tripping full entities.
+        </Callout>
+        <Exercise
+          id="ex-bulk"
+          prompt={
+            <>
+              Write a single statement that withdraws every book with zero
+              copies that hasn’t been borrowed since 2020. Assume{' '}
+              <code>Book.Loans</code> is a navigation.
+            </>
+          }
+        >
+          <Cs
+            code={`await context.Books
+    .Where(b => b.CopiesAvailable == 0
+             && !b.Loans.Any(l => l.BorrowedOn >= new DateTime(2020, 1, 1)))
+    .ExecuteUpdateAsync(s => s.SetProperty(b => b.IsWithdrawn, true), ct);`}
+          />
+          <p>
+            The <code>Any</code> becomes a <code>NOT EXISTS</code> subquery
+            inside the one <code>UPDATE</code>.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="rawsql" no="17" title="Raw SQL, stored procedures & functions">
+      <Topic id="rawsql" no="15" title="Raw SQL, stored procedures & functions">
+        <Tags level="Intermediate" />
         <p>Dropping to SQL when LINQ isn&apos;t the right tool.</p>
 
         <h3>Raw SQL queries</h3>
@@ -1185,32 +1683,44 @@ await context.Reservations
           LINQ-to-SQL translation covers the vast majority of queries, but not
           every SQL feature has a LINQ equivalent EF can generate — a
           vendor-specific hint, a recursive CTE, a query already hand-tuned by a
-          DBA. <code>FromSqlInterpolated</code> is the escape hatch: it hands EF
-          a literal SQL string to run as the base query, but the result still
-          comes back as tracked or untracked <code>Book</code> entities, and —
-          critically — further LINQ operators chained after it still compose and
-          get appended as real SQL, not evaluated client-side. Always prefer{' '}
-          <code>FromSqlInterpolated</code> over <code>FromSqlRaw</code> with
-          manual concatenation — the interpolated form parameterizes
-          automatically and is SQL-injection-safe by construction:
+          DBA. <code>FromSql</code> is the escape hatch: it hands EF a literal
+          SQL string to run as the base query, but the result still comes back
+          as tracked or untracked <code>Book</code> entities, and — critically —
+          further LINQ operators chained after it still compose and get appended
+          as real SQL, not evaluated client-side. Always use the interpolated
+          forms (<code>FromSql</code>, <code>ExecuteSqlAsync</code>) over{' '}
+          <code>FromSqlRaw</code> with manual concatenation — the interpolated
+          forms parameterize automatically and are SQL-injection-safe by
+          construction:
         </p>
         <Cs
           code={`int minCopies = 1;
 var books = await context.Books
-    .FromSqlInterpolated($"SELECT * FROM Books WHERE CopiesAvailable >= {minCopies}")
+    .FromSql($"SELECT * FROM Books WHERE CopiesAvailable >= {minCopies}")
     .Where(b => !b.IsWithdrawn)   // still composes with LINQ afterward
-    .ToListAsync();`}
+    .ToListAsync(ct);`}
+        />
+
+        <h3>Unmapped result types</h3>
+        <p>
+          <code>Database.SqlQuery&lt;T&gt;</code> returns any shape — no{' '}
+          <code>DbSet</code> or keyless entity registration required:
+        </p>
+        <Cs
+          code={`var rows = await context.Database
+    .SqlQuery<MostBorrowedRow>($"SELECT Title, COUNT(*) AS TimesBorrowed FROM ...")
+    .ToListAsync(ct);`}
         />
 
         <h3>Raw SQL commands</h3>
         <Cs
-          code={`await context.Database.ExecuteSqlInterpolatedAsync(
-    $"UPDATE Loans SET FineCents = 0 WHERE MemberId = {memberId}");`}
+          code={`await context.Database.ExecuteSqlAsync(
+    $"UPDATE Loans SET FineCents = 0 WHERE MemberId = {memberId}", ct);`}
         />
 
         <h3>Stored procedures</h3>
         <p>
-          For reads, call them the same way as raw SQL. For writes, EF Core 8+
+          For reads, call them the same way as raw SQL. For writes, EF Core 7+
           can map a stored procedure directly as the entity&apos;s
           insert/update/delete operation:
         </p>
@@ -1240,9 +1750,128 @@ builder.HasDbFunction(typeof(LibraryDbContext)
           and friends, for provider-specific SQL that LINQ has no native
           operator for.
         </p>
+        <Exercise
+          id="ex-rawsql"
+          prompt={
+            <>
+              A teammate writes{' '}
+              <code>
+                FromSqlRaw(&quot;SELECT * FROM Books WHERE Title = &apos;&quot;
+                + title + &quot;&apos;&quot;)
+              </code>
+              . What’s wrong, and what’s the one-word fix?
+            </>
+          }
+        >
+          <p>
+            It’s SQL injection: a title like{' '}
+            <code>&apos;; DROP TABLE Loans; --</code> runs as SQL. Use{' '}
+            <code>FromSql</code> with an interpolated string —{' '}
+            <code>
+              FromSql($&quot;SELECT * FROM Books WHERE Title = {'{'}title{'}'}
+              &quot;)
+            </code>{' '}
+            — and EF sends <code>title</code> as a parameter, never as SQL text.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="disconnected" no="18" title="Disconnected entities">
+      <Topic id="search" no="16" title="Full-text, JSON & vector search">
+        <Tags level="Advanced" badges={['EF Core 11']} />
+        <p>
+          <code>Title.Contains(term)</code> becomes{' '}
+          <code>LIKE &apos;%term%&apos;</code>, which can&apos;t use an index
+          and knows nothing about word forms or relevance. Once the catalog
+          search box matters, reach for the database&apos;s real search features
+          — EF Core 11 can now model and query all of them.
+        </p>
+
+        <h4>Full-text search with ranking (EF Core 11)</h4>
+        <p>
+          SQL Server full-text indexes understand words, stemming, and
+          relevance. EF Core 11 can create the catalog and index from your model
+          (so migrations manage them) and query the ranked{' '}
+          <code>FREETEXTTABLE</code>/<code>CONTAINSTABLE</code> functions:
+        </p>
+        <Cs
+          code={`modelBuilder.HasFullTextCatalog("ftCatalog");          // migrations create the catalog + index
+modelBuilder.Entity<Book>()
+    .HasFullTextIndex(b => b.Summary)
+    .UseKeyIndex("PK_Books")
+    .UseCatalog("ftCatalog");
+
+var hits = await context.Books
+    .FreeTextTable("obsessive whale hunt", b => b.Summary)
+    .OrderByDescending(r => r.Rank)
+    .Take(10)
+    .Select(r => r.Value)
+    .ToListAsync(ct);`}
+        />
+
+        <h4>JSON queries on SQL Server 2025 (EF Core 11)</h4>
+        <Cs
+          code={`// target SQL Server 2025 and Contains() over a JSON primitive collection becomes
+// JSON_CONTAINS, which can use a JSON index
+options.UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(170));
+
+var gothic = await context.Books.Where(b => b.Tags.Contains("gothic")).ToListAsync(ct);
+
+// does this JSON document have the path at all?
+var withEdition = context.Books.Where(b => EF.Functions.JsonPathExists(b.RawMetadata, "$.edition"));`}
+        />
+
+        <h4>
+          Vector search: &quot;readers who liked Dracula also liked…&quot;
+        </h4>
+        <p>
+          An embedding model turns each book summary into a vector of floats;
+          books with similar meaning end up close together. EF maps{' '}
+          <code>SqlVector&lt;float&gt;</code> to SQL Server&apos;s{' '}
+          <code>vector</code> type and translates exact distance calculations:
+        </p>
+        <Cs
+          code={`public class Book
+{
+    [Column(TypeName = "vector(1536)")]
+    public SqlVector<float> SummaryEmbedding { get; set; }
+}
+
+var similar = await context.Books
+    .OrderBy(b => EF.Functions.VectorDistance("cosine", b.SummaryEmbedding, draculaEmbedding))
+    .Take(5)
+    .Select(b => b.Title)
+    .ToListAsync(ct);`}
+        />
+        <Callout variant="warn">
+          <code>VectorDistance</code> compares against every row — fine for a
+          library catalog, slow for millions of documents. EF Core 11 adds
+          vector indexes and approximate <code>VectorSearch()</code> for that
+          scale, but both are still <strong>experimental</strong>: expect API
+          changes and suppress the diagnostic deliberately, not globally.
+        </Callout>
+        <Exercise
+          id="ex-search"
+          prompt={
+            <>
+              A member searches the catalog for &quot;whaling&quot;. Why might{' '}
+              <code>Summary.Contains(&quot;whaling&quot;)</code> miss{' '}
+              <em>Moby-Dick</em> while <code>FreeTextTable</code> finds it?
+            </>
+          }
+        >
+          <p>
+            <code>Contains</code> becomes a literal <code>LIKE</code> substring
+            match, so a summary that says &quot;whale hunt&quot; or
+            &quot;whaler&quot; never matches &quot;whaling.&quot;{' '}
+            <code>FREETEXT</code> matches on word stems and inflectional forms,
+            and ranks results by relevance — and it uses the full-text index
+            instead of scanning every row.
+          </p>
+        </Exercise>
+      </Topic>
+
+      <Topic id="disconnected" no="17" title="Disconnected entities">
+        <Tags level="Intermediate" />
         <p>The pattern behind almost every Web API PUT endpoint.</p>
         <p>
           Writing data laid out the five change-tracker states — this chapter is
@@ -1259,11 +1888,11 @@ builder.HasDbFunction(typeof(LibraryDbContext)
         </p>
         <Cs
           code={`[HttpPut("{id}")]
-public async Task<IActionResult> UpdateBook(int id, Book incoming)
+public async Task<IActionResult> UpdateBook(int id, Book incoming, CancellationToken ct)
 {
     incoming.Id = id;
     context.Books.Update(incoming);   // Attach + mark every property Modified
-    await context.SaveChangesAsync();
+    await context.SaveChangesAsync(ct);
     return NoContent();
 }`}
         />
@@ -1275,17 +1904,19 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           <code>
             context.Entry(incoming).Property(x =&gt; x.Title).IsModified = true
           </code>
-          .
+          . In real APIs, bind to a DTO rather than the entity, so a client
+          can&apos;t overwrite columns it was never meant to touch.
         </Callout>
       </Topic>
 
-      <ModuleTitle>Cross-cutting concerns</ModuleTitle>
+      <ModuleTitle>Module 4 — Cross-cutting concerns</ModuleTitle>
 
       <Topic
         id="advanced"
-        no="10"
+        no="18"
         title="Filters, interceptors, compiled queries"
       >
+        <Tags level="Advanced" />
         <p>Cross-cutting behavior applied globally, not per query.</p>
 
         <h3>Global query filters</h3>
@@ -1301,21 +1932,21 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           leaks into a result set, instead of trusting every query author to
           remember to add <code>Where(b =&gt; !b.IsWithdrawn)</code> by hand.
         </p>
-        <p>
-          Auto-applied to every query against a type — the classic soft-delete
-          pattern:
-        </p>
         <Cs
           code={`builder.Entity<Book>().HasQueryFilter(b => !b.IsWithdrawn);`}
         />
         <p>
-          Bypass with <code>.IgnoreQueryFilters()</code>. EF Core 9 added{' '}
-          <strong>named filters</strong>, so several filters toggle
-          independently instead of an all-or-nothing switch:
+          Bypass with <code>.IgnoreQueryFilters()</code>. Give filters{' '}
+          <strong>names</strong> and an entity can have several, each toggled
+          independently instead of all-or-nothing:
         </p>
         <Cs
-          code={`builder.Entity<Book>().HasQueryFilter("SoftDelete", b => !b.IsWithdrawn);
-// query.IgnoreQueryFilters(["SoftDelete"])`}
+          code={`builder.Entity<Book>()
+    .HasQueryFilter("SoftDelete", b => !b.IsWithdrawn)
+    .HasQueryFilter("Branch", b => b.BranchId == _currentBranchId);
+
+// admin "recycle bin" view: show withdrawn books, but still only this branch's
+var bin = context.Books.IgnoreQueryFilters(["SoftDelete"]);`}
         />
 
         <h3>Interceptors</h3>
@@ -1333,11 +1964,14 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
         <Cs
           code={`public class AuditInterceptor : SaveChangesInterceptor
 {
-    public override InterceptionResult<int> SavingChanges(
-        DbContextEventData eventData, InterceptionResult<int> result)
+    public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
+        DbContextEventData eventData, InterceptionResult<int> result, CancellationToken ct = default)
     {
-        // stamp CreatedAt / ModifiedAt on tracked loans and books here
-        return base.SavingChanges(eventData, result);
+        foreach (var entry in eventData.Context!.ChangeTracker.Entries<Loan>())
+            if (entry.State == EntityState.Added)
+                entry.Property("CreatedAt").CurrentValue = DateTime.UtcNow;
+
+        return base.SavingChangesAsync(eventData, result, ct);
     }
 }
 // options.AddInterceptors(new AuditInterceptor())`}
@@ -1362,9 +1996,31 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
     EF.CompileAsyncQuery((LibraryDbContext ctx, string term) =>
         ctx.Books.Where(b => b.Title.Contains(term)));`}
         />
+        <Exercise
+          id="ex-advanced"
+          prompt={
+            <>
+              With the two named filters above, write the query for a
+              cross-branch report that should include withdrawn books from every
+              branch. Then: which filters does <code>IgnoreQueryFilters()</code>{' '}
+              with no arguments turn off?
+            </>
+          }
+        >
+          <p>
+            <code>
+              context.Books.IgnoreQueryFilters([&quot;SoftDelete&quot;,
+              &quot;Branch&quot;])
+            </code>
+            . With no arguments, <code>IgnoreQueryFilters()</code> turns off{' '}
+            <em>every</em> filter on the entity, named or not — which is exactly
+            the over-broad switch named filters were added to avoid.
+          </p>
+        </Exercise>
       </Topic>
 
       <Topic id="pooling" no="19" title="Pooling & connection resiliency">
+        <Tags level="Advanced" />
         <p>Two production concerns that rarely show up in tutorials.</p>
 
         <h3>DbContext pooling</h3>
@@ -1421,9 +2077,19 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           <em>whole</em> unit (begin transaction through commit) as one atomic
           attempt, rather than resuming mid-transaction.
         </Callout>
+        <Cs
+          code={`var strategy = context.Database.CreateExecutionStrategy();
+await strategy.ExecuteAsync(async () =>
+{
+    await using var tx = await context.Database.BeginTransactionAsync(ct);
+    // ... both SaveChangesAsync calls ...
+    await tx.CommitAsync(ct);
+});`}
+        />
       </Topic>
 
       <Topic id="logging" no="20" title="Logging & diagnostics">
+        <Tags level="Intermediate" />
         <p>Seeing the SQL EF actually generates.</p>
         <p>
           Everything up to this point has described what EF <em>should</em>{' '}
@@ -1444,7 +2110,13 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           <code>EnableSensitiveDataLogging()</code> includes actual parameter
           values in the log output, which is exactly what you want while
           debugging and exactly what you don&apos;t want writing PII to a
-          production log sink.
+          production log sink. Constants that EF inlines directly into the SQL
+          text are redacted from logs too, unless sensitive-data logging is on.
+        </p>
+        <p>
+          To see the SQL for one query without running it, call{' '}
+          <code>ToQueryString()</code> on the <code>IQueryable</code> — handy in
+          a unit test or the debugger.
         </p>
 
         <h3>Query tags</h3>
@@ -1462,11 +2134,17 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
     .TagWith("BooksList: available books by title")
     .Where(b => b.CopiesAvailable > 0)
     .OrderBy(b => b.Title)
-    .ToListAsync();`}
+    .ToListAsync(ct);`}
         />
+        <Callout>
+          In production, prefer the OpenTelemetry route: EF and SqlClient emit
+          activities and metrics, so each query shows up as a span with its
+          duration inside the request trace — no log scraping needed.
+        </Callout>
       </Topic>
 
-      <Topic id="tenancy" no="22" title="Multi-tenancy patterns">
+      <Topic id="tenancy" no="21" title="Multi-tenancy patterns">
+        <Tags level="Advanced" />
         <p>One codebase, many branches.</p>
         <p>
           Multi-tenancy just means several logically separate customers sharing
@@ -1491,34 +2169,100 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           </li>
         </ul>
         <Cs
-          code={`builder.Entity<Book>()
-    .HasQueryFilter(b => b.BranchId == _currentBranch.Id);`}
+          code={`public class LibraryDbContext(DbContextOptions<LibraryDbContext> options, ICurrentBranch branch)
+    : DbContext(options)
+{
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        // reference the context's member, not a captured local,
+        // so the filter reads the CURRENT request's branch every time
+        builder.Entity<Book>()
+            .HasQueryFilter("Branch", b => b.BranchId == branch.Id);
+    }
+}`}
         />
+        <p>
+          Making it a <em>named</em> filter means the &quot;search all
+          branches&quot; screen can switch off just the branch filter while
+          soft-delete stays on.
+        </p>
         <Callout variant="warn">
           A global filter is the safety net, not the whole strategy —{' '}
           <code>ExecuteUpdateAsync</code>/<code>ExecuteDeleteAsync</code> and
           raw SQL both bypass query filters, so bulk operations need the branch
-          condition written in by hand.
+          condition written in by hand. And with context pooling, the tenant
+          must be resolved per request, not captured in the pooled instance.
         </Callout>
       </Topic>
 
-      <ModuleTitle>Ecosystem & practice</ModuleTitle>
+      <ModuleTitle>Module 5 — Ecosystem & practice</ModuleTitle>
 
-      <Topic id="whatsnew" no="11" title="What's new in EF Core 9 / 10">
-        <p>Since &quot;latest&quot; is the whole point.</p>
+      <Topic id="whatsnew" no="22" title="Version history: EF Core 8 → 11">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>
           EF Core follows .NET&apos;s own annual release cadence — a new major
-          version each November, tracking the paired .NET runtime version. EF9
-          shipped alongside .NET 9; EF10 alongside .NET 10, which is the current
-          Long Term Support release, meaning it gets patches and support for
-          three years rather than .NET 9&apos;s 18 months. That&apos;s the
-          practical reason &quot;latest&quot; means EF Core 10 specifically, not
-          just &quot;whatever&apos;s newest&quot; — it&apos;s the version worth
-          being on for anything long-lived.
+          version each November, tracking the paired .NET runtime, and each EF
+          Core version requires its .NET version. Even-numbered releases are{' '}
+          <strong>LTS</strong> (three years of support); odd-numbered releases
+          are <strong>STS</strong>, now supported for 24 months. That puts EF
+          Core 10 (LTS) and EF Core 11 (STS) on the same end date.
         </p>
+        <RefTable
+          headers={['Version', 'Ships with', 'Supported until']}
+          rows={[
+            ['EF Core 8', '.NET 8 (LTS)', 'Ended November 10, 2026'],
+            ['EF Core 9', '.NET 9 (STS)', 'Ended November 10, 2026'],
+            ['EF Core 10', '.NET 10 (LTS)', 'November 2028'],
+            [
+              <strong>EF Core 11</strong>,
+              <strong>.NET 11 (STS)</strong>,
+              <strong>November 2028</strong>,
+            ],
+          ]}
+        />
+        <h4>Where each feature came from</h4>
         <RefTable
           headers={['Feature', 'Version', 'What it does']}
           rows={[
+            [
+              <>
+                <code>FullJoin</code>, <code>MaxBy</code>/<code>MinBy</code>
+              </>,
+              'EF11',
+              'Full outer joins for reconciliation; fetch the row with the max/min value in one query.',
+            ],
+            [
+              'Full-text search mapping',
+              'EF11',
+              <>
+                Catalogs and indexes in migrations; ranked{' '}
+                <code>FreeTextTable</code>/<code>ContainsTable</code> queries.
+              </>,
+            ],
+            [
+              'Complex-type keys, indexes & lambda chaining',
+              'EF11',
+              <>
+                <code>Property(b =&gt; b.Details.Publisher)</code>, and indexes
+                on it.
+              </>,
+            ],
+            [
+              'Migration tooling',
+              'EF11',
+              <>
+                <code>update --add</code>, <code>remove --offline</code>,
+                snapshot conflicts, <code>dotnet-ef.json</code>.
+              </>,
+            ],
+            [
+              'Automatic AOT artifacts',
+              'EF11',
+              <>
+                <code>PublishAot</code> generates the compiled model and
+                precompiled queries.
+              </>,
+            ],
             [
               <>
                 <code>LeftJoin</code> / <code>RightJoin</code>
@@ -1528,46 +2272,67 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
             ],
             [
               'Named query filters',
-              'EF9',
+              'EF10',
               'Multiple independently-toggleable filters per entity.',
+            ],
+            [
+              'Complex types in JSON, complex collections',
+              'EF10',
+              <>
+                <code>ComplexProperty(..., c =&gt; c.ToJson())</code> and{' '}
+                <code>ComplexCollection</code>; native <code>json</code> type on
+                SQL Server 2025.
+              </>,
             ],
             [
               <code>ExecuteUpdateAsync</code>,
               'EF10',
-              'Bulk-patch nested JSON column data in one statement.',
+              'Regular-lambda setters, and bulk-patching nested JSON data.',
+            ],
+            [
+              'Vector search',
+              'EF10',
+              <>
+                <code>SqlVector&lt;float&gt;</code> and{' '}
+                <code>VectorDistance</code> against SQL Server 2025 / Azure SQL.
+              </>,
+            ],
+            [
+              <>
+                <code>UseSeeding</code> / <code>UseAsyncSeeding</code>
+              </>,
+              'EF9',
+              'Imperative seeding that runs with migrations and EnsureCreated.',
             ],
             [
               'Complex types',
-              'EF8, matured EF9/10',
-              'Like owned types, always inline — no separate table possible, cleaner for pure value objects.',
+              'EF8',
+              'Value objects with no hidden key — the modern replacement for owned types.',
             ],
             [
               'Primitive collections',
-              'EF8+',
+              'EF8',
               <>
                 <code>List&lt;string&gt;</code> or <code>int[]</code> mapped
                 directly to a column, JSON-backed.
               </>,
             ],
             [
-              'Vector search',
-              'EF10',
-              'Against SQL Server 2025 / Azure SQL — relevant for RAG-style retrieval work.',
-            ],
-            [
               'Temporal tables',
-              'EF7+',
-              'System-versioned tables for point-in-time history queries.',
+              'EF Core 6',
+              'System-versioned tables for point-in-time history queries. EF11 lets the period columns be regular CLR properties.',
             ],
           ]}
         />
         <Cs
           code={`builder.Entity<Book>().ToTable(b => b.IsTemporal());
-// context.Books.TemporalAsOf(someDate).ToListAsync()`}
+// what did the catalog look like at the start of the year?
+var then = await context.Books.TemporalAsOf(new DateTime(2026, 1, 1)).ToListAsync(ct);`}
         />
       </Topic>
 
-      <Topic id="testing" no="12" title="Testing">
+      <Topic id="testing" no="23" title="Testing">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>
           Three tiers, roughly in order of realism versus speed. The things
           worth testing here are the borrowing rules: the 5-loan limit, the
@@ -1578,7 +2343,8 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           <li>
             <strong>InMemory provider</strong> — fastest, but not a relational
             database: no real constraint enforcement, no transaction semantics.
-            Treat it as a smoke test, not a substitute for the real thing.
+            The EF team itself discourages it for testing; treat it as a smoke
+            test at most.
           </li>
           <li>
             <strong>SQLite in-memory</strong> — a real relational engine, closer
@@ -1604,17 +2370,63 @@ public async Task<IActionResult> UpdateBook(int id, Book incoming)
           between them is only how close their SQL dialect and feature set are
           to what production actually runs.
         </p>
+        <h4>Integration tests with a real SQL Server (xUnit v3)</h4>
         <Cs
-          code={`await using var container = new MsSqlBuilder().Build();
-await container.StartAsync();
-var options = new DbContextOptionsBuilder<LibraryDbContext>()
-    .UseSqlServer(container.GetConnectionString())
-    .Options;
-// now exercise the borrowing rules against the real engine`}
+          code={`public class LibraryApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
+{
+    private readonly MsSqlContainer _sql = new MsSqlBuilder()
+        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
+        .Build();
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+        builder.ConfigureTestServices(services =>
+        {
+            services.RemoveDbContext<LibraryDbContext>();   // EF Core 11 helper: no more ServiceDescriptor surgery
+            services.AddDbContext<LibraryDbContext>(o => o.UseSqlServer(_sql.GetConnectionString()));
+        });
+
+    public async ValueTask InitializeAsync()
+    {
+        await _sql.StartAsync();
+        using var scope = Services.CreateScope();
+        await scope.ServiceProvider.GetRequiredService<LibraryDbContext>().Database.MigrateAsync();
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        await _sql.DisposeAsync();
+        await base.DisposeAsync();
+    }
+}`}
         />
+        <Callout>
+          Running migrations (not <code>EnsureCreated</code>) in the fixture
+          means the tests also prove your migrations apply cleanly. Reset data
+          between tests with a tool like Respawn, or wrap each test in a
+          transaction you roll back.
+        </Callout>
+        <Exercise
+          id="ex-testing"
+          prompt={
+            <>
+              A unique index on <code>Book.Isbn</code> should make adding a
+              duplicate ISBN fail. The test passes against SQL Server but fails
+              (no exception) against the InMemory provider. Which result do you
+              trust?
+            </>
+          }
+        >
+          <p>
+            SQL Server’s. The InMemory provider doesn’t enforce unique indexes
+            at all, so the &quot;failure&quot; is the provider lying, not your
+            code. That’s the whole argument for testing persistence rules
+            against SQLite or, better, the real engine in a container.
+          </p>
+        </Exercise>
       </Topic>
 
-      <Topic id="performance" no="13" title="Performance checklist & pitfalls">
+      <Topic id="performance" no="24" title="Performance checklist & pitfalls">
+        <Tags level="Intermediate" />
         <p>Everything above, condensed into what to actually do.</p>
         <ul>
           <li>
@@ -1627,7 +2439,8 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
           </li>
           <li>
             <code>Include</code> plus multiple collections →{' '}
-            <code>AsSplitQuery()</code> to dodge cartesian explosion.
+            <code>AsSplitQuery()</code> to dodge cartesian explosion — and on EF
+            Core 11, handle <code>DbQueryConcurrencyException</code>.
           </li>
           <li>
             Avoid lazy loading in web APIs — it hides N+1 behind an
@@ -1638,8 +2451,20 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
             <code>ExecuteDeleteAsync</code>, not load-loop-SaveChanges.
           </li>
           <li>
+            Pass a <code>CancellationToken</code> to every async call, so a
+            disconnected client cancels its query.
+          </li>
+          <li>
             One <code>DbContext</code> per request (scoped);{' '}
             <code>IDbContextFactory&lt;T&gt;</code> for anything parallel.
+          </li>
+          <li>
+            Search with full-text indexes, not <code>Contains</code> →{' '}
+            <code>LIKE &apos;%term%&apos;</code>, once the table is big.
+          </li>
+          <li>
+            Set <code>UseCompatibilityLevel</code> to match your real SQL
+            Server, so EF emits the best SQL that server supports.
           </li>
           <li>Don&apos;t hand-edit the migrations snapshot.</li>
           <li>
@@ -1651,10 +2476,66 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
             InMemory tests passing ≠ your SQL actually works — verify
             query-shape-sensitive logic against SQLite or Testcontainers.
           </li>
+          <li>
+            Upgrading is a performance item too: EF Core 11&apos;s pruned joins
+            and dropped redundant <code>ORDER BY</code>/<code>CAST</code>s speed
+            up existing queries with no code changes.
+          </li>
         </ul>
       </Topic>
 
-      <Topic id="tooling" no="21" title="Seeding & design-time tooling">
+      <Topic id="aot" no="25" title="Compiled models & Native AOT">
+        <Tags level="Advanced" badges={['EF Core 11']} />
+        <p>
+          At startup, EF builds the model by running conventions, scanning your
+          entity types with reflection, and executing{' '}
+          <code>OnModelCreating</code>. For a library-sized model that takes
+          milliseconds; for a model with hundreds of entity types it can take
+          seconds, on every cold start. A <strong>compiled model</strong> moves
+          that work to build time: <code>dotnet ef dbcontext optimize</code>{' '}
+          generates C# source that constructs the finished model directly.
+        </p>
+        <p>
+          <strong>Native AOT</strong> goes further. An AOT-published app has no
+          JIT and only limited reflection, so EF can&apos;t build the model or
+          translate LINQ at run time at all. It needs both the compiled model
+          and <strong>precompiled queries</strong>: SQL and materializer code
+          generated at publish time for every query EF can find in your code.
+        </p>
+        <Code
+          html={`&lt;PropertyGroup&gt;
+  &lt;PublishAot&gt;true&lt;/PublishAot&gt;
+  <span class="cm">&lt;!-- EF Core 11: that's it. Publishing now generates the compiled model
+       and precompiled queries automatically. --&gt;</span>
+&lt;/PropertyGroup&gt;`}
+        />
+        <Callout variant="new">
+          <strong>EF Core 11:</strong> setting <code>PublishAot</code> generates
+          the compiled model and precompiled queries during publish — no manual{' '}
+          <code>dbcontext optimize</code> step to forget. The old{' '}
+          <code>EFOptimizeContext</code> MSBuild property is gone. Use{' '}
+          <code>EFScaffoldModelStage</code> /{' '}
+          <code>EFPrecompileQueriesStage</code> if you need control over when
+          each runs.
+        </Callout>
+        <Callout variant="warn">
+          Precompiled queries only cover queries EF can find statically.
+          Dynamically composed queries (a <code>Where</code> added only when a
+          filter is set, built in a helper method) may not be precompiled and
+          will fail at run time under AOT. Treat every trimming/AOT warning as a
+          bug, and test the published binary, not just <code>dotnet run</code>.
+        </Callout>
+        <p>
+          Not every app needs this. AOT shines for high-density microservices
+          and serverless functions where startup time and memory translate
+          directly to cost; a typical internal API gets little benefit for the
+          extra constraints. A compiled model on its own, without AOT, is a
+          cheap startup win for very large models.
+        </p>
+      </Topic>
+
+      <Topic id="tooling" no="26" title="Seeding & design-time tooling">
+        <Tags level="Intermediate" badges={['EF Core 11']} />
         <p>Getting data and migrations working outside the running app.</p>
 
         <h3>Seeding — two approaches</h3>
@@ -1662,11 +2543,11 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
           Both approaches solve the same problem — getting known baseline data
           into a database — but at different points in the app&apos;s lifecycle
           and for different kinds of data. <code>HasData</code> (seen in
-          Migrations) bakes static rows into migration files. EF Core 9 added{' '}
-          <code>UseSeeding</code>/<code>UseAsyncSeeding</code> — imperative
-          seeding logic that runs via <code>dotnet ef database update</code> or{' '}
-          <code>EnsureCreated</code>, without needing a migration for every data
-          change:
+          Migrations) bakes static rows into migration files.{' '}
+          <code>UseSeeding</code>/<code>UseAsyncSeeding</code> run imperative
+          seeding logic that runs via <code>dotnet ef database update</code>,{' '}
+          <code>Migrate()</code>, or <code>EnsureCreated</code>, without needing
+          a migration for every data change:
         </p>
         <Cs
           code={`options.UseSqlServer(connectionString)
@@ -1706,6 +2587,19 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
 }`}
         />
 
+        <h3>Project defaults: .config/dotnet-ef.json (EF Core 11)</h3>
+        <p>
+          In a layered solution, every command used to need{' '}
+          <code>--project</code> and <code>--startup-project</code>. Commit the
+          defaults once instead:
+        </p>
+        <Code
+          html={`{
+  <span class="ty">"project"</span>: <span class="str">"src/Library.Infrastructure"</span>,
+  <span class="ty">"startupProject"</span>: <span class="str">"src/Library.Api"</span>
+}`}
+        />
+
         <h3>Database-first / reverse engineering</h3>
         <p>
           Every workflow so far runs in the direction &quot;C# model → migration
@@ -1717,12 +2611,18 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
           team:
         </p>
         <Bash
-          code={`dotnet ef dbcontext scaffold "Server=.;Database=Library;Trusted_Connection=True;" \\
+          code={`dotnet ef dbcontext scaffold "Name=ConnectionStrings:Library" \\
   Microsoft.EntityFrameworkCore.SqlServer -o Models`}
         />
+        <Callout>
+          <code>Name=ConnectionStrings:Library</code> reads the connection
+          string from configuration or user secrets, so a password never ends up
+          in your shell history or in the generated <code>OnConfiguring</code>.
+        </Callout>
       </Topic>
 
-      <Topic id="providers" no="23" title="Provider landscape">
+      <Topic id="providers" no="27" title="Provider landscape">
+        <Tags level="Beginner" />
         <p>
           Everything above is provider-agnostic EF Core — the database
           underneath is a swap.
@@ -1746,12 +2646,12 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
             [
               'SQL Server / Azure SQL',
               <code>Microsoft.EntityFrameworkCore.SqlServer</code>,
-              'First-party, most complete feature support (temporal tables, JSON, stored proc mapping).',
+              'First-party, most complete feature support (temporal tables, JSON, full-text, vectors, stored proc mapping). EF Core 11 defaults to compatibility level 160 (SQL Server 2022).',
             ],
             [
               'PostgreSQL',
               <code>Npgsql.EntityFrameworkCore.PostgreSQL</code>,
-              'Community-maintained, excellent parity — adds native array and JSONB support.',
+              'Community-maintained, excellent parity — adds native array, JSONB, and pgvector support. Wait for the matching 11.x release before upgrading.',
             ],
             [
               'SQLite',
@@ -1761,12 +2661,12 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
             [
               'MySQL / MariaDB',
               <code>Pomelo.EntityFrameworkCore.MySql</code>,
-              'Community-maintained, the de facto standard MySQL provider.',
+              'Community-maintained, the de facto standard MySQL provider. Historically ships months after each EF major — check before upgrading.',
             ],
             [
               'Azure Cosmos DB',
               <code>Microsoft.EntityFrameworkCore.Cosmos</code>,
-              'Document database — no migrations, no relational joins; a genuinely different mental model.',
+              'Document database — no migrations, no relational joins; a genuinely different mental model. Supports vector and full-text search.',
             ],
             [
               'InMemory',
@@ -1775,11 +2675,114 @@ var options = new DbContextOptionsBuilder<LibraryDbContext>()
             ],
           ]}
         />
+      </Topic>
+
+      <Topic id="upgrade" no="28" title="Upgrading from EF Core 10 to 11">
+        <Tags level="Intermediate" badges={['EF Core 11', '.NET 11']} />
+        <h4>Should you upgrade?</h4>
+        <RefTable
+          headers={[
+            'Stay on EF Core 10 (LTS) if…',
+            'Move to EF Core 11 (STS) if…',
+          ]}
+          rows={[
+            [
+              'You’re staying on .NET 10; a provider you depend on (Pomelo, a commercial one) has no 11.x release yet; your platform team only certifies LTS',
+              'You want FullJoin, full-text search, the migration tooling, automatic AOT artifacts, and the free SQL improvements now. Both are supported until November 2028',
+            ],
+          ]}
+        />
         <p>
-          Twenty-three chapters, one library, zero placeholder{' '}
-          <code>Order</code>/<code>Customer</code> tables. Every code block
-          above targets EF Core 10 on .NET 10 — the current LTS, supported
-          through November 2028.
+          Coming from EF Core 8 or 9? Those reached end of support on November
+          10, 2026 — upgrade now, to either version. Read the breaking-change
+          notes for each major you skip.
+        </p>
+        <h4>The mechanical part</h4>
+        <Bash
+          code={`# 1. retarget to .NET 11 -- EF Core 11 requires it
+#      <TargetFramework>net11.0</TargetFramework>
+# 2. update every EF package (and your provider) to 11.0.x
+dotnet package update --project src/Library.Infrastructure
+# 3. update the CLI tool
+dotnet tool update --global dotnet-ef
+# 4. make sure the model and migrations still agree, then run every test
+dotnet ef migrations has-pending-model-changes
+dotnet test`}
+        />
+        <h4>Breaking and behavior changes to check</h4>
+        <RefTable
+          headers={['Change', 'Symptom', 'Fix']}
+          rows={[
+            [
+              <>
+                <code>UseSqlServer</code> assumes SQL Server 2022
+              </>,
+              <>
+                SQL errors about <code>LEAST</code>/<code>GREATEST</code> or
+                other 2022 syntax on older servers
+              </>,
+              <code>sql.UseCompatibilityLevel(150)</code>,
+            ],
+            [
+              'Microsoft.Data.SqlClient 7',
+              'Entra ID (Azure AD) authentication stops working',
+              <>
+                Add <code>Microsoft.Data.SqlClient.Extensions.Azure</code>
+              </>,
+            ],
+            [
+              'Split queries detect concurrent changes',
+              <>
+                <code>DbQueryConcurrencyException</code> where you used to get
+                silently empty collections
+              </>,
+              <>
+                Retry, use a snapshot transaction, or{' '}
+                <code>AsSingleQuery()</code>
+              </>,
+            ],
+            [
+              'Owned JSON collections without a key are obsolete',
+              'Obsolescence warning (an error with TreatWarningsAsErrors)',
+              <>
+                Switch to{' '}
+                <code>ComplexCollection(..., e =&gt; e.ToJson())</code>
+              </>,
+            ],
+            [
+              <>
+                <code>Migrate()</code> with no migrations throws
+              </>,
+              'Startup fails in projects that call Migrate() but never added a migration',
+              <>
+                Add an initial migration, or use <code>EnsureCreated</code> for
+                throwaway databases
+              </>,
+            ],
+            [
+              <>
+                <code>EFOptimizeContext</code> removed
+              </>,
+              'The MSBuild property no longer does anything',
+              <>
+                Rely on <code>PublishAot</code>, or use{' '}
+                <code>EFScaffoldModelStage</code>/
+                <code>EFPrecompileQueriesStage</code>
+              </>,
+            ],
+          ]}
+        />
+        <Callout>
+          After upgrading, compare the SQL for your hottest queries (
+          <code>ToQueryString()</code> or the logs) before and after. Most
+          changes will be the pruned joins and dropped <code>ORDER BY</code>{' '}
+          keys you wanted — but it&apos;s the fastest way to spot a plan
+          regression before production does.
+        </Callout>
+        <p>
+          Twenty-eight chapters, one library, zero placeholder{' '}
+          <code>Order</code>/<code>Customer</code> tables. Every code block in
+          this guide targets EF Core 11 on .NET 11.
         </p>
       </Topic>
     </>

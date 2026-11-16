@@ -2,9 +2,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { csharpNav } from '#/lib/tutorials/csharp-content'
 import { overviewRouteOptions } from '#/lib/tutorials/route-options'
 
-export const Route = createFileRoute('/tutorials/csharp-14/')(
+export const Route = createFileRoute('/tutorials/csharp/')(
   overviewRouteOptions({
-    slug: 'csharp-14',
+    slug: 'csharp',
     nav: csharpNav,
     eyebrow: 'C# Tutorial',
     headTitle: 'C# — Basics to Advanced (C# 15 / .NET 11)',

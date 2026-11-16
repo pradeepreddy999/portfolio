@@ -20,7 +20,7 @@ export const webApiNav: Array<NavGroup> = [
   {
     title: 'Getting Started',
     items: [
-      { id: 'whatsnew11', label: 'Start here: what’s new in .NET 11' },
+      { id: 'start', label: 'Start here: what’s new in .NET 11' },
       { id: 'http', label: 'HTTP, REST & status codes' },
       { id: 'setup', label: 'Install the SDK & create your first API' },
       { id: 'anatomy', label: 'Project anatomy & minimal hosting' },
@@ -42,7 +42,7 @@ export const webApiNav: Array<NavGroup> = [
         id: 'nullcondassign',
         label: 'Null-conditional assignment & labeled break',
       },
-      { id: 'csharp14misc', label: 'Spans, partial members & operators' },
+      { id: 'spans', label: 'Spans, partial members & operators' },
     ],
   },
   {
@@ -63,8 +63,8 @@ export const webApiNav: Array<NavGroup> = [
     items: [
       { id: 'efcore', label: 'EF Core basics' },
       { id: 'efrelations', label: 'Relationships & migrations' },
-      { id: 'efcore10', label: 'JSON columns, named filters & LeftJoin' },
-      { id: 'efcore11', label: 'EF Core 11: FullJoin, MaxBy & smarter SQL' },
+      { id: 'efjson', label: 'JSON columns, named filters & LeftJoin' },
+      { id: 'efqueries', label: 'EF Core 11: FullJoin, MaxBy & smarter SQL' },
       { id: 'concurrency', label: 'Transactions & optimistic concurrency' },
       { id: 'dapper', label: 'Dapper: the lightweight alternative' },
       { id: 'repository', label: 'Repository & unit of work pattern' },
@@ -384,7 +384,7 @@ export function WebApiContent() {
       <ModuleTitle>Getting Started</ModuleTitle>
 
       <Topic
-        id="whatsnew11"
+        id="start"
         no="01"
         title="Start Here: How to Use This Guide & What’s New in .NET 11"
       >
@@ -1167,7 +1167,7 @@ shelves: foreach (var shelf in branch.Shelves)
       </Topic>
 
       <Topic
-        id="csharp14misc"
+        id="spans"
         no="12"
         title="Spans, Partial Members & Compound Operators"
       >
@@ -2033,11 +2033,7 @@ dotnet ef migrations remove --offline`}
         </Callout>
       </Topic>
 
-      <Topic
-        id="efcore10"
-        no="23"
-        title="JSON Columns, Named Filters & LeftJoin"
-      >
+      <Topic id="efjson" no="23" title="JSON Columns, Named Filters & LeftJoin">
         <Tags level="Intermediate" badges={['EF Core 10']} />
         <p>
           EF Core 10 shipped several additions that solve problems developers
@@ -2102,7 +2098,7 @@ await db.Books
       </Topic>
 
       <Topic
-        id="efcore11"
+        id="efqueries"
         no="24"
         title="EF Core 11: FullJoin, MaxBy & Smarter SQL"
       >

@@ -6,6 +6,7 @@ import {
   TutorialTopicPage,
   flattenTopics,
 } from '#/lib/tutorials/shared'
+import { redirectRenamedTopic } from '#/lib/tutorials/redirects'
 import { orNotFound } from '#/lib/utils'
 import { useParams } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
@@ -23,17 +24,22 @@ export function topicRouteOptions({
   title,
   headTitle,
   Content,
+  renamedTopics = {},
 }: TutorialRouteConfig & {
   title: string
   headTitle: string
   Content: ComponentType
+  /** Old topic id → current id, so links to renamed topics keep working. */
+  renamedTopics?: Record<string, string>
 }) {
   const basePath = `/tutorials/${slug}` as const
   const flatTopics = flattenTopics(nav)
 
   return {
-    loader: ({ params }: { params: { topicId: string } }) =>
-      orNotFound(flatTopics.find((t) => t.id === params.topicId)),
+    loader: ({ params }: { params: { topicId: string } }) => {
+      redirectRenamedTopic(slug, params.topicId, renamedTopics)
+      return orNotFound(flatTopics.find((t) => t.id === params.topicId))
+    },
     head: ({ loaderData }: { loaderData?: { label: string } }) => ({
       meta: [
         {

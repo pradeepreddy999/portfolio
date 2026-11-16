@@ -15,12 +15,14 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as TutorialsIndexRouteImport } from './routes/tutorials/index'
-import { Route as TutorialsCsharp14IndexRouteImport } from './routes/tutorials/csharp-14/index'
-import { Route as TutorialsCsharp14TopicIdRouteImport } from './routes/tutorials/csharp-14/$topicId'
+import { Route as TutorialsCsharp14SplatRouteImport } from './routes/tutorials/csharp-14/$'
+import { Route as TutorialsCsharpIndexRouteImport } from './routes/tutorials/csharp/index'
+import { Route as TutorialsCsharpTopicIdRouteImport } from './routes/tutorials/csharp/$topicId'
 import { Route as TutorialsDotnetWebApiIndexRouteImport } from './routes/tutorials/dotnet-web-api/index'
 import { Route as TutorialsDotnetWebApiTopicIdRouteImport } from './routes/tutorials/dotnet-web-api/$topicId'
-import { Route as TutorialsEfcore10IndexRouteImport } from './routes/tutorials/efcore-10/index'
-import { Route as TutorialsEfcore10TopicIdRouteImport } from './routes/tutorials/efcore-10/$topicId'
+import { Route as TutorialsEfcore10SplatRouteImport } from './routes/tutorials/efcore-10/$'
+import { Route as TutorialsEfcoreIndexRouteImport } from './routes/tutorials/efcore/index'
+import { Route as TutorialsEfcoreTopicIdRouteImport } from './routes/tutorials/efcore/$topicId'
 import { Route as TutorialsReactStorybookIndexRouteImport } from './routes/tutorials/react-storybook/index'
 import { Route as TutorialsReactStorybookTopicIdRouteImport } from './routes/tutorials/react-storybook/$topicId'
 import { Route as TutorialsReactTanstackStartIndexRouteImport } from './routes/tutorials/react-tanstack-start/index'
@@ -60,17 +62,21 @@ const TutorialsIndexRoute = TutorialsIndexRouteImport.update({
   path: '/tutorials/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TutorialsCsharp14IndexRoute = TutorialsCsharp14IndexRouteImport.update({
-  id: '/tutorials/csharp-14/',
-  path: '/tutorials/csharp-14/',
+const TutorialsCsharp14SplatRoute = TutorialsCsharp14SplatRouteImport.update({
+  id: '/tutorials/csharp-14/$',
+  path: '/tutorials/csharp-14/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TutorialsCsharp14TopicIdRoute =
-  TutorialsCsharp14TopicIdRouteImport.update({
-    id: '/tutorials/csharp-14/$topicId',
-    path: '/tutorials/csharp-14/$topicId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const TutorialsCsharpIndexRoute = TutorialsCsharpIndexRouteImport.update({
+  id: '/tutorials/csharp/',
+  path: '/tutorials/csharp/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialsCsharpTopicIdRoute = TutorialsCsharpTopicIdRouteImport.update({
+  id: '/tutorials/csharp/$topicId',
+  path: '/tutorials/csharp/$topicId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TutorialsDotnetWebApiIndexRoute =
   TutorialsDotnetWebApiIndexRouteImport.update({
     id: '/tutorials/dotnet-web-api/',
@@ -83,17 +89,21 @@ const TutorialsDotnetWebApiTopicIdRoute =
     path: '/tutorials/dotnet-web-api/$topicId',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TutorialsEfcore10IndexRoute = TutorialsEfcore10IndexRouteImport.update({
-  id: '/tutorials/efcore-10/',
-  path: '/tutorials/efcore-10/',
+const TutorialsEfcore10SplatRoute = TutorialsEfcore10SplatRouteImport.update({
+  id: '/tutorials/efcore-10/$',
+  path: '/tutorials/efcore-10/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TutorialsEfcore10TopicIdRoute =
-  TutorialsEfcore10TopicIdRouteImport.update({
-    id: '/tutorials/efcore-10/$topicId',
-    path: '/tutorials/efcore-10/$topicId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const TutorialsEfcoreIndexRoute = TutorialsEfcoreIndexRouteImport.update({
+  id: '/tutorials/efcore/',
+  path: '/tutorials/efcore/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialsEfcoreTopicIdRoute = TutorialsEfcoreTopicIdRouteImport.update({
+  id: '/tutorials/efcore/$topicId',
+  path: '/tutorials/efcore/$topicId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TutorialsReactStorybookIndexRoute =
   TutorialsReactStorybookIndexRouteImport.update({
     id: '/tutorials/react-storybook/',
@@ -150,16 +160,18 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/tutorials/': typeof TutorialsIndexRoute
-  '/tutorials/csharp-14/$topicId': typeof TutorialsCsharp14TopicIdRoute
+  '/tutorials/csharp-14/$': typeof TutorialsCsharp14SplatRoute
+  '/tutorials/csharp/$topicId': typeof TutorialsCsharpTopicIdRoute
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
-  '/tutorials/efcore-10/$topicId': typeof TutorialsEfcore10TopicIdRoute
+  '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
+  '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
   '/tutorials/web-development/$topicId': typeof TutorialsWebDevelopmentTopicIdRoute
-  '/tutorials/csharp-14/': typeof TutorialsCsharp14IndexRoute
+  '/tutorials/csharp/': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api/': typeof TutorialsDotnetWebApiIndexRoute
-  '/tutorials/efcore-10/': typeof TutorialsEfcore10IndexRoute
+  '/tutorials/efcore/': typeof TutorialsEfcoreIndexRoute
   '/tutorials/react-storybook/': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start/': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza/': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -172,16 +184,18 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/tutorials': typeof TutorialsIndexRoute
-  '/tutorials/csharp-14/$topicId': typeof TutorialsCsharp14TopicIdRoute
+  '/tutorials/csharp-14/$': typeof TutorialsCsharp14SplatRoute
+  '/tutorials/csharp/$topicId': typeof TutorialsCsharpTopicIdRoute
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
-  '/tutorials/efcore-10/$topicId': typeof TutorialsEfcore10TopicIdRoute
+  '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
+  '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
   '/tutorials/web-development/$topicId': typeof TutorialsWebDevelopmentTopicIdRoute
-  '/tutorials/csharp-14': typeof TutorialsCsharp14IndexRoute
+  '/tutorials/csharp': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api': typeof TutorialsDotnetWebApiIndexRoute
-  '/tutorials/efcore-10': typeof TutorialsEfcore10IndexRoute
+  '/tutorials/efcore': typeof TutorialsEfcoreIndexRoute
   '/tutorials/react-storybook': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -195,16 +209,18 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/tutorials/': typeof TutorialsIndexRoute
-  '/tutorials/csharp-14/$topicId': typeof TutorialsCsharp14TopicIdRoute
+  '/tutorials/csharp-14/$': typeof TutorialsCsharp14SplatRoute
+  '/tutorials/csharp/$topicId': typeof TutorialsCsharpTopicIdRoute
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
-  '/tutorials/efcore-10/$topicId': typeof TutorialsEfcore10TopicIdRoute
+  '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
+  '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
   '/tutorials/web-development/$topicId': typeof TutorialsWebDevelopmentTopicIdRoute
-  '/tutorials/csharp-14/': typeof TutorialsCsharp14IndexRoute
+  '/tutorials/csharp/': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api/': typeof TutorialsDotnetWebApiIndexRoute
-  '/tutorials/efcore-10/': typeof TutorialsEfcore10IndexRoute
+  '/tutorials/efcore/': typeof TutorialsEfcoreIndexRoute
   '/tutorials/react-storybook/': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start/': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza/': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -219,16 +235,18 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/projects/'
     | '/tutorials/'
-    | '/tutorials/csharp-14/$topicId'
+    | '/tutorials/csharp-14/$'
+    | '/tutorials/csharp/$topicId'
     | '/tutorials/dotnet-web-api/$topicId'
-    | '/tutorials/efcore-10/$topicId'
+    | '/tutorials/efcore-10/$'
+    | '/tutorials/efcore/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
     | '/tutorials/web-development/$topicId'
-    | '/tutorials/csharp-14/'
+    | '/tutorials/csharp/'
     | '/tutorials/dotnet-web-api/'
-    | '/tutorials/efcore-10/'
+    | '/tutorials/efcore/'
     | '/tutorials/react-storybook/'
     | '/tutorials/react-tanstack-start/'
     | '/tutorials/sql-nova-pizza/'
@@ -241,16 +259,18 @@ export interface FileRouteTypes {
     | '/blog'
     | '/projects'
     | '/tutorials'
-    | '/tutorials/csharp-14/$topicId'
+    | '/tutorials/csharp-14/$'
+    | '/tutorials/csharp/$topicId'
     | '/tutorials/dotnet-web-api/$topicId'
-    | '/tutorials/efcore-10/$topicId'
+    | '/tutorials/efcore-10/$'
+    | '/tutorials/efcore/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
     | '/tutorials/web-development/$topicId'
-    | '/tutorials/csharp-14'
+    | '/tutorials/csharp'
     | '/tutorials/dotnet-web-api'
-    | '/tutorials/efcore-10'
+    | '/tutorials/efcore'
     | '/tutorials/react-storybook'
     | '/tutorials/react-tanstack-start'
     | '/tutorials/sql-nova-pizza'
@@ -263,16 +283,18 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/projects/'
     | '/tutorials/'
-    | '/tutorials/csharp-14/$topicId'
+    | '/tutorials/csharp-14/$'
+    | '/tutorials/csharp/$topicId'
     | '/tutorials/dotnet-web-api/$topicId'
-    | '/tutorials/efcore-10/$topicId'
+    | '/tutorials/efcore-10/$'
+    | '/tutorials/efcore/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
     | '/tutorials/web-development/$topicId'
-    | '/tutorials/csharp-14/'
+    | '/tutorials/csharp/'
     | '/tutorials/dotnet-web-api/'
-    | '/tutorials/efcore-10/'
+    | '/tutorials/efcore/'
     | '/tutorials/react-storybook/'
     | '/tutorials/react-tanstack-start/'
     | '/tutorials/sql-nova-pizza/'
@@ -286,16 +308,18 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   TutorialsIndexRoute: typeof TutorialsIndexRoute
-  TutorialsCsharp14TopicIdRoute: typeof TutorialsCsharp14TopicIdRoute
+  TutorialsCsharp14SplatRoute: typeof TutorialsCsharp14SplatRoute
+  TutorialsCsharpTopicIdRoute: typeof TutorialsCsharpTopicIdRoute
   TutorialsDotnetWebApiTopicIdRoute: typeof TutorialsDotnetWebApiTopicIdRoute
-  TutorialsEfcore10TopicIdRoute: typeof TutorialsEfcore10TopicIdRoute
+  TutorialsEfcore10SplatRoute: typeof TutorialsEfcore10SplatRoute
+  TutorialsEfcoreTopicIdRoute: typeof TutorialsEfcoreTopicIdRoute
   TutorialsReactStorybookTopicIdRoute: typeof TutorialsReactStorybookTopicIdRoute
   TutorialsReactTanstackStartTopicIdRoute: typeof TutorialsReactTanstackStartTopicIdRoute
   TutorialsSqlNovaPizzaTopicIdRoute: typeof TutorialsSqlNovaPizzaTopicIdRoute
   TutorialsWebDevelopmentTopicIdRoute: typeof TutorialsWebDevelopmentTopicIdRoute
-  TutorialsCsharp14IndexRoute: typeof TutorialsCsharp14IndexRoute
+  TutorialsCsharpIndexRoute: typeof TutorialsCsharpIndexRoute
   TutorialsDotnetWebApiIndexRoute: typeof TutorialsDotnetWebApiIndexRoute
-  TutorialsEfcore10IndexRoute: typeof TutorialsEfcore10IndexRoute
+  TutorialsEfcoreIndexRoute: typeof TutorialsEfcoreIndexRoute
   TutorialsReactStorybookIndexRoute: typeof TutorialsReactStorybookIndexRoute
   TutorialsReactTanstackStartIndexRoute: typeof TutorialsReactTanstackStartIndexRoute
   TutorialsSqlNovaPizzaIndexRoute: typeof TutorialsSqlNovaPizzaIndexRoute
@@ -346,18 +370,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorials/csharp-14/': {
-      id: '/tutorials/csharp-14/'
-      path: '/tutorials/csharp-14'
-      fullPath: '/tutorials/csharp-14/'
-      preLoaderRoute: typeof TutorialsCsharp14IndexRouteImport
+    '/tutorials/csharp-14/$': {
+      id: '/tutorials/csharp-14/$'
+      path: '/tutorials/csharp-14/$'
+      fullPath: '/tutorials/csharp-14/$'
+      preLoaderRoute: typeof TutorialsCsharp14SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorials/csharp-14/$topicId': {
-      id: '/tutorials/csharp-14/$topicId'
-      path: '/tutorials/csharp-14/$topicId'
-      fullPath: '/tutorials/csharp-14/$topicId'
-      preLoaderRoute: typeof TutorialsCsharp14TopicIdRouteImport
+    '/tutorials/csharp/': {
+      id: '/tutorials/csharp/'
+      path: '/tutorials/csharp'
+      fullPath: '/tutorials/csharp/'
+      preLoaderRoute: typeof TutorialsCsharpIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials/csharp/$topicId': {
+      id: '/tutorials/csharp/$topicId'
+      path: '/tutorials/csharp/$topicId'
+      fullPath: '/tutorials/csharp/$topicId'
+      preLoaderRoute: typeof TutorialsCsharpTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tutorials/dotnet-web-api/': {
@@ -374,18 +405,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsDotnetWebApiTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorials/efcore-10/': {
-      id: '/tutorials/efcore-10/'
-      path: '/tutorials/efcore-10'
-      fullPath: '/tutorials/efcore-10/'
-      preLoaderRoute: typeof TutorialsEfcore10IndexRouteImport
+    '/tutorials/efcore-10/$': {
+      id: '/tutorials/efcore-10/$'
+      path: '/tutorials/efcore-10/$'
+      fullPath: '/tutorials/efcore-10/$'
+      preLoaderRoute: typeof TutorialsEfcore10SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorials/efcore-10/$topicId': {
-      id: '/tutorials/efcore-10/$topicId'
-      path: '/tutorials/efcore-10/$topicId'
-      fullPath: '/tutorials/efcore-10/$topicId'
-      preLoaderRoute: typeof TutorialsEfcore10TopicIdRouteImport
+    '/tutorials/efcore/': {
+      id: '/tutorials/efcore/'
+      path: '/tutorials/efcore'
+      fullPath: '/tutorials/efcore/'
+      preLoaderRoute: typeof TutorialsEfcoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials/efcore/$topicId': {
+      id: '/tutorials/efcore/$topicId'
+      path: '/tutorials/efcore/$topicId'
+      fullPath: '/tutorials/efcore/$topicId'
+      preLoaderRoute: typeof TutorialsEfcoreTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tutorials/react-storybook/': {
@@ -454,17 +492,19 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   TutorialsIndexRoute: TutorialsIndexRoute,
-  TutorialsCsharp14TopicIdRoute: TutorialsCsharp14TopicIdRoute,
+  TutorialsCsharp14SplatRoute: TutorialsCsharp14SplatRoute,
+  TutorialsCsharpTopicIdRoute: TutorialsCsharpTopicIdRoute,
   TutorialsDotnetWebApiTopicIdRoute: TutorialsDotnetWebApiTopicIdRoute,
-  TutorialsEfcore10TopicIdRoute: TutorialsEfcore10TopicIdRoute,
+  TutorialsEfcore10SplatRoute: TutorialsEfcore10SplatRoute,
+  TutorialsEfcoreTopicIdRoute: TutorialsEfcoreTopicIdRoute,
   TutorialsReactStorybookTopicIdRoute: TutorialsReactStorybookTopicIdRoute,
   TutorialsReactTanstackStartTopicIdRoute:
     TutorialsReactTanstackStartTopicIdRoute,
   TutorialsSqlNovaPizzaTopicIdRoute: TutorialsSqlNovaPizzaTopicIdRoute,
   TutorialsWebDevelopmentTopicIdRoute: TutorialsWebDevelopmentTopicIdRoute,
-  TutorialsCsharp14IndexRoute: TutorialsCsharp14IndexRoute,
+  TutorialsCsharpIndexRoute: TutorialsCsharpIndexRoute,
   TutorialsDotnetWebApiIndexRoute: TutorialsDotnetWebApiIndexRoute,
-  TutorialsEfcore10IndexRoute: TutorialsEfcore10IndexRoute,
+  TutorialsEfcoreIndexRoute: TutorialsEfcoreIndexRoute,
   TutorialsReactStorybookIndexRoute: TutorialsReactStorybookIndexRoute,
   TutorialsReactTanstackStartIndexRoute: TutorialsReactTanstackStartIndexRoute,
   TutorialsSqlNovaPizzaIndexRoute: TutorialsSqlNovaPizzaIndexRoute,

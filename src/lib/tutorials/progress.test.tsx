@@ -30,7 +30,7 @@ describe('tutorial progress', () => {
 
   it('keeps tutorials separate', () => {
     markVisited(BASE, 'setup', 36)
-    expect(getProgress('/tutorials/csharp-14').visited).toEqual([])
+    expect(getProgress('/tutorials/csharp').visited).toEqual([])
   })
 
   it('clears progress on reset', () => {

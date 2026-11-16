@@ -1,14 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router'
 import { EfCoreContent, efCoreNav } from '#/lib/tutorials/efcore-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/tutorials/efcore-10/$topicId')(
+export const Route = createFileRoute('/tutorials/efcore/$topicId')(
   topicRouteOptions({
-    slug: 'efcore-10',
+    slug: 'efcore',
     nav: efCoreNav,
     Content: EfCoreContent,
-    eyebrow: 'EF Core · Maple Street Library',
+    eyebrow: 'EF Core 11 · Maple Street Library',
     title: 'EF Core — Basics → Advanced',
-    headTitle: 'EF Core Basics to Advanced',
+    headTitle: 'EF Core 11 Basics to Advanced',
   }),
 )

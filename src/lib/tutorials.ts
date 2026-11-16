@@ -1,7 +1,7 @@
 export type TutorialSlug =
-  | 'csharp-14'
+  | 'csharp'
   | 'sql-nova-pizza'
-  | 'efcore-10'
+  | 'efcore'
   | 'web-development'
   | 'react-tanstack-start'
   | 'dotnet-web-api'
@@ -19,7 +19,7 @@ export interface Tutorial {
 
 export const tutorials: Tutorial[] = [
   {
-    slug: 'csharp-14',
+    slug: 'csharp',
     title: 'C# — Basics to Advanced (C# 15 / .NET 11)',
     excerpt:
       'A self-paced roadmap from your first Console.WriteLine to everything new in C# 15 — union types, closed hierarchies, collection expression arguments, extension indexers, and labeled break/continue — plus C# 14, async streams, testing with xUnit v3, and performance measurement. 52 topics tagged Beginner to Advanced, each explaining the “why,” with exercises throughout.',
@@ -39,14 +39,14 @@ export const tutorials: Tutorial[] = [
     stack: ['SQL', 'PostgreSQL'],
   },
   {
-    slug: 'efcore-10',
-    title: 'EF Core — Basics to Advanced (Maple Street Library)',
+    slug: 'efcore',
+    title: 'EF Core — Basics to Advanced (EF Core 11 / .NET 11)',
     excerpt:
-      'A complete walk from first DbContext to bulk operations, multi-tenancy, and provider internals — every relationship, query, and gotcha taught against one running schema: a small lending library.',
-    date: '2026-09-15',
-    readTime: '65 min read',
+      'A complete walk from your first DbContext to bulk operations, multi-tenancy, and Native AOT — including everything new in EF Core 11: FullJoin and MaxBy, full-text search, complex-type indexes, leaner SQL, one-step migrations, and an EF Core 10 → 11 upgrade guide. 28 topics tagged Beginner to Advanced, with exercises throughout, all taught against one running schema: the Maple Street Library.',
+    date: '2026-11-16',
+    readTime: '80 min read',
     difficulty: 'Intermediate',
-    stack: ['C#', 'EF Core 10', '.NET 10'],
+    stack: ['EF Core 11', '.NET 11', 'C# 15'],
   },
   {
     slug: 'web-development',
