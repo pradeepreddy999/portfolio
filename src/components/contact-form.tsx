@@ -63,7 +63,7 @@ export function ContactForm() {
           id="message"
           name="message"
           placeholder="How can I help you?"
-          className="min-h-[120px]"
+          className="min-h-30"
           required
         />
       </div>
