@@ -1,6 +1,7 @@
 import { readStoredTheme, storeTheme } from '#/lib/theme'
 import type { Theme } from '#/lib/theme'
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import type React from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext<{
   theme: Theme
