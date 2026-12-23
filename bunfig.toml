@@ -1,0 +1,9 @@
+[install]
+# Only packages declared in package.json can be imported.
+linker = "isolated"
+# Skip versions published less than a day ago (value is in seconds).
+minimumReleaseAge = 86400
+
+[test]
+# Give `bun test` a browser-like environment.
+preload = ["./src/test-dom.ts", "./src/test-setup.ts"]

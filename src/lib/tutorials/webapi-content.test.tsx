@@ -1,7 +1,7 @@
 import { flattenTopics } from '#/lib/tutorials/shared'
 import { WebApiContent, webApiNav } from '#/lib/tutorials/webapi-content'
 import { render } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 
 describe('WebApiContent', () => {
   const topics = flattenTopics(webApiNav)

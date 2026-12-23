@@ -1,4 +1,4 @@
-import type { TutorialSlug } from '#/lib/tutorials'
+import type { TutorialSlug } from '#/lib/tutorials.ts'
 import { redirect } from '@tanstack/react-router'
 
 /** Throws a permanent redirect if `topicId` was renamed; otherwise does nothing. */

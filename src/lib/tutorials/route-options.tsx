@@ -1,12 +1,12 @@
-import { getTutorial } from '#/lib/tutorials'
-import type { TutorialSlug } from '#/lib/tutorials'
+import type { TutorialSlug } from '#/lib/tutorials.ts'
+import { getTutorial } from '#/lib/tutorials.ts'
+import { redirectRenamedTopic } from '#/lib/tutorials/redirects'
 import type { NavGroup } from '#/lib/tutorials/shared'
 import {
   TutorialOverview,
   TutorialTopicPage,
   flattenTopics,
 } from '#/lib/tutorials/shared'
-import { redirectRenamedTopic } from '#/lib/tutorials/redirects'
 import { orNotFound } from '#/lib/utils'
 import { useParams } from '@tanstack/react-router'
 import type { ComponentType } from 'react'

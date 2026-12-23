@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { sendContactForm } from '#/lib/actions'
 
 function buildFormData(fields: Record<string, string>) {

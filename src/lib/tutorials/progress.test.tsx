@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'bun:test'
 import {
   getProgress,
   markVisited,
@@ -11,7 +11,6 @@ const BASE = '/tutorials/react-storybook'
 
 describe('tutorial progress', () => {
   beforeEach(() => localStorage.clear())
-  afterEach(() => vi.restoreAllMocks())
 
   it('starts empty', () => {
     expect(getProgress(BASE)).toEqual({ visited: [], total: 0 })
@@ -45,15 +44,24 @@ describe('tutorial progress', () => {
   })
 
   it('does not throw when storage is unavailable', () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    const blocked = () => {
       throw new Error('blocked')
-    })
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('blocked')
+    }
+    const original = Object.getOwnPropertyDescriptor(
+      globalThis,
+      'localStorage',
+    )!
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      value: { getItem: blocked, setItem: blocked },
     })
 
-    expect(() => markVisited(BASE, 'setup', 36)).not.toThrow()
-    expect(getProgress(BASE).visited).toEqual([])
+    try {
+      expect(() => markVisited(BASE, 'setup', 36)).not.toThrow()
+      expect(getProgress(BASE).visited).toEqual([])
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', original)
+    }
   })
 
   it('re-renders subscribers when a topic is visited', () => {

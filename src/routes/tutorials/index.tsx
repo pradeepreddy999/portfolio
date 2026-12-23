@@ -1,9 +1,9 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
 import { ContentCard } from '#/components/content-card'
 import { PageHeader } from '#/components/page-header'
-import { tutorials } from '#/lib/tutorials'
-import type { TutorialSlug } from '#/lib/tutorials'
+import type { TutorialSlug } from '#/lib/tutorials.ts'
+import { tutorials } from '#/lib/tutorials.ts'
 import { useTutorialProgress } from '#/lib/tutorials/progress'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 
 export const Route = createFileRoute('/tutorials/')({

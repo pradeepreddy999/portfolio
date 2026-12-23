@@ -1,10 +1,10 @@
 import { Button } from '#/components/ui/button'
+import type { TutorialSlug } from '#/lib/tutorials.ts'
 import {
   markVisited,
   resetProgress,
   useTutorialProgress,
 } from '#/lib/tutorials/progress'
-import type { TutorialSlug } from '#/lib/tutorials'
 import { cn } from '#/lib/utils'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Calendar, Check, Clock } from 'lucide-react'

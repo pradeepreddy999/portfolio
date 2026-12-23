@@ -2,7 +2,7 @@ import {
   legacySlugRouteOptions,
   redirectRenamedTopic,
 } from '#/lib/tutorials/redirects'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 
 function thrownBy(fn: () => unknown) {
   try {

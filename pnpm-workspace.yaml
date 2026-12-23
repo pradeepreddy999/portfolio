@@ -1,7 +1,0 @@
-allowBuilds:
-  core-js: false
-  unrs-resolver: false
-minimumReleaseAgeExclude:
-  - lucide-react@1.27.0
-onlyBuiltDependencies:
-  - tanstack
