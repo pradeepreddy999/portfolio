@@ -6,7 +6,7 @@ import path from 'node:path'
 const LINT_EXT = /\.(?:[cm]?[jt]sx?)$/i
 const FORMAT_EXT = /\.(?:[cm]?[jt]sx?|css|json|md|mdx|html|ya?ml)$/i
 const SKIP_DIR = /[\\/](?:node_modules|dist|\.output|\.tanstack|\.nitro)[\\/]/
-const SKIP_FILE = /(?:routeTree\.gen\.ts|bun\.lock)$/
+const SKIP_FILE = /(?:routeTree\.gen\.ts|pnpm-lock\.yaml)$/
 
 let input = ''
 for await (const chunk of process.stdin) input += chunk
@@ -21,9 +21,9 @@ if (rel.startsWith('..') || path.isAbsolute(rel)) process.exit(0) // outside pro
 if (!FORMAT_EXT.test(abs) || SKIP_DIR.test(abs) || SKIP_FILE.test(abs))
   process.exit(0)
 
-// One command string run through the shell (works with bunx's .cmd shim on Windows).
+// One command string run through the shell (works with pnpm's .cmd shim on Windows).
 const run = (args) =>
-  spawnSync(['bunx', '--bun', ...args].join(' '), {
+  spawnSync(['pnpm', 'exec', ...args].join(' '), {
     cwd: root,
     encoding: 'utf8',
     shell: true,

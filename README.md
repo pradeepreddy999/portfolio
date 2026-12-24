@@ -6,20 +6,16 @@ Built with [TanStack Start](https://tanstack.com/start), React 19, Tailwind CSS 
 
 ## Getting Started
 
-Uses [Bun](https://bun.com) as the package manager and runtime (version pinned in `package.json`).
-
 ```bash
-bun install
-bun dev
+pnpm install
+pnpm dev
 ```
-
-> Use `bun run build`, with `run`. Plain `bun build` starts Bun's own bundler instead of this project's Vite build.
 
 ## Building for Production
 
 ```bash
-bun run build
-bun run preview
+pnpm build
+pnpm preview
 ```
 
 The GitHub Pages deploy only uploads `dist/client` — the site must keep working as a **fully static** bundle (no server-only features like server functions that require a Node runtime). `public/.nojekyll` is required so GitHub Pages skips Jekyll processing (the build emits underscore-prefixed asset files that Jekyll ignores by default).
@@ -27,24 +23,24 @@ The GitHub Pages deploy only uploads `dist/client` — the site must keep workin
 ## Testing
 
 ```bash
-bun test
+pnpm test
 ```
 
-Uses [Bun's test runner](https://bun.com/docs/test) with Testing Library and happy-dom (set up in `bunfig.toml`).
+Uses [Vitest](https://vitest.dev/) and Testing Library.
 
 ## Linting & Formatting
 
 ```bash
-bun run lint
-bun run format
-bun run check
+pnpm lint
+pnpm format
+pnpm check
 ```
 
 Eslint is configured via [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint); formatting via Prettier.
 
 ## Routing
 
-Uses [TanStack Router](https://tanstack.com/router) file-based routing — routes live in `src/routes`. `src/routeTree.gen.ts` is regenerated automatically by `bun dev` and `bun run build`.
+Uses [TanStack Router](https://tanstack.com/router) file-based routing — routes live in `src/routes`. `src/routeTree.gen.ts` is regenerated automatically by `pnpm dev` and `pnpm build`.
 
 ## Content
 

@@ -3,7 +3,7 @@ name: format-lint
 description: Format files with Prettier and fix ESLint problems, including ones `eslint --fix` can't fix automatically. Use when the user runs /format-lint or asks to format and lint their files.
 argument-hint: '[files or folders, default: whole project]'
 disable-model-invocation: true
-allowed-tools: Bash(bunx --bun prettier *), Bash(bunx --bun eslint *), Bash(bunx --bun tsc *), Bash(git diff *), Bash(git status *), Read, Edit, Glob, Grep
+allowed-tools: Bash(pnpm exec prettier *), Bash(pnpm exec eslint *), Bash(pnpm exec tsc *), Bash(git diff *), Bash(git status *), Read, Edit, Glob, Grep
 ---
 
 # Format and lint
@@ -14,14 +14,14 @@ Prettier settings come from `prettier.config.js`; ESLint settings from `eslint.c
 
 ## Steps
 
-1. **Format:** `bunx --bun prettier --write <target>`
-2. **Auto-fix lint:** `bunx --bun eslint --fix <target>`
-3. **Fix the rest by hand:** run `bunx --bun eslint <target>` again. For each remaining error or warning, read the code and fix the cause with Edit. Keep behaviour the same: a lint fix must not change what the code does. If a fix would change behaviour, or the rule looks wrong for that spot, leave it and list it in the report with the reason.
-4. **Re-format** the files you edited by hand: `bunx --bun prettier --write <those files>`
+1. **Format:** `pnpm exec prettier --write <target>`
+2. **Auto-fix lint:** `pnpm exec eslint --fix <target>`
+3. **Fix the rest by hand:** run `pnpm exec eslint <target>` again. For each remaining error or warning, read the code and fix the cause with Edit. Keep behaviour the same: a lint fix must not change what the code does. If a fix would change behaviour, or the rule looks wrong for that spot, leave it and list it in the report with the reason.
+4. **Re-format** the files you edited by hand: `pnpm exec prettier --write <those files>`
 5. **Verify:**
-   - `bunx --bun prettier --check <target>` must pass.
-   - `bunx --bun eslint <target>` must report no problems (besides any you listed as left alone).
-   - `bunx --bun tsc --noEmit` must still pass, so the fixes didn't break types.
+   - `pnpm exec prettier --check <target>` must pass.
+   - `pnpm exec eslint <target>` must report no problems (besides any you listed as left alone).
+   - `pnpm exec tsc --noEmit` must still pass, so the fixes didn't break types.
      If something fails, go back to step 3.
 
 ## Report
