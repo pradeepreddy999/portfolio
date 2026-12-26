@@ -23,6 +23,8 @@ import { Route as TutorialsDotnetWebApiTopicIdRouteImport } from './routes/tutor
 import { Route as TutorialsEfcore10SplatRouteImport } from './routes/tutorials/efcore-10/$'
 import { Route as TutorialsEfcoreIndexRouteImport } from './routes/tutorials/efcore/index'
 import { Route as TutorialsEfcoreTopicIdRouteImport } from './routes/tutorials/efcore/$topicId'
+import { Route as TutorialsReactNativeExpoIndexRouteImport } from './routes/tutorials/react-native-expo/index'
+import { Route as TutorialsReactNativeExpoTopicIdRouteImport } from './routes/tutorials/react-native-expo/$topicId'
 import { Route as TutorialsReactStorybookIndexRouteImport } from './routes/tutorials/react-storybook/index'
 import { Route as TutorialsReactStorybookTopicIdRouteImport } from './routes/tutorials/react-storybook/$topicId'
 import { Route as TutorialsReactTanstackStartIndexRouteImport } from './routes/tutorials/react-tanstack-start/index'
@@ -104,6 +106,18 @@ const TutorialsEfcoreTopicIdRoute = TutorialsEfcoreTopicIdRouteImport.update({
   path: '/tutorials/efcore/$topicId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TutorialsReactNativeExpoIndexRoute =
+  TutorialsReactNativeExpoIndexRouteImport.update({
+    id: '/tutorials/react-native-expo/',
+    path: '/tutorials/react-native-expo/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TutorialsReactNativeExpoTopicIdRoute =
+  TutorialsReactNativeExpoTopicIdRouteImport.update({
+    id: '/tutorials/react-native-expo/$topicId',
+    path: '/tutorials/react-native-expo/$topicId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TutorialsReactStorybookIndexRoute =
   TutorialsReactStorybookIndexRouteImport.update({
     id: '/tutorials/react-storybook/',
@@ -165,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
   '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
   '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
+  '/tutorials/react-native-expo/$topicId': typeof TutorialsReactNativeExpoTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
@@ -172,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/tutorials/csharp/': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api/': typeof TutorialsDotnetWebApiIndexRoute
   '/tutorials/efcore/': typeof TutorialsEfcoreIndexRoute
+  '/tutorials/react-native-expo/': typeof TutorialsReactNativeExpoIndexRoute
   '/tutorials/react-storybook/': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start/': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza/': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -189,6 +205,7 @@ export interface FileRoutesByTo {
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
   '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
   '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
+  '/tutorials/react-native-expo/$topicId': typeof TutorialsReactNativeExpoTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
@@ -196,6 +213,7 @@ export interface FileRoutesByTo {
   '/tutorials/csharp': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api': typeof TutorialsDotnetWebApiIndexRoute
   '/tutorials/efcore': typeof TutorialsEfcoreIndexRoute
+  '/tutorials/react-native-expo': typeof TutorialsReactNativeExpoIndexRoute
   '/tutorials/react-storybook': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -214,6 +232,7 @@ export interface FileRoutesById {
   '/tutorials/dotnet-web-api/$topicId': typeof TutorialsDotnetWebApiTopicIdRoute
   '/tutorials/efcore-10/$': typeof TutorialsEfcore10SplatRoute
   '/tutorials/efcore/$topicId': typeof TutorialsEfcoreTopicIdRoute
+  '/tutorials/react-native-expo/$topicId': typeof TutorialsReactNativeExpoTopicIdRoute
   '/tutorials/react-storybook/$topicId': typeof TutorialsReactStorybookTopicIdRoute
   '/tutorials/react-tanstack-start/$topicId': typeof TutorialsReactTanstackStartTopicIdRoute
   '/tutorials/sql-nova-pizza/$topicId': typeof TutorialsSqlNovaPizzaTopicIdRoute
@@ -221,6 +240,7 @@ export interface FileRoutesById {
   '/tutorials/csharp/': typeof TutorialsCsharpIndexRoute
   '/tutorials/dotnet-web-api/': typeof TutorialsDotnetWebApiIndexRoute
   '/tutorials/efcore/': typeof TutorialsEfcoreIndexRoute
+  '/tutorials/react-native-expo/': typeof TutorialsReactNativeExpoIndexRoute
   '/tutorials/react-storybook/': typeof TutorialsReactStorybookIndexRoute
   '/tutorials/react-tanstack-start/': typeof TutorialsReactTanstackStartIndexRoute
   '/tutorials/sql-nova-pizza/': typeof TutorialsSqlNovaPizzaIndexRoute
@@ -240,6 +260,7 @@ export interface FileRouteTypes {
     | '/tutorials/dotnet-web-api/$topicId'
     | '/tutorials/efcore-10/$'
     | '/tutorials/efcore/$topicId'
+    | '/tutorials/react-native-expo/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
@@ -247,6 +268,7 @@ export interface FileRouteTypes {
     | '/tutorials/csharp/'
     | '/tutorials/dotnet-web-api/'
     | '/tutorials/efcore/'
+    | '/tutorials/react-native-expo/'
     | '/tutorials/react-storybook/'
     | '/tutorials/react-tanstack-start/'
     | '/tutorials/sql-nova-pizza/'
@@ -264,6 +286,7 @@ export interface FileRouteTypes {
     | '/tutorials/dotnet-web-api/$topicId'
     | '/tutorials/efcore-10/$'
     | '/tutorials/efcore/$topicId'
+    | '/tutorials/react-native-expo/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
@@ -271,6 +294,7 @@ export interface FileRouteTypes {
     | '/tutorials/csharp'
     | '/tutorials/dotnet-web-api'
     | '/tutorials/efcore'
+    | '/tutorials/react-native-expo'
     | '/tutorials/react-storybook'
     | '/tutorials/react-tanstack-start'
     | '/tutorials/sql-nova-pizza'
@@ -288,6 +312,7 @@ export interface FileRouteTypes {
     | '/tutorials/dotnet-web-api/$topicId'
     | '/tutorials/efcore-10/$'
     | '/tutorials/efcore/$topicId'
+    | '/tutorials/react-native-expo/$topicId'
     | '/tutorials/react-storybook/$topicId'
     | '/tutorials/react-tanstack-start/$topicId'
     | '/tutorials/sql-nova-pizza/$topicId'
@@ -295,6 +320,7 @@ export interface FileRouteTypes {
     | '/tutorials/csharp/'
     | '/tutorials/dotnet-web-api/'
     | '/tutorials/efcore/'
+    | '/tutorials/react-native-expo/'
     | '/tutorials/react-storybook/'
     | '/tutorials/react-tanstack-start/'
     | '/tutorials/sql-nova-pizza/'
@@ -313,6 +339,7 @@ export interface RootRouteChildren {
   TutorialsDotnetWebApiTopicIdRoute: typeof TutorialsDotnetWebApiTopicIdRoute
   TutorialsEfcore10SplatRoute: typeof TutorialsEfcore10SplatRoute
   TutorialsEfcoreTopicIdRoute: typeof TutorialsEfcoreTopicIdRoute
+  TutorialsReactNativeExpoTopicIdRoute: typeof TutorialsReactNativeExpoTopicIdRoute
   TutorialsReactStorybookTopicIdRoute: typeof TutorialsReactStorybookTopicIdRoute
   TutorialsReactTanstackStartTopicIdRoute: typeof TutorialsReactTanstackStartTopicIdRoute
   TutorialsSqlNovaPizzaTopicIdRoute: typeof TutorialsSqlNovaPizzaTopicIdRoute
@@ -320,6 +347,7 @@ export interface RootRouteChildren {
   TutorialsCsharpIndexRoute: typeof TutorialsCsharpIndexRoute
   TutorialsDotnetWebApiIndexRoute: typeof TutorialsDotnetWebApiIndexRoute
   TutorialsEfcoreIndexRoute: typeof TutorialsEfcoreIndexRoute
+  TutorialsReactNativeExpoIndexRoute: typeof TutorialsReactNativeExpoIndexRoute
   TutorialsReactStorybookIndexRoute: typeof TutorialsReactStorybookIndexRoute
   TutorialsReactTanstackStartIndexRoute: typeof TutorialsReactTanstackStartIndexRoute
   TutorialsSqlNovaPizzaIndexRoute: typeof TutorialsSqlNovaPizzaIndexRoute
@@ -426,6 +454,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorialsEfcoreTopicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tutorials/react-native-expo/': {
+      id: '/tutorials/react-native-expo/'
+      path: '/tutorials/react-native-expo'
+      fullPath: '/tutorials/react-native-expo/'
+      preLoaderRoute: typeof TutorialsReactNativeExpoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorials/react-native-expo/$topicId': {
+      id: '/tutorials/react-native-expo/$topicId'
+      path: '/tutorials/react-native-expo/$topicId'
+      fullPath: '/tutorials/react-native-expo/$topicId'
+      preLoaderRoute: typeof TutorialsReactNativeExpoTopicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tutorials/react-storybook/': {
       id: '/tutorials/react-storybook/'
       path: '/tutorials/react-storybook'
@@ -497,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   TutorialsDotnetWebApiTopicIdRoute: TutorialsDotnetWebApiTopicIdRoute,
   TutorialsEfcore10SplatRoute: TutorialsEfcore10SplatRoute,
   TutorialsEfcoreTopicIdRoute: TutorialsEfcoreTopicIdRoute,
+  TutorialsReactNativeExpoTopicIdRoute: TutorialsReactNativeExpoTopicIdRoute,
   TutorialsReactStorybookTopicIdRoute: TutorialsReactStorybookTopicIdRoute,
   TutorialsReactTanstackStartTopicIdRoute:
     TutorialsReactTanstackStartTopicIdRoute,
@@ -505,6 +548,7 @@ const rootRouteChildren: RootRouteChildren = {
   TutorialsCsharpIndexRoute: TutorialsCsharpIndexRoute,
   TutorialsDotnetWebApiIndexRoute: TutorialsDotnetWebApiIndexRoute,
   TutorialsEfcoreIndexRoute: TutorialsEfcoreIndexRoute,
+  TutorialsReactNativeExpoIndexRoute: TutorialsReactNativeExpoIndexRoute,
   TutorialsReactStorybookIndexRoute: TutorialsReactStorybookIndexRoute,
   TutorialsReactTanstackStartIndexRoute: TutorialsReactTanstackStartIndexRoute,
   TutorialsSqlNovaPizzaIndexRoute: TutorialsSqlNovaPizzaIndexRoute,

@@ -6,6 +6,7 @@ export type TutorialSlug =
   | 'react-tanstack-start'
   | 'dotnet-web-api'
   | 'react-storybook'
+  | 'react-native-expo'
 
 export interface Tutorial {
   slug: TutorialSlug
@@ -87,6 +88,16 @@ export const tutorials: Tutorial[] = [
     readTime: '80 min read',
     difficulty: 'Intermediate',
     stack: ['Storybook 10', 'React 19', 'Vitest'],
+  },
+  {
+    slug: 'react-native-expo',
+    title: 'React Native & Expo — Basics to Advanced',
+    excerpt:
+      'Build a real Android and iOS app with the React you already know — 46 topics from your first <View> through Expo Router, offline SQLite, camera and notifications, Reanimated 4 gestures, testing, and shipping with EAS. Written for Expo SDK 58 and React Native 0.88, tagged Beginner to Advanced with exercises throughout, and built around one app: Maple Street Library in your pocket.',
+    date: '2026-12-26',
+    readTime: '95 min read',
+    difficulty: 'Intermediate',
+    stack: ['Expo SDK 58', 'React Native 0.88', 'React 19', 'TypeScript'],
   },
 ]
 

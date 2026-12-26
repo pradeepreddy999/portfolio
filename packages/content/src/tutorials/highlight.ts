@@ -162,3 +162,64 @@ export function highlightBash(code: string): string {
     (m) => `<span class="cm">${m}</span>`,
   )
 }
+
+const TS_KEYWORDS = [
+  'as',
+  'async',
+  'await',
+  'boolean',
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'declare',
+  'default',
+  'delete',
+  'else',
+  'export',
+  'extends',
+  'false',
+  'finally',
+  'for',
+  'from',
+  'function',
+  'if',
+  'import',
+  'in',
+  'interface',
+  'keyof',
+  'let',
+  'new',
+  'null',
+  'number',
+  'of',
+  'return',
+  'satisfies',
+  'string',
+  'switch',
+  'throw',
+  'true',
+  'try',
+  'type',
+  'typeof',
+  'undefined',
+  'void',
+  'while',
+]
+
+/** Highlights TypeScript/TSX source. `types` lists the names to color as types. */
+export function highlightTs(code: string, types: Array<string>): string {
+  const master = new RegExp(
+    `(//[^\\n]*|/\\*[\\s\\S]*?\\*/)|(\`(?:\\\\.|[^\`\\\\])*\`|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')|\\b(${types.join('|')})\\b|\\b(${TS_KEYWORDS.join('|')})\\b`,
+    'g',
+  )
+  return escapeHtml(code).replace(master, (match, comment, str, ty, kw) => {
+    if (comment) return `<span class="cm">${comment}</span>`
+    if (str) return `<span class="str">${str}</span>`
+    if (ty) return `<span class="ty">${match}</span>`
+    if (kw) return `<span class="kw">${match}</span>`
+    return match
+  })
+}

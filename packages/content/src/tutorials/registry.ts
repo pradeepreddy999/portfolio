@@ -3,6 +3,7 @@ import type { NavGroup } from './nav'
 import { csharpNav } from './nav/csharp'
 import { webApiNav } from './nav/dotnet-web-api'
 import { efCoreNav } from './nav/efcore'
+import { reactNativeNav } from './nav/react-native-expo'
 import { storybookNav } from './nav/react-storybook'
 import { reactStartNav } from './nav/react-tanstack-start'
 import { sqlNovaPizzaNav } from './nav/sql-nova-pizza'
@@ -31,6 +32,11 @@ export const tutorialMeta: Record<TutorialSlug, TutorialMeta> = {
     nav: efCoreNav,
     eyebrow: 'EF Core 11 · Maple Street Library',
     title: 'EF Core — Basics → Advanced',
+  },
+  'react-native-expo': {
+    nav: reactNativeNav,
+    eyebrow: 'React Native & Expo',
+    title: 'React Native & Expo — Basics → Advanced',
   },
   'react-storybook': {
     nav: storybookNav,

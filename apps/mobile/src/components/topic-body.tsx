@@ -3,6 +3,7 @@ import type { TutorialSlug } from '@portfolio/content/tutorials'
 import type { ComponentType } from 'react'
 import CsharpTopic from './dom/csharp-topic'
 import EfCoreTopic from './dom/efcore-topic'
+import ReactNativeTopic from './dom/reactnative-topic'
 import ReactStartTopic from './dom/reactstart-topic'
 import SqlTopic from './dom/sql-topic'
 import StorybookTopic from './dom/storybook-topic'
@@ -16,6 +17,7 @@ const topicComponents: Record<TutorialSlug, ComponentType<TopicProps>> = {
   efcore: EfCoreTopic,
   'react-tanstack-start': ReactStartTopic,
   'sql-nova-pizza': SqlTopic,
+  'react-native-expo': ReactNativeTopic,
   'react-storybook': StorybookTopic,
   'dotnet-web-api': WebApiTopic,
   'web-development': WebDevTopic,
