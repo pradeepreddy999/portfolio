@@ -1,0 +1,15 @@
+/* Styles for DOM components only; native screens use StyleSheet. */
+@import 'tailwindcss';
+@import '@portfolio/content/theme.css';
+
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground;
+    margin: 0;
+  }
+}

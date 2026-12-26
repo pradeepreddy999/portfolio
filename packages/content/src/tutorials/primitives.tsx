@@ -60,9 +60,9 @@ export function RefTable({
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr>
-            {headers.map((h) => (
+            {headers.map((h, i) => (
               <th
-                key={h}
+                key={i}
                 className="border border-border bg-muted p-2 text-left font-medium text-foreground"
               >
                 {h}
