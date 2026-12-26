@@ -5,8 +5,9 @@ import path from 'node:path'
 
 const LINT_EXT = /\.(?:[cm]?[jt]sx?)$/i
 const FORMAT_EXT = /\.(?:[cm]?[jt]sx?|css|json|md|mdx|html|ya?ml)$/i
-const SKIP_DIR = /[\\/](?:node_modules|dist|\.output|\.tanstack|\.nitro)[\\/]/
-const SKIP_FILE = /(?:routeTree\.gen\.ts|pnpm-lock\.yaml)$/
+const SKIP_DIR =
+  /[\\/](?:node_modules|dist|\.output|\.tanstack|\.nitro|\.expo|android|ios)[\\/]/
+const SKIP_FILE = /(?:routeTree\.gen\.ts|expo-env\.d\.ts|pnpm-lock\.yaml)$/
 
 let input = ''
 for await (const chunk of process.stdin) input += chunk

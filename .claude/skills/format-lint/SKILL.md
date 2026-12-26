@@ -3,7 +3,7 @@ name: format-lint
 description: Format files with Prettier and fix ESLint problems, including ones `eslint --fix` can't fix automatically. Use when the user runs /format-lint or asks to format and lint their files.
 argument-hint: '[files or folders, default: whole project]'
 disable-model-invocation: true
-allowed-tools: Bash(pnpm exec prettier *), Bash(pnpm exec eslint *), Bash(pnpm exec tsc *), Bash(git diff *), Bash(git status *), Read, Edit, Glob, Grep
+allowed-tools: Bash(pnpm exec prettier *), Bash(pnpm exec eslint *), Bash(pnpm typecheck *), Bash(pnpm typecheck), Bash(git diff *), Bash(git status *), Read, Edit, Glob, Grep
 ---
 
 # Format and lint
@@ -21,7 +21,7 @@ Prettier settings come from `prettier.config.js`; ESLint settings from `eslint.c
 5. **Verify:**
    - `pnpm exec prettier --check <target>` must pass.
    - `pnpm exec eslint <target>` must report no problems (besides any you listed as left alone).
-   - `pnpm exec tsc --noEmit` must still pass, so the fixes didn't break types.
+   - `pnpm typecheck` must still pass, so the fixes didn't break types.
      If something fails, go back to step 3.
 
 ## Report

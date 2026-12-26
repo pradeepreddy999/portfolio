@@ -15,6 +15,15 @@ export default [
     },
   },
   {
-    ignores: ['eslint.config.js', 'prettier.config.js'],
+    ignores: [
+      'eslint.config.js',
+      'prettier.config.js',
+      '**/dist/**',
+      '**/.tanstack/**',
+      '**/.expo/**',
+      'apps/mobile/android/**',
+      'apps/mobile/ios/**',
+      '**/expo-env.d.ts',
+    ],
   },
 ]

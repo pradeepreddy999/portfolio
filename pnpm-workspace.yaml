@@ -1,3 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+# One exact React version for every package: the one the Expo SDK requires.
+# Two React copies in the mobile app would crash it at runtime.
+catalog:
+  react: 19.3.0
+  react-dom: 19.3.0
 allowBuilds:
   core-js: false
   unrs-resolver: false

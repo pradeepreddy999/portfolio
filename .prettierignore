@@ -1,3 +1,7 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+.expo
+expo-env.d.ts
+apps/mobile/android
+apps/mobile/ios
