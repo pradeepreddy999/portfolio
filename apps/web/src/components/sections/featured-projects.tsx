@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '#/components/ui/card'
-import { projects } from '#/lib/data'
+import { projects } from '@portfolio/content/data'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 

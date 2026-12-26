@@ -1,13 +1,11 @@
+import { flattenTopics } from './nav'
+import { WebApiContent } from './webapi-content'
+import { webApiNav } from './nav/dotnet-web-api'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { flattenTopics } from '#/lib/tutorials/shared'
-import {
-  StorybookContent,
-  storybookNav,
-} from '#/lib/tutorials/storybook-content'
 
-describe('StorybookContent', () => {
-  const topics = flattenTopics(storybookNav)
+describe('WebApiContent', () => {
+  const topics = flattenTopics(webApiNav)
 
   it('has unique nav ids', () => {
     const ids = topics.map((t) => t.id)
@@ -15,7 +13,7 @@ describe('StorybookContent', () => {
   })
 
   it('renders a section for every nav item, in nav order', () => {
-    const { container } = render(<StorybookContent />)
+    const { container } = render(<WebApiContent />)
     const sectionIds = Array.from(container.querySelectorAll('section')).map(
       (s) => s.id,
     )
@@ -24,7 +22,7 @@ describe('StorybookContent', () => {
   })
 
   it('numbers topics sequentially', () => {
-    const { container } = render(<StorybookContent />)
+    const { container } = render(<WebApiContent />)
     const numbers = Array.from(
       container.querySelectorAll('section > h2 > span'),
     ).map((span) => span.textContent)

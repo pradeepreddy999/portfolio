@@ -1,7 +1,7 @@
 import { ContactForm } from '#/components/contact-form'
 import { SocialLinks } from '#/components/social-links'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
-import { resume } from '#/lib/resume-data'
+import { resume } from '@portfolio/content/resume-data'
 import { Mail } from 'lucide-react'
 
 export function Contact() {

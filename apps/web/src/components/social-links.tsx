@@ -1,5 +1,5 @@
 import { Button } from '#/components/ui/button'
-import { socialLinks } from '#/lib/resume-data'
+import { socialLinks } from '@portfolio/content/resume-data'
 import { cn } from '#/lib/utils'
 
 export function SocialLinks({

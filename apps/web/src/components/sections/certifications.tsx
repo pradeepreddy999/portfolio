@@ -1,6 +1,6 @@
 import { CertificateCard } from '#/components/certificate-card'
 import { SectionHeading } from '#/components/section-heading'
-import { certifications } from '#/lib/certifications'
+import { certifications } from '@portfolio/content/certifications'
 
 export function Certifications() {
   return (

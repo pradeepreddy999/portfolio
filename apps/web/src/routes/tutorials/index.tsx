@@ -1,8 +1,8 @@
 import { ContentCard } from '#/components/content-card'
 import { PageHeader } from '#/components/page-header'
-import type { TutorialSlug } from '#/lib/tutorials.ts'
-import { tutorials } from '#/lib/tutorials.ts'
-import { useTutorialProgress } from '#/lib/tutorials/progress'
+import type { TutorialSlug } from '@portfolio/content/tutorials'
+import { tutorials } from '@portfolio/content/tutorials'
+import { useTutorialProgress } from '@portfolio/content/tutorials/progress'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 

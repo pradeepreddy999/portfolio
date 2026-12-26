@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import { resume } from '#/lib/resume-data'
+import { resume } from '@portfolio/content/resume-data'
 
 const PAGE_WIDTH = 612 // US Letter, points
 const PAGE_HEIGHT = 792

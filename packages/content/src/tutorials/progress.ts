@@ -82,6 +82,8 @@ export function resetProgress(basePath: string) {
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
+  // React Native has a `window` but no DOM events, and no other tabs to follow.
+  if (!('addEventListener' in window)) return () => listeners.delete(listener)
   const onStorage = (e: StorageEvent) => {
     if (e.key === null || e.key.startsWith(KEY_PREFIX)) listener()
   }

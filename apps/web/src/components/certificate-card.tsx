@@ -14,8 +14,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '#/components/ui/dialog'
-import type { Certification } from '#/lib/certifications'
-import { getCertificateFileType } from '#/lib/certifications'
+import type { Certification } from '@portfolio/content/certifications'
+import { getCertificateFileType } from '@portfolio/content/certifications'
 import { Award, Download, ExternalLink, Eye, FileText } from 'lucide-react'
 import { useState } from 'react'
 

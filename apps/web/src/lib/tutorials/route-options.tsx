@@ -1,37 +1,29 @@
-import type { TutorialSlug } from '#/lib/tutorials.ts'
-import { getTutorial } from '#/lib/tutorials.ts'
+import type { TutorialSlug } from '@portfolio/content/tutorials'
+import { getTutorial } from '@portfolio/content/tutorials'
 import { redirectRenamedTopic } from '#/lib/tutorials/redirects'
-import type { NavGroup } from '#/lib/tutorials/shared'
-import {
-  TutorialOverview,
-  TutorialTopicPage,
-  flattenTopics,
-} from '#/lib/tutorials/shared'
+import { TutorialOverview, TutorialTopicPage } from '#/lib/tutorials/shared'
+import { flattenTopics } from '@portfolio/content/tutorials/nav'
+import { tutorialMeta } from '@portfolio/content/tutorials/registry'
 import { orNotFound } from '#/lib/utils'
 import { useParams } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
 
 interface TutorialRouteConfig {
   slug: TutorialSlug
-  nav: Array<NavGroup>
-  eyebrow: string
+  headTitle: string
 }
 
 export function topicRouteOptions({
   slug,
-  nav,
-  eyebrow,
-  title,
   headTitle,
   Content,
   renamedTopics = {},
 }: TutorialRouteConfig & {
-  title: string
-  headTitle: string
   Content: ComponentType
   /** Old topic id → current id, so links to renamed topics keep working. */
   renamedTopics?: Record<string, string>
 }) {
+  const { nav, eyebrow, title } = tutorialMeta[slug]
   const basePath = `/tutorials/${slug}` as const
   const flatTopics = flattenTopics(nav)
 
@@ -69,11 +61,10 @@ export function topicRouteOptions({
 
 export function overviewRouteOptions({
   slug,
-  nav,
-  eyebrow,
   headTitle,
   description,
-}: TutorialRouteConfig & { headTitle: string; description: string }) {
+}: TutorialRouteConfig & { description: string }) {
+  const { nav, eyebrow } = tutorialMeta[slug]
   const basePath = `/tutorials/${slug}` as const
 
   return {

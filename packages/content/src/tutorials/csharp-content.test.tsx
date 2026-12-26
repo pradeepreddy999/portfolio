@@ -1,10 +1,11 @@
-import { EfCoreContent, efCoreNav } from '#/lib/tutorials/efcore-content'
-import { flattenTopics } from '#/lib/tutorials/shared'
+import { flattenTopics } from './nav'
+import { CsharpContent } from './csharp-content'
+import { csharpNav } from './nav/csharp'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-describe('EfCoreContent', () => {
-  const topics = flattenTopics(efCoreNav)
+describe('CsharpContent', () => {
+  const topics = flattenTopics(csharpNav)
 
   it('has unique nav ids', () => {
     const ids = topics.map((t) => t.id)
@@ -12,7 +13,7 @@ describe('EfCoreContent', () => {
   })
 
   it('renders a section for every nav item, in nav order', () => {
-    const { container } = render(<EfCoreContent />)
+    const { container } = render(<CsharpContent />)
     const sectionIds = Array.from(container.querySelectorAll('section')).map(
       (s) => s.id,
     )
@@ -21,7 +22,7 @@ describe('EfCoreContent', () => {
   })
 
   it('numbers topics sequentially', () => {
-    const { container } = render(<EfCoreContent />)
+    const { container } = render(<CsharpContent />)
     const numbers = Array.from(
       container.querySelectorAll('section > h2 > span'),
     ).map((span) => span.textContent)

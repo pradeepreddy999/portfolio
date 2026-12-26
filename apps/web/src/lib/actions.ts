@@ -1,11 +1,4 @@
-import { z } from 'zod'
-
-const contactSchema = z.object({
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().optional(),
-  email: z.email('Please enter a valid email address'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-})
+import { contactSchema } from '@portfolio/content/contact'
 
 function field(formData: FormData, name: string) {
   const value = formData.get(name)

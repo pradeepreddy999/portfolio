@@ -1,6 +1,6 @@
 import { SectionHeading } from '#/components/section-heading'
 import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card'
-import { resume } from '#/lib/resume-data'
+import { resume } from '@portfolio/content/resume-data'
 
 export function Experience() {
   return (

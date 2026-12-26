@@ -1,4 +1,4 @@
-import { getPost } from '#/lib/blog'
+import { getPost } from '@portfolio/content/blog'
 import { orNotFound } from '#/lib/utils'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft, Calendar, Clock } from 'lucide-react'

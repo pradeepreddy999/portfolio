@@ -1,10 +1,11 @@
-import { flattenTopics } from '#/lib/tutorials/shared'
-import { WebApiContent, webApiNav } from '#/lib/tutorials/webapi-content'
+import { EfCoreContent } from './efcore-content'
+import { efCoreNav } from './nav/efcore'
+import { flattenTopics } from './nav'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-describe('WebApiContent', () => {
-  const topics = flattenTopics(webApiNav)
+describe('EfCoreContent', () => {
+  const topics = flattenTopics(efCoreNav)
 
   it('has unique nav ids', () => {
     const ids = topics.map((t) => t.id)
@@ -12,7 +13,7 @@ describe('WebApiContent', () => {
   })
 
   it('renders a section for every nav item, in nav order', () => {
-    const { container } = render(<WebApiContent />)
+    const { container } = render(<EfCoreContent />)
     const sectionIds = Array.from(container.querySelectorAll('section')).map(
       (s) => s.id,
     )
@@ -21,7 +22,7 @@ describe('WebApiContent', () => {
   })
 
   it('numbers topics sequentially', () => {
-    const { container } = render(<WebApiContent />)
+    const { container } = render(<EfCoreContent />)
     const numbers = Array.from(
       container.querySelectorAll('section > h2 > span'),
     ).map((span) => span.textContent)

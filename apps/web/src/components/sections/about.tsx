@@ -1,4 +1,4 @@
-import { resume } from '#/lib/resume-data'
+import { resume } from '@portfolio/content/resume-data'
 
 export function About() {
   return (

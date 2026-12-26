@@ -5,7 +5,7 @@ import { Contact } from '#/components/sections/contact'
 import { Experience } from '#/components/sections/experience'
 import { FeaturedProjects } from '#/components/sections/featured-projects'
 import { Hero } from '#/components/sections/hero'
-import { certifications } from '#/lib/certifications'
+import { certifications } from '@portfolio/content/certifications'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({

@@ -5,7 +5,7 @@ import {
   markVisited,
   resetProgress,
   useTutorialProgress,
-} from '#/lib/tutorials/progress'
+} from './progress'
 
 const BASE = '/tutorials/react-storybook'
 

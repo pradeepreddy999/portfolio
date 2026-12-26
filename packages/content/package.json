@@ -1,0 +1,33 @@
+{
+  "name": "@portfolio/content",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme.css": "./src/theme.css",
+    "./tutorials/primitives": "./src/tutorials/primitives.tsx",
+    "./tutorials/*-content": "./src/tutorials/*-content.tsx",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "jsdom": "^31.3.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

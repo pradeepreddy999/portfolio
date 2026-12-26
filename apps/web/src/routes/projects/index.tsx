@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '#/components/ui/card'
-import { projects } from '#/lib/data'
+import { projects } from '@portfolio/content/data'
 import { ArrowUpRight } from 'lucide-react'
 
 export const Route = createFileRoute('/projects/')({

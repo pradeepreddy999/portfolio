@@ -1,5 +1,5 @@
 import { Button } from '#/components/ui/button'
-import { resume } from '#/lib/resume-data'
+import { resume } from '@portfolio/content/resume-data'
 import { ArrowRight } from 'lucide-react'
 
 export function Hero() {
