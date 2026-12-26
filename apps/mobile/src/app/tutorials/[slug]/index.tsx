@@ -1,7 +1,3 @@
-import { resetProgress } from '@portfolio/content/tutorials/progress'
-import type { TutorialSlug } from '@portfolio/content/tutorials'
-import { Stack, router, useLocalSearchParams } from 'expo-router'
-import { Alert, Pressable, StyleSheet, View } from 'react-native'
 import { NotFound } from '@/components/not-found'
 import {
   Button,
@@ -14,6 +10,10 @@ import {
 import { useVisited } from '@/hooks/use-visited'
 import { useTheme } from '@/lib/theme'
 import { findTutorial, progressKey } from '@/lib/tutorials'
+import type { TutorialSlug } from '@portfolio/content/tutorials'
+import { resetProgress } from '@portfolio/content/tutorials/progress'
+import { Stack, router, useLocalSearchParams } from 'expo-router'
+import { Alert, Pressable, StyleSheet, View } from 'react-native'
 
 export default function TutorialScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>()

@@ -1,8 +1,8 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { flattenTopics } from './nav'
-import { StorybookContent } from './storybook-content'
 import { storybookNav } from './nav/react-storybook'
+import { StorybookContent } from './storybook-content'
 
 describe('StorybookContent', () => {
   const topics = flattenTopics(storybookNav)

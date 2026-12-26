@@ -5,3 +5,4 @@ yarn.lock
 expo-env.d.ts
 apps/mobile/android
 apps/mobile/ios
+routeTree.gen.ts

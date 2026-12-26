@@ -1,8 +1,8 @@
-import { flattenTopics } from './nav'
-import { CsharpContent } from './csharp-content'
-import { csharpNav } from './nav/csharp'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { CsharpContent } from './csharp-content'
+import { flattenTopics } from './nav'
+import { csharpNav } from './nav/csharp'
 
 describe('CsharpContent', () => {
   const topics = flattenTopics(csharpNav)

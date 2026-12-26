@@ -1,8 +1,8 @@
+import { progressKey } from '@/lib/tutorials'
 import type { TutorialSlug } from '@portfolio/content/tutorials'
 import { flattenTopics } from '@portfolio/content/tutorials/nav'
 import { useTutorialProgress } from '@portfolio/content/tutorials/progress'
 import { tutorialMeta } from '@portfolio/content/tutorials/registry'
-import { progressKey } from '@/lib/tutorials'
 
 export function useVisited(slug: TutorialSlug) {
   const visited = new Set(useTutorialProgress(progressKey(slug)).visited)

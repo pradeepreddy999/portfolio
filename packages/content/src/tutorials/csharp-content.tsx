@@ -1,3 +1,4 @@
+import { highlightBash, highlightCsharp } from './highlight'
 import {
   Callout,
   Code,
@@ -7,7 +8,6 @@ import {
   Tags,
   Topic,
 } from './primitives'
-import { highlightBash, highlightCsharp } from './highlight'
 
 const CS_TYPES = [
   'Console',

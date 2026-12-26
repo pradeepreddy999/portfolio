@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { CsharpContent } from '@portfolio/content/tutorials/csharp-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { CsharpContent } from '@portfolio/content/tutorials/csharp-content'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/tutorials/csharp/$topicId')(
   topicRouteOptions({

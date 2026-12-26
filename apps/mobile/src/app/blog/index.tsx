@@ -1,6 +1,6 @@
+import { Card, Screen, Txt } from '@/components/ui'
 import { blogPosts } from '@portfolio/content/blog'
 import { router } from 'expo-router'
-import { Card, Screen, Txt } from '@/components/ui'
 
 export default function BlogScreen() {
   return (

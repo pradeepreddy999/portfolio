@@ -1,6 +1,6 @@
+import { Card, Chips, Screen, Txt } from '@/components/ui'
 import { projects } from '@portfolio/content/data'
 import { router } from 'expo-router'
-import { Card, Chips, Screen, Txt } from '@/components/ui'
 
 export default function ProjectsScreen() {
   return (

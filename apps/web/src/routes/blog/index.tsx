@@ -1,7 +1,7 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
 import { ContentCard } from '#/components/content-card'
 import { PageHeader } from '#/components/page-header'
 import { blogPosts } from '@portfolio/content/blog'
+import { Link, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/blog/')({
   component: BlogPage,

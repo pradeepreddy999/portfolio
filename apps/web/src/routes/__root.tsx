@@ -1,3 +1,9 @@
+import { Footer } from '#/components/footer'
+import { Header } from '#/components/header'
+import { ThemeProvider } from '#/components/theme-provider'
+import { Button } from '#/components/ui/button'
+import { themeInitScript } from '#/lib/theme'
+import { TanStackDevtools } from '@tanstack/react-devtools'
 import {
   HeadContent,
   Link,
@@ -6,12 +12,6 @@ import {
   createRootRoute,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
-import { ThemeProvider } from '#/components/theme-provider'
-import { Header } from '#/components/header'
-import { Footer } from '#/components/footer'
-import { Button } from '#/components/ui/button'
-import { themeInitScript } from '#/lib/theme'
 import { ArrowLeft } from 'lucide-react'
 
 import appCss from '../styles.css?url'

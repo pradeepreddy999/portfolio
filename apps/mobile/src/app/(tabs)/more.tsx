@@ -1,11 +1,11 @@
-import { resume, socialLinks } from '@portfolio/content/resume-data'
-import { router } from 'expo-router'
-import { useState } from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
 import { Card, Screen, Section, Txt } from '@/components/ui'
 import { openWebPage } from '@/lib/links'
 import type { ThemeSetting } from '@/lib/theme'
 import { readThemeSetting, saveThemeSetting, useTheme } from '@/lib/theme'
+import { resume, socialLinks } from '@portfolio/content/resume-data'
+import { router } from 'expo-router'
+import { useState } from 'react'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 export default function MoreScreen() {
   return (

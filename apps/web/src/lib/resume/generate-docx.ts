@@ -1,3 +1,4 @@
+import { resume } from '@portfolio/content/resume-data'
 import {
   BorderStyle,
   Document,
@@ -7,7 +8,6 @@ import {
   TabStopType,
   TextRun,
 } from 'docx'
-import { resume } from '@portfolio/content/resume-data'
 
 const FONT = 'Calibri'
 const COLOR_TEXT = '1E1E1E'

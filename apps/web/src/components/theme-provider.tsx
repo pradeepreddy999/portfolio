@@ -1,5 +1,5 @@
-import { readStoredTheme, storeTheme } from '#/lib/theme'
 import type { Theme } from '#/lib/theme'
+import { readStoredTheme, storeTheme } from '#/lib/theme'
 import type React from 'react'
 import { createContext, useContext, useEffect, useState } from 'react'
 

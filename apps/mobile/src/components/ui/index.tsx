@@ -1,3 +1,4 @@
+import { useTheme } from '@/lib/theme'
 import type { ReactNode } from 'react'
 import type { TextProps } from 'react-native'
 import {
@@ -9,7 +10,6 @@ import {
   View,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useTheme } from '@/lib/theme'
 
 /** Scrolling page. Tab screens have no header, so they set `tab`. */
 export function Screen({

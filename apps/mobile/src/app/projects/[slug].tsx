@@ -1,9 +1,9 @@
-import { getProject } from '@portfolio/content/data'
-import { Stack, useLocalSearchParams } from 'expo-router'
 import { Article } from '@/components/article'
 import { NotFound } from '@/components/not-found'
 import { Button, Chips, Txt } from '@/components/ui'
 import { openWebPage } from '@/lib/links'
+import { getProject } from '@portfolio/content/data'
+import { Stack, useLocalSearchParams } from 'expo-router'
 
 export default function ProjectScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>()

@@ -1,4 +1,3 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '#/components/page-header'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
@@ -10,6 +9,7 @@ import {
   CardTitle,
 } from '#/components/ui/card'
 import { projects } from '@portfolio/content/data'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
 
 export const Route = createFileRoute('/projects/')({

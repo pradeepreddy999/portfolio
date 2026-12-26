@@ -1,5 +1,5 @@
-import { EfCoreContent } from '@portfolio/content/tutorials/efcore-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { EfCoreContent } from '@portfolio/content/tutorials/efcore-content'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/tutorials/efcore/$topicId')(

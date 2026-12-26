@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { WebDevContent } from '@portfolio/content/tutorials/webdev-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { WebDevContent } from '@portfolio/content/tutorials/webdev-content'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/tutorials/web-development/$topicId')(
   topicRouteOptions({

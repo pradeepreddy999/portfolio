@@ -1,8 +1,8 @@
-import { blogPosts } from '@portfolio/content/blog'
-import { Stack, useLocalSearchParams } from 'expo-router'
 import { Article } from '@/components/article'
 import { NotFound } from '@/components/not-found'
 import { Txt } from '@/components/ui'
+import { blogPosts } from '@portfolio/content/blog'
+import { Stack, useLocalSearchParams } from 'expo-router'
 
 export default function BlogPostScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>()

@@ -1,11 +1,11 @@
+import { Button, Screen, Txt } from '@/components/ui'
+import { openEmail } from '@/lib/links'
+import { useTheme } from '@/lib/theme'
 import { contactSchema } from '@portfolio/content/contact'
 import { resume } from '@portfolio/content/resume-data'
 import { useState } from 'react'
 import type { TextInputProps } from 'react-native'
 import { StyleSheet, TextInput, View } from 'react-native'
-import { Button, Screen, Txt } from '@/components/ui'
-import { openEmail } from '@/lib/links'
-import { useTheme } from '@/lib/theme'
 
 const empty = { firstName: '', lastName: '', email: '', message: '' }
 

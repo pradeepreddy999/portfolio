@@ -1,10 +1,10 @@
-import type { TutorialSlug } from '@portfolio/content/tutorials'
-import { getTutorial } from '@portfolio/content/tutorials'
 import { redirectRenamedTopic } from '#/lib/tutorials/redirects'
 import { TutorialOverview, TutorialTopicPage } from '#/lib/tutorials/shared'
+import { orNotFound } from '#/lib/utils'
+import type { TutorialSlug } from '@portfolio/content/tutorials'
+import { getTutorial } from '@portfolio/content/tutorials'
 import { flattenTopics } from '@portfolio/content/tutorials/nav'
 import { tutorialMeta } from '@portfolio/content/tutorials/registry'
-import { orNotFound } from '#/lib/utils'
 import { useParams } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
 

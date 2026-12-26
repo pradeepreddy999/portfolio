@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Button } from '#/components/ui/button'
 import {
   DropdownMenu,
@@ -7,6 +6,7 @@ import {
   DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu'
 import { Download, FileText, Loader2 } from 'lucide-react'
+import { useState } from 'react'
 
 export function ResumeDownloadButton() {
   const [pending, setPending] = useState<'pdf' | 'docx' | null>(null)

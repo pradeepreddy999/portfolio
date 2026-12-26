@@ -1,8 +1,8 @@
+import { Card, Chips, ProgressBar, Screen, Txt } from '@/components/ui'
+import { useVisited } from '@/hooks/use-visited'
 import type { Tutorial } from '@portfolio/content/tutorials'
 import { tutorials } from '@portfolio/content/tutorials'
 import { router } from 'expo-router'
-import { Card, Chips, ProgressBar, Screen, Txt } from '@/components/ui'
-import { useVisited } from '@/hooks/use-visited'
 
 export default function TutorialsScreen() {
   return (

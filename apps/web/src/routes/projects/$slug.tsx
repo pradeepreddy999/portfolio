@@ -1,7 +1,7 @@
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
-import { getProject } from '@portfolio/content/data'
 import { orNotFound } from '#/lib/utils'
+import { getProject } from '@portfolio/content/data'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowLeft, Code2, Globe } from 'lucide-react'
 import Markdown from 'react-markdown'

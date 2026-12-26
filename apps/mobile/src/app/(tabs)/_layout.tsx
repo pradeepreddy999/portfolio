@@ -1,5 +1,5 @@
-import { NativeTabs } from 'expo-router/native-tabs'
 import { useTheme } from '@/lib/theme'
+import { NativeTabs } from 'expo-router/native-tabs'
 
 export default function TabsLayout() {
   const { colors } = useTheme()

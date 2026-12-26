@@ -1,8 +1,8 @@
 import 'expo-sqlite/localStorage/install'
 
+import { applyThemeSetting, readThemeSetting, useTheme } from '@/lib/theme'
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
-import { applyThemeSetting, readThemeSetting, useTheme } from '@/lib/theme'
 
 // Puts Home underneath screens opened by a deep link, so Back works.
 export const unstable_settings = { anchor: '(tabs)' }

@@ -1,4 +1,5 @@
 import { Button } from '#/components/ui/button'
+import { cn } from '#/lib/utils'
 import type { TutorialSlug } from '@portfolio/content/tutorials'
 import type { NavGroup, NavItem } from '@portfolio/content/tutorials/nav'
 import { flattenTopics } from '@portfolio/content/tutorials/nav'
@@ -8,7 +9,6 @@ import {
   resetProgress,
   useTutorialProgress,
 } from '@portfolio/content/tutorials/progress'
-import { cn } from '#/lib/utils'
 import { Link } from '@tanstack/react-router'
 import { ArrowLeft, ArrowRight, Calendar, Check, Clock } from 'lucide-react'
 import * as React from 'react'

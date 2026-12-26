@@ -25,7 +25,7 @@ pnpm test
 pnpm typecheck
 pnpm lint
 pnpm check     # Prettier
-pnpm format    # fix formatting and lint
+pnpm format    # fix formatting, lint and import order
 ```
 
 ## Content

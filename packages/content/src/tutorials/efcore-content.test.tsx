@@ -1,8 +1,8 @@
-import { EfCoreContent } from './efcore-content'
-import { efCoreNav } from './nav/efcore'
-import { flattenTopics } from './nav'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { EfCoreContent } from './efcore-content'
+import { flattenTopics } from './nav'
+import { efCoreNav } from './nav/efcore'
 
 describe('EfCoreContent', () => {
   const topics = flattenTopics(efCoreNav)

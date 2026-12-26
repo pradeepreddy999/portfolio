@@ -1,6 +1,6 @@
 import { Button } from '#/components/ui/button'
-import { socialLinks } from '@portfolio/content/resume-data'
 import { cn } from '#/lib/utils'
+import { socialLinks } from '@portfolio/content/resume-data'
 
 export function SocialLinks({
   size = 24,

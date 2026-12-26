@@ -1,14 +1,14 @@
+import { NotFound } from '@/components/not-found'
+import { TopicBody } from '@/components/topic-body'
+import { Button } from '@/components/ui'
+import { useTheme } from '@/lib/theme'
+import { findTutorial, progressKey } from '@/lib/tutorials'
 import type { TutorialSlug } from '@portfolio/content/tutorials'
 import { markVisited } from '@portfolio/content/tutorials/progress'
 import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useEffect } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { NotFound } from '@/components/not-found'
-import { TopicBody } from '@/components/topic-body'
-import { Button } from '@/components/ui'
-import { useTheme } from '@/lib/theme'
-import { findTutorial, progressKey } from '@/lib/tutorials'
 
 export default function TopicScreen() {
   const { slug, topicId } = useLocalSearchParams<{

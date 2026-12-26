@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { StorybookContent } from '@portfolio/content/tutorials/storybook-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { StorybookContent } from '@portfolio/content/tutorials/storybook-content'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/tutorials/react-storybook/$topicId')(
   topicRouteOptions({

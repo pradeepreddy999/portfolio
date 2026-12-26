@@ -1,6 +1,6 @@
+import { useTheme } from '@/lib/theme'
 import type { TutorialSlug } from '@portfolio/content/tutorials'
 import type { ComponentType } from 'react'
-import { useTheme } from '@/lib/theme'
 import CsharpTopic from './dom/csharp-topic'
 import EfCoreTopic from './dom/efcore-topic'
 import ReactStartTopic from './dom/reactstart-topic'

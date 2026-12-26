@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
 import { ContactForm } from '#/components/contact-form'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 
 describe('ContactForm', () => {
   it('shows a validation error when required fields are missing', async () => {

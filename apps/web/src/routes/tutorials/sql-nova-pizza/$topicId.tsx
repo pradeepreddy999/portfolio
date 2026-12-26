@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { SqlContent } from '@portfolio/content/tutorials/sql-content'
 import { topicRouteOptions } from '#/lib/tutorials/route-options'
+import { SqlContent } from '@portfolio/content/tutorials/sql-content'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/tutorials/sql-nova-pizza/$topicId')(
   topicRouteOptions({

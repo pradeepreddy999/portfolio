@@ -1,3 +1,7 @@
+import { Button, Card, Chips, Screen, Section, Txt } from '@/components/ui'
+import { openWebPage, siteAsset } from '@/lib/links'
+import { shareResumePdf } from '@/lib/resume-pdf'
+import { useTheme } from '@/lib/theme'
 import type { Certification } from '@portfolio/content/certifications'
 import { certifications } from '@portfolio/content/certifications'
 import { resume } from '@portfolio/content/resume-data'
@@ -5,10 +9,6 @@ import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import { useState } from 'react'
 import { Alert, StyleSheet, View } from 'react-native'
-import { Button, Card, Chips, Screen, Section, Txt } from '@/components/ui'
-import { openWebPage, siteAsset } from '@/lib/links'
-import { shareResumePdf } from '@/lib/resume-pdf'
-import { useTheme } from '@/lib/theme'
 
 export default function HomeScreen() {
   return (

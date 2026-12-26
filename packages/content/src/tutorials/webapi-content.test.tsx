@@ -1,8 +1,8 @@
-import { flattenTopics } from './nav'
-import { WebApiContent } from './webapi-content'
-import { webApiNav } from './nav/dotnet-web-api'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { flattenTopics } from './nav'
+import { webApiNav } from './nav/dotnet-web-api'
+import { WebApiContent } from './webapi-content'
 
 describe('WebApiContent', () => {
   const topics = flattenTopics(webApiNav)

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
-import { StyleSheet, View } from 'react-native'
 import { dedent } from '@/lib/markdown'
 import { useTheme } from '@/lib/theme'
+import type { ReactNode } from 'react'
+import { StyleSheet, View } from 'react-native'
 import MarkdownView from './dom/markdown-view'
 
 /** Native header above a Markdown body that scrolls by itself. */

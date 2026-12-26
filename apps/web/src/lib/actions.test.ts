@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
 import { sendContactForm } from '#/lib/actions'
+import { describe, expect, it } from 'vitest'
 
 function buildFormData(fields: Record<string, string>) {
   const formData = new FormData()

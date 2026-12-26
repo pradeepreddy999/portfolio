@@ -1,4 +1,10 @@
 import {
+  highlightBash,
+  highlightCsharp,
+  highlightJson,
+  highlightXml,
+} from './highlight'
+import {
   Callout,
   Code,
   Deepdive,
@@ -8,12 +14,6 @@ import {
   Tags,
   Topic,
 } from './primitives'
-import {
-  highlightBash,
-  highlightCsharp,
-  highlightJson,
-  highlightXml,
-} from './highlight'
 
 const CS_TYPES = [
   'WebApplication',
